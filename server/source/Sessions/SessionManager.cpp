@@ -1,6 +1,6 @@
 #include "SessionManager.h"
 #include "Session.h"
-#include <Networking/NetworkingGlobals.h>
+#include <Networking/NetworkingConfig.h>
 
 SessionManager::SessionManager()
 {
@@ -8,12 +8,6 @@ SessionManager::SessionManager()
 
 SessionManager::~SessionManager()
 {
-}
-
-SessionManager& SessionManager::GetInstance()
-{
-	static SessionManager oSessionManager;
-	return oSessionManager;
 }
 
 std::optional<int> SessionManager::CreateSession(const IN networking::SocketAddress& oClientSocketAddress)

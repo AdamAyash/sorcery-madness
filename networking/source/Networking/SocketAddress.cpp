@@ -44,4 +44,10 @@ namespace networking
 
 		return std::string(szIpAddress);
 	}
+
+	uint64_t SocketAddress::GetUniqueId() const
+	{
+		const auto* pRawSocketAddress = reinterpret_cast<const sockaddr_in*>(&m_oRawSocketAddress);
+		return (static_cast<uint64_t>(pRawSocketAddress->sin_addr.s_addr) << 16) | pRawSocketAddress->sin_port;
+	}
 }

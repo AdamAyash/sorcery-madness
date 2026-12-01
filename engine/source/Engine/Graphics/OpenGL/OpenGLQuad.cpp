@@ -17,25 +17,25 @@ namespace engine
 	{
 		std::vector<float> oVertices =
 		{
-			// pos     
-			0.0f, 1.0f,
-			1.0f, 0.0f,
-			0.0f, 0.0f,
+			0.0f, 1.0f, 0.0f, 1.0f,
+			1.0f, 0.0f, 1.0f, 0.0f,
+			0.0f, 0.0f, 0.0f, 0.0f,
 
-			0.0f, 1.0f,
-			1.0f, 1.0f,
-			1.0f, 0.0f,
+			0.0f, 1.0f, 0.0f, 1.0f,
+			1.0f, 1.0f, 1.0f, 1.0f,
+			1.0f, 0.0f, 1.0f, 0.0f
 		};
 
 		m_pVertexArray = common::CreateScope<VertexArray>();
 		m_pVertexArray->Bind();
 
-		const auto nStrideOffset = sizeof(float) * 2;
+		const auto nStrideSize = sizeof(float) * 4;
 
-		auto pVertexBuffer  = common::CreateReference<VertexBuffer>();
+		auto pVertexBuffer = common::CreateReference<VertexBuffer>();
 		pVertexBuffer->Bind();
 		pVertexBuffer->Pack<float>(oVertices, GL_STATIC_DRAW);
-		pVertexBuffer->AddLayout(nStrideOffset, TWO_COMPONENT_SIZE);
+		pVertexBuffer->AddLayout(nStrideSize, TWO_COMPONENT_SIZE);
+		pVertexBuffer->AddLayout(nStrideSize, TWO_COMPONENT_SIZE, (void*)(2 * sizeof(float)));
 
 		m_pVertexArray->AddVertexBuffer(pVertexBuffer);
 		m_pVertexArray->UnBind();

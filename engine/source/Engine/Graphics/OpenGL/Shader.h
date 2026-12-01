@@ -4,14 +4,16 @@
 #include <string>
 #include <GLFW/glfw3.h>
 #include <matrix.hpp>
+#include <unordered_map>
 
 namespace engine
 {
 	class Shader : public OpenGLObject
 	{
 	public:
-		Shader(IN const std::string& strVertexShaderSourceFilePath,
-			IN const std::string& strFragmentShaderSourceFilePath, const std::string& strShaderName);
+		Shader(IN const std::string& strShaderName, 
+			   IN const std::string& strVertexShaderSourceFilePath,
+			   IN const std::string& strFragmentShaderSourceFilePath);
 
 		~Shader();
 
@@ -27,9 +29,12 @@ namespace engine
 
 	private:
 		const bool Create(IN const std::string& strVertexShaderSourceFilePath, IN const std::string& strFragmentShaderSourceFilePath);
+		GLint GetUniformLocationFromCache(IN const std::string& strName);
 
 	private:
 		const std::string m_strShaderName;
 		bool m_bIsShaderValid = false;
+
+		std::unordered_map<std::string, GLuint> m_oUniformLocationsCache;
 	};
 };

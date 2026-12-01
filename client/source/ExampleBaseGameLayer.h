@@ -6,6 +6,7 @@
 #include <Engine/Graphics/Renderer2D/Renderer2D.h>
 #include "Client/PlayerGameObject.h"
 #include <Engine/EventSystem/Event.h>
+#include <Engine/Core/Application/GameTime.h>
 
 class ExampleBaseGameLayer : public engine::BaseGameLayer
 {
@@ -15,9 +16,10 @@ public:
 	
 public:
 	void OnEvent(engine::events::Event& oEvent) override;
-	 void OnUpdate() override;
+	 void OnUpdate(IN const engine::GameTime& oGameTime) override;
 
 private:
+	bool Initialize() override;
 	bool LoadContent() override;
 
 private:

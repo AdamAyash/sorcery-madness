@@ -7,7 +7,7 @@
 
 namespace engine
 {
-	class OpenGLObject : public common::NonCopyableObject
+	class OpenGLObject
 	{
 	protected:
 		OpenGLObject();

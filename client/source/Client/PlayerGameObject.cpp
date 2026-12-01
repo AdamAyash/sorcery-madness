@@ -1,4 +1,5 @@
 #include "PlayerGameObject.h"
+#include <Engine/ResourceManager/ResourceManager.h>
 
 PlayerGameObject::PlayerGameObject()
 {
@@ -8,14 +9,24 @@ PlayerGameObject::~PlayerGameObject()
 {
 }
 
+bool PlayerGameObject::Initialize()
+{
+	m_pMaterial = m_oResourceManager.GetResource<engine::Material>("Player");
+
+	if (!m_pMaterial)
+	{
+		//TODO LOG
+		return false;
+	}
+
+	return true;
+}
+
 void PlayerGameObject::Draw(IN engine::Renderer2D& oRenderer2D)
 {
-	if (!m_pShader)
-		m_pShader = common::CreateScope<engine::Shader>("assets/shaders/VertexShader.glsl", "assets/shaders/FragmentShader.glsl", "exampleShader");
-
 	engine::RenderCommand oRenderCommand;
 	oRenderCommand.oTransform = oTransform;
-	oRenderCommand.pShader = m_pShader.get();
+	oRenderCommand.pMaterial = m_pMaterial;
 
 	oRenderer2D.Submit(oRenderCommand);
 }

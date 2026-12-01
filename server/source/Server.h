@@ -27,5 +27,7 @@ private:
 
 	std::vector<networking::ReceivedPacket> m_oReceivedPackets;
 	common::Scope<ServerContext> m_oServerContext = nullptr;
+	common::Scope<SessionManager> m_oSessionManager = nullptr;
 	common::Scope<ServerPacketProcessor> m_oServerPacketProcessor = nullptr;
+
 };

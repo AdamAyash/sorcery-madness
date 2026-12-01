@@ -17,10 +17,15 @@ bool GameApplication::Initialize()
 		return false;
 	}
 
-	if (!PushLayer(new ExampleBaseGameLayer()))
+	if (!m_oClient.Connect())
+	{
+
+	}
+
+	/*if (!PushLayer(new ExampleBaseGameLayer()))
 	{
 		return false;
-	}
+	}*/
 
 	return true;
 }

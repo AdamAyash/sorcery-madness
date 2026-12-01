@@ -4,6 +4,7 @@
 #include <vector>
 #include "../Graphics/Renderer2D/Renderer2D.h"
 #include "../EventSystem/Event.h"
+#include "../Core/Application/GameTime.h"
 
 namespace engine
 {
@@ -19,7 +20,7 @@ namespace engine
 		bool PushLayer(IN ILayer* const oLayer);
 
 		void OnEvent(events::Event& oEvent);
-		void OnUpdate();
+		void OnUpdate(IN const GameTime& oGameTime);
 		void Draw(IN Renderer2D& oRenderer2D);
 
 		void Clear();

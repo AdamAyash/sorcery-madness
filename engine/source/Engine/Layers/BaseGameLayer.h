@@ -2,6 +2,8 @@
 
 #include "Base/ILayer.h"
 #include "../GameObjects/GameObject.h"
+#include "../InputManager/InputManager.h"
+#include "../ResourceManager/ResourceManager.h"
 
 namespace engine
 {
@@ -15,7 +17,7 @@ namespace engine
 	public:
 		virtual bool OnAttach() override;
 		virtual bool OnDetach() override;
-		virtual void OnUpdate() override;
+		virtual void OnUpdate(IN const GameTime& oGameTime) override;
 		virtual void Draw(IN Renderer2D& oRenderer2D) override;
 
 	protected:
@@ -25,11 +27,22 @@ namespace engine
 			static_assert(std::is_convertible_v<TGameObject*, GameObject*>,
 				"TGameObject must publicly inherit from GameObject");
 
+			if (!oGameObject.Initialize())
+			{
+				//TODO LOG
+				return;
+			}
+
 			m_oGameObjects.push_back(&oGameObject);
 		}
 
 	private:
+		virtual bool Initialize() PURE;
 		virtual bool LoadContent() PURE;
+
+	protected:
+		ResourceManager& m_oResourceManager = ResourceManager::GetInstance();
+		InputManager& m_oInputManagger = InputManager::GetInstance();
 
 	private:
 		GameObjectsList m_oGameObjects;

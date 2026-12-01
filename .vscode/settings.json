@@ -32,6 +32,7 @@
     "buildcfg",
     "buildoptions",
     "buildtarget",
+    "COPYDIR",
     "cppdialect",
     "debugdir",
     "externalwarnings",

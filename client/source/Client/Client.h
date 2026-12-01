@@ -5,18 +5,15 @@
 #include "ClientPacketProcessor/ClientPacketProcessor.h"
 #include <Networking/Packets/ReceivedPacket.h>
 
-class ClientContext;
-
 class Client final : public networking::NetworkEndpoint<networking::Socket>
 {
 public:
-	Client(IN const std::string &strServerIpAddress, IN const std::string &strPort, IN GameContext &oGameContext);
+	Client(IN const std::string &strServerIpAddress, IN const std::string &strPort);
 	virtual ~Client();
 
 public:
 	bool Start() override;
-	bool IsPacketAlreadyQueued(IN const networking::ReceivedPacket &oReceivedPacket) const override;
-	bool ConnectToServer();
+	bool Connect();
 	void Update();
 
 private:
@@ -24,7 +21,7 @@ private:
 
 private:
 	bool m_bIsRunning = false;
-	GameContext &m_oGameContext;
-	common::Scope<ClientPacketProcessor> m_oClientPacketProcessor;
+	ClientConnectionStatuses m_eClientConnectionStatus = ClientConnectionStatuses::Disconnected;
+	//common::Scope<ClientPacketProcessor> m_oClientPacketProcessor;
 	std::vector<networking::ReceivedPacket> m_oReceivedPackets;
 };

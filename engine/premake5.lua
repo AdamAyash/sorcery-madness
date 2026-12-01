@@ -25,7 +25,8 @@ includedirs {
     IncludeDirectories["spdlog"],
     IncludeDirectories["GLFW"],
     IncludeDirectories["Glad"],
-    IncludeDirectories["GLM"]
+    IncludeDirectories["GLM"],
+    IncludeDirectories["stb_image"]
 }
 
 filter "configurations:Debug"

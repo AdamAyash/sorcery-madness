@@ -3,7 +3,7 @@
 #include <Common/Common.h>
 #include "PacketHeader.h"
 #include "../SocketAddress.h"
-#include "../NetworkingGlobals.h"
+#include "../NetworkingConfig.h"
 
 namespace networking
 {

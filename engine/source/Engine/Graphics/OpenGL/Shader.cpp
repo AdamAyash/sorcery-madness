@@ -7,8 +7,9 @@
 
 namespace engine
 {
-	Shader::Shader(IN const std::string &strVertexShaderSourceFilePath,
-				   IN const std::string &strFragmentShaderSourceFilePath, const std::string &strShaderName)
+	Shader::Shader(IN const std::string& strShaderName, 
+				   IN const std::string &strVertexShaderSourceFilePath,
+				   IN const std::string &strFragmentShaderSourceFilePath)
 		: m_strShaderName(strShaderName)
 	{
 		common::Timer oTimer;
@@ -52,7 +53,8 @@ namespace engine
 
 	void Shader::SetMatrix(IN const std::string &strName, IN const glm::mat4 &oMatrix)
 	{
-		glUniformMatrix4fv(glGetUniformLocation(m_nObjectID, strName.c_str()), 1, false, glm::value_ptr(oMatrix));
+		const auto nUnifromLocation = GetUniformLocationFromCache(strName);
+		glUniformMatrix4fv(nUnifromLocation, 1, false, glm::value_ptr(oMatrix));
 	}
 
 	const bool Shader::Create(IN const std::string &strVertexShaderSourceFilePath, IN const std::string &strFragmentShaderSourceFilePath)
@@ -112,6 +114,9 @@ namespace engine
 			glDeleteShader(nVertexShaderProgram);
 			glDeleteShader(nFragmentShaderProgram);
 
+			glDeleteProgram(m_nObjectID);
+			m_nObjectID = INVALID_OBJECT_ID;
+
 			return false;
 		}
 
@@ -120,4 +125,20 @@ namespace engine
 
 		return true;
 	}
+
+	GLint Shader::GetUniformLocationFromCache(IN const std::string& strName)
+	{
+		if (m_oUniformLocationsCache.contains(strName))
+		{
+			return m_oUniformLocationsCache[strName];
+		}
+		else
+		{
+			const auto nUniformLocation = glGetUniformLocation(m_nObjectID, strName.c_str());
+			m_oUniformLocationsCache.emplace(strName, nUniformLocation);
+
+			return nUniformLocation;
+		}
+	}
+
 };

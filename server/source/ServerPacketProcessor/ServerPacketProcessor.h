@@ -13,7 +13,7 @@ class ServerContext;
 class ServerPacketProcessor final : public common::NonCopyableObject
 {
 public:
-	ServerPacketProcessor(IN ServerContext &oServerContext, IN ServerEndpoint &oServerEndpoint);
+	ServerPacketProcessor(IN ServerContext &oServerContext, IN ServerEndpoint &oServerEndpoint, IN SessionManager& oSessionManager);
 	~ServerPacketProcessor();
 
 public:
@@ -25,5 +25,5 @@ private:
 private:
 	ServerContext &m_oServerContext;
 	ServerEndpoint &m_oServerEndpoint;
-	SessionManager &m_oSessionManager = SessionManager::GetInstance();
+	SessionManager& m_oSessionManager;
 };

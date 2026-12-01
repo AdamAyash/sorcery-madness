@@ -9,8 +9,8 @@ public:
 	~PlayerGameObject();
 
 public:
+	bool Initialize() override;
 	void Draw(IN engine::Renderer2D& oRenderer2D) override;
 
 private:
-	common::Scope<engine::Shader> m_pShader = nullptr;
 };

@@ -4,6 +4,8 @@
 #include "../OpenGL/OpenGLQuad.h"
 #include "../OpenGL/Shader.h"
 #include "../../GameObjects/Transform.h"
+#include "../../GameObjects/Material.h"
+#include "../GraphicsContext.h"
 
 namespace engine
 {
@@ -16,7 +18,7 @@ namespace engine
 		}
 
 		Transform oTransform;
-		Shader* pShader = nullptr;
+		common::Reference<Material> pMaterial = nullptr;
 	};
 
 	class Renderer2D final : public common::NonCopyableObject
@@ -31,11 +33,7 @@ namespace engine
 	public:
 		void Submit(IN const RenderCommand& oRenderCommand);
 
-		int GetWindowViewportWidth() const;
-		int GetWindowViewportHeight() const;
-
 	private:
-		void SetWindowViewport(IN const int nWidth, IN const int nHeight);
 		void Draw();
 
 	private:
@@ -43,8 +41,7 @@ namespace engine
 		glm::mat4 m_oProjectionMatrix = glm::mat4(1);
 		std::vector<RenderCommand> m_oRenderCommands;
 
-		int m_nWidth = 0;
-		int m_nHeight = 0;
+		GraphicsContext& m_oGraphicsContext = GraphicsContext::GetInstance();
 
 		friend Application;
 	};

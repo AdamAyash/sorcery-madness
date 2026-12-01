@@ -13,7 +13,9 @@ namespace engine
 
 	bool BaseGameLayer::OnAttach()
 	{
-		if (!this->LoadContent())
+		Initialize();
+
+		if (!LoadContent())
 		{
 			//TODO LOG
 			return false;
@@ -27,11 +29,11 @@ namespace engine
 		return true;
 	}
 
-	void BaseGameLayer::OnUpdate()
+	void BaseGameLayer::OnUpdate(IN const GameTime& oGameTime)
 	{
 		for (auto& gameObjectIterator : m_oGameObjects)
 		{
-			gameObjectIterator->Update();
+			gameObjectIterator->OnUpdate(oGameTime);
 		}
 	}
 

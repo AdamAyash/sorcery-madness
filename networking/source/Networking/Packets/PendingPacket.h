@@ -3,7 +3,7 @@
 #include "Packet.h"
 #include <chrono>
 #include <vector>
-#include "../NetworkingGlobals.h"
+#include "../NetworkingConfig.h"
 #include "../SocketAddress.h"
 
 namespace networking

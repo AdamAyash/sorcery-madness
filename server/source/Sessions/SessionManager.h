@@ -9,14 +9,13 @@ class Session;
 
 class SessionManager final : public common::NonCopyableObject
 {
-private:
+public:
 	SessionManager();
 
 public:
 	~SessionManager();
 
 public:
-	static SessionManager &GetInstance();
 	std::optional<int> CreateSession(const IN networking::SocketAddress &oClientSocketAddress);
 	const Session &GetSession(const IN int nSessionId) const;
 

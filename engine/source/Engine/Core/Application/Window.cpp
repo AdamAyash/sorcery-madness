@@ -29,9 +29,7 @@ namespace engine
 			oWindowProperties.m_strTitle.c_str()
 			, nullptr, nullptr);
 
-
 		ASSERT(m_pWindow);
-
 		LOG_INFO("Creating window {0} ({1}, {2})", oWindowProperties.m_strTitle, oWindowProperties.m_nWidth, oWindowProperties.m_nHeight);
 
 		glfwMakeContextCurrent(m_pWindow);
@@ -42,7 +40,7 @@ namespace engine
 
 		oOpenGLContext.DisplayOpenGLContextInfo();
 
-		glfwSetWindowCloseCallback(m_pWindow, [](GLFWwindow* pWindow)
+		glfwSetWindowCloseCallback(m_pWindow, [](GLFWwindow*)
 		{
 			events::WindowCloseEvent oWindowCloseEvent;
 			SUBMIT_EVENT(oWindowCloseEvent);
@@ -54,9 +52,12 @@ namespace engine
 			SUBMIT_EVENT(oWindowResizeEvent);
 
 			glViewport(0, 0, nWidth, nHeight);
+
+			const Window& oWindow = *reinterpret_cast<const Window*>(glfwGetWindowUserPointer(pWindow));
+			oWindow.m_oGraphicsContext.SetViewport(nWidth, nHeight);
 		});
 
-		glfwSetKeyCallback(m_pWindow, [](GLFWwindow* pWindow, int nKey, int, int nAction, int)
+		glfwSetKeyCallback(m_pWindow, [](GLFWwindow*, int nKey, int, int nAction, int)
 		{
 			auto& inputManager = InputManager::GetInstance();
 
@@ -66,6 +67,9 @@ namespace engine
 			else if (nAction == GLFW_RELEASE)
 				inputManager.SetKeyPressed(nKey, false);
 		});
+
+		glViewport(0, 0, oWindowProperties.m_nWidth, oWindowProperties.m_nHeight);
+		m_oGraphicsContext.SetViewport(oWindowProperties.m_nWidth, oWindowProperties.m_nHeight);
 	}
 
 	void Window::ShutDown()

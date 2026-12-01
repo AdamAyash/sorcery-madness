@@ -17,8 +17,11 @@ namespace networking
 
 	public:
 		virtual bool Open();
+
+	public:
 		int Send(IN const char* pMessageBuffer, IN const int nMessageBufferSizeInBytes, IN const SocketAddress* pSocketAddress = nullptr) const;
 		int Receive(OUT char* pMessageBuffer, OUT SocketAddress* pSenderAddress = nullptr) const;
+		const SocketAddress GetAddress() const;
 		void Close();
 
 	protected:

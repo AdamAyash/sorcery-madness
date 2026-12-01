@@ -3,6 +3,7 @@
 #include "glad/glad.h"
 #include <GLFW/glfw3.h>
 #include <Common/Common.h>
+#include "../../Graphics/GraphicsContext.h"
 
 #define DEFAULT_WINDOW_WIDTH 1600
 #define DEFAULT_WINDOW_HEIGHT 900
@@ -45,5 +46,6 @@ namespace engine
 
 	private:
 		GLFWwindow* m_pWindow = nullptr;
+		GraphicsContext& m_oGraphicsContext = GraphicsContext::GetInstance();
 	};
 };

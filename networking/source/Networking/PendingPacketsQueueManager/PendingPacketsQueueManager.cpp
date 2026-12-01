@@ -1,8 +1,7 @@
 #include "PendingPacketsQueueManager.h"
 #include "../Packets/PendingPacket.h"
 #include "../Packets/ReceivedPacket.h"
-#include "../NetworkingGlobals.h"
-#include <optional>
+#include "../NetworkingConfig.h"
 
 namespace networking
 {
@@ -16,13 +15,16 @@ namespace networking
 
 	void PendingPacketsQueueManager::Submit(IN PendingPacket& oPendingPacket)
 	{
+		const PendingPacketKey oPendingPacketKey = std::make_pair(oPendingPacket.oDestinationAddress.GetUniqueId(),
+			oPendingPacket.oPacketHeader.nnRequestId);
+
 		oPendingPacket.oLastSentTimeStamp = common::Clock::now();
-		m_oPendingPacketsQueue[oPendingPacket.oPacketHeader.nnRequestId] = oPendingPacket;
+		m_oPendingPacketsQueue[oPendingPacketKey] = oPendingPacket;
 	}
 
-	void PendingPacketsQueueManager::Remove(IN const __int64 nnPendingPacketId)
+	void PendingPacketsQueueManager::Remove(IN const const PendingPacketKey& oPendingPacketKey)
 	{
-		m_oPendingPacketsQueue.erase(nnPendingPacketId);
+		m_oPendingPacketsQueue.erase(oPendingPacketKey);
 	}
 
 	const std::vector<PendingPacket>& PendingPacketsQueueManager::GetPacketsToRetry()
@@ -34,7 +36,7 @@ namespace networking
 		{
 			if (pendingPacketIterator->second.sRetryCount >= n_MAX_PACKET_RETRY_COUNT)
 			{
-				LOG_WARN("Packet #{0} dropped after {1} retries", pendingPacketIterator->first, n_MAX_PACKET_RETRY_COUNT);
+				LOG_WARN("Packet #{0} dropped after {1} retries", pendingPacketIterator->first.second, n_MAX_PACKET_RETRY_COUNT);
 				pendingPacketIterator = m_oPendingPacketsQueue.erase(pendingPacketIterator);
 				continue;
 			}
@@ -44,6 +46,12 @@ namespace networking
 
 			if (oCurrentTimeStamp - pendingPacketIterator->second.oLastSentTimeStamp >= oPacketRetryTimeoutInSeconds)
 			{
+				if (pendingPacketIterator->second.nPacketRetryTimeoutInSeconds >= n_MAX_PACKET_RETRY_TIMEOUT_IN_SECONDS_FOR_UNLIMITED_POLICY)
+				{
+					pendingPacketIterator = m_oPendingPacketsQueue.erase(pendingPacketIterator);
+					continue;
+				}
+
 				if (pendingPacketIterator->second.oPacketHeader.eRetryPolicy == PacketRetryPolicy::Unlimited)
 				{
 					pendingPacketIterator->second.nPacketRetryTimeoutInSeconds += 2;
@@ -61,11 +69,5 @@ namespace networking
 		}
 
 		return m_oPendingPacketsRegisteredForRetry;
-	}
-
-	std::optional<__int64> PendingPacketsQueueManager::FindPendingPacket(const ReceivedPacket& oPacket) const
-	{
-		const auto it = m_oPendingPacketsQueue.find(oPacket.nnRequestId);
-		return it != m_oPendingPacketsQueue.end() ? std::optional(it->first) : std::nullopt;
 	}
 }

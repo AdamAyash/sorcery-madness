@@ -25,7 +25,7 @@ Server::~Server()
 bool Server::Start()
 {
 	common::Timer oTimer;
-	common::Logger::Init("Server instance");
+	common::Logger::Init("Server");
 
 	LOG_INFO("Protocol version: {0}", networking::ProtocolVersion::GetVersion());
 	LOG_INFO("Server is starting...");
@@ -44,8 +44,11 @@ bool Server::Start()
 		return false;
 	}
 
+	m_oSessionManager = common::CreateScope<SessionManager>();
 	m_oServerContext = common::CreateScope<ServerContext>();
-	m_oServerPacketProcessor = common::CreateScope<ServerPacketProcessor>(*m_oServerContext, *static_cast<ServerEndpoint *>(this));
+
+	m_oServerPacketProcessor = common::CreateScope<ServerPacketProcessor>(*m_oServerContext, 
+		*static_cast<ServerEndpoint*>(this), *m_oSessionManager);
 
 	m_bIsRunning = true;
 
@@ -120,7 +123,7 @@ void Server::Update()
 	for (int index = 0; index < nPlayerCount; ++index)
 	{
 		const auto nSessionId = oUpdateWorldStatePacket.playerStateDataArray[index].nSessionId;
-		const auto oClientAddress = SessionManager::GetInstance().GetSession(nSessionId).GetClientAddress();
+		const auto oClientAddress = m_oSessionManager->GetSession(nSessionId).GetClientAddress();
 
 		if (!SendPacket<networking::UpdateWorldStatePacket>(oUpdateWorldStatePacket, &oClientAddress))
 		{

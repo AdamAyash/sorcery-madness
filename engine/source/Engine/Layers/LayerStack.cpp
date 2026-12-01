@@ -40,7 +40,7 @@ namespace engine
 		}
 	}
 
-	void LayerStack::OnUpdate()
+	void LayerStack::OnUpdate(IN const GameTime& oGameTime)
 	{
 		for (size_t nIndex = m_oLayers.size(); nIndex > 0; nIndex--)
 		{
@@ -48,7 +48,7 @@ namespace engine
 			if (!pCurrentLayer)
 				continue;
 
-			pCurrentLayer->OnUpdate();
+			pCurrentLayer->OnUpdate(oGameTime);
 		}
 	}
 

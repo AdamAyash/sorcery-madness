@@ -43,8 +43,11 @@ namespace engine
 		virtual void UnBind() const override;
 		virtual void Destroy() override;
 
-		void AddLayout(IN const std::size_t nnStrideSize, OPTIONAL const  int nComponentSize = FOUR_COMPONENT_SIZE, OPTIONAL const GLenum eComponentType = GL_FLOAT,
-			OPTIONAL const GLboolean bNormalized = GL_FALSE, const void* pCurrentStrideOffset = (void*)0);
+		void AddLayout(IN const std::size_t nnStrideSize,
+			OPTIONAL const  int nComponentSize = FOUR_COMPONENT_SIZE,
+			OPTIONAL const void* pCurrentStrideOffset= (void*)0,
+			OPTIONAL const GLenum eComponentType = GL_FLOAT,
+			OPTIONAL const GLboolean bNormalized = GL_FALSE);
 
 		template<class DataType>
 		void Pack(IN std::vector<DataType>& pData, IN const GLenum usage)

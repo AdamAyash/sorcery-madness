@@ -5,6 +5,7 @@ namespace networking
 	enum class PacketTypes : uint16_t
 	{
 		Undefined,
+		Accept,
 		Connect,
 		ConnectionEstablished,
 		UpdateWorldState,
@@ -14,6 +15,8 @@ namespace networking
 	{
 		switch (ePacketType)
 		{
+		case PacketTypes::Accept:
+			return "Accept";
 		case PacketTypes::Connect:
 			return "Connect";
 		case PacketTypes::ConnectionEstablished:

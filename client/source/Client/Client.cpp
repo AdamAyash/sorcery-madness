@@ -4,8 +4,8 @@
 #include <Networking/Packets/ConnectPacket.h>
 #include "GameContext/GameContext.h"
 
-Client::Client(const std::string &strServerIpAddress, const std::string &strPort, IN GameContext &oGameContext)
-	: NetworkEndpoint(strServerIpAddress, strPort), m_oGameContext(oGameContext)
+Client::Client(const std::string &strServerIpAddress, const std::string &strPort)
+	: NetworkEndpoint(strServerIpAddress, strPort)
 {
 }
 
@@ -32,7 +32,7 @@ bool Client::Start()
 		return false;
 	}
 
-	m_oClientPacketProcessor = common::CreateScope<ClientPacketProcessor>(m_oGameContext);
+	//m_oClientPacketProcessor = common::CreateScope<ClientPacketProcessor>(m_oGameContext);
 
 	m_bIsRunning = true;
 
@@ -41,32 +41,18 @@ bool Client::Start()
 	return m_bIsRunning;
 }
 
-bool Client::IsPacketAlreadyQueued(IN const networking::ReceivedPacket &oReceivedPacket) const
-{
-	for (auto nIndex = 0; nIndex < m_oReceivedPacketsQueue.size(); ++nIndex)
-	{
-		auto oCurrentPacket = m_oReceivedPacketsQueue[nIndex];
-		if (oCurrentPacket.nnRequestId == oReceivedPacket.nnRequestId)
-			return false;
-	}
-
-	return true;
-}
-
-bool Client::ConnectToServer()
+bool Client::Connect()
 {
 	ASSERT(m_bIsRunning);
 
 	LOG_INFO("Connecting to the server...");
 
 	networking::ConnectPacket oConnectPacket;
-	if (!SendPacket<networking::ConnectPacket>(oConnectPacket, nullptr, networking::PacketSendStrategy::Reliable))
+	if (!SendPacket<networking::ConnectPacket>(oConnectPacket, nullptr))
 	{
 		// TODO LOG
 		return false;
 	}
-
-	m_oGameContext.SetClientStatusAsConnecting();
 
 	return true;
 }
@@ -80,11 +66,11 @@ void Client::Update()
 
 bool Client::ProcessPacket(const networking::ReceivedPacket &oReceivedPacket)
 {
-	if (!m_oClientPacketProcessor->ProcessPacket(oReceivedPacket))
-	{
-		// TODO LOG
-		return false;
-	}
+	//if (!m_oClientPacketProcessor->ProcessPacket(oReceivedPacket))
+	//{
+	//	// TODO LOG
+	//	return false;
+	//}
 
 	return true;
 }

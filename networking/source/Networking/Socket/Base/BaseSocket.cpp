@@ -111,6 +111,11 @@ namespace networking
 		return bytesReceived;
 	}
 
+	const SocketAddress BaseSocket::GetAddress() const
+	{
+		return m_oSocketAddress;
+	}
+
 	void BaseSocket::Close()
 	{
 		if (m_oSocket != INVALID_SOCKET)

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Packet.h"
-#include "../NetworkingGlobals.h"
+#include "../NetworkingConfig.h"
 
 namespace networking
 {

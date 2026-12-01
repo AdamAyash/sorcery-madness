@@ -60,7 +60,7 @@ namespace engine
 	{
 		m_oGameTime.Calculate();
 
-		m_pLayerStack->OnUpdate();
+		m_pLayerStack->OnUpdate(m_oGameTime);
 	}
 
 	void Application::Draw()
@@ -74,15 +74,14 @@ namespace engine
 		return m_pLayerStack->PushLayer(pLayer);
 	}
 
-	bool Application::OnWindowClose(IN const events::WindowCloseEvent &oWindowCloseEvent)
+	bool Application::OnWindowClose(IN const events::WindowCloseEvent&)
 	{
 		m_bIsRunning = false;
 		return true;
 	}
 
-	bool Application::OnWindowResize(IN const events::WindowResizeEvent &oWindowResizeEvent)
+	bool Application::OnWindowResize(IN const events::WindowResizeEvent&)
 	{
-		m_pRenderer2D->SetWindowViewport(oWindowResizeEvent.GetWidth(), oWindowResizeEvent.GetHeight());
 		return true;
 	}
 }

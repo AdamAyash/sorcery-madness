@@ -3,8 +3,11 @@
 #include <Networking/Packets/ConnectPacket.h>
 #include <Networking/Networking.h>
 
-ServerPacketProcessor::ServerPacketProcessor(IN ServerContext &oServerContext, IN ServerEndpoint &oServerEndpoint)
-	: m_oServerContext(oServerContext), m_oServerEndpoint(oServerEndpoint)
+ServerPacketProcessor::ServerPacketProcessor(IN ServerContext &oServerContext, IN ServerEndpoint &oServerEndpoint
+, IN SessionManager& oSessionManager)
+	: m_oServerContext(oServerContext)
+	, m_oServerEndpoint(oServerEndpoint)
+	, m_oSessionManager(oSessionManager)
 {
 }
 
@@ -20,7 +23,7 @@ bool ServerPacketProcessor::ProcessPacket(const networking::ReceivedPacket &oRec
 		return ProcessClientConnectionRequest(oReceivedPacket);
 
 	default:
-		LOG_ERROR("Unsupported packet type: ", static_cast<int>(oReceivedPacket.ePacketType));
+		LOG_ERROR("Unsupported packet type: {0}", static_cast<int>(oReceivedPacket.ePacketType));
 		return false;
 	}
 }
@@ -50,8 +53,7 @@ bool ServerPacketProcessor::ProcessClientConnectionRequest(IN const networking::
 
 	m_oServerContext.AddPlayer(oPlayerStateData);
 
-	if (!m_oServerEndpoint.SendPacket(oConnectionEstablishedPacket, &oReceivedPacket.oSocketAddress,
-									  networking::PacketSendStrategy::Reliable))
+	if (!m_oServerEndpoint.SendPacket(oConnectionEstablishedPacket, &oReceivedPacket.oSocketAddress))
 	{
 		// TODO LOG
 		return false;

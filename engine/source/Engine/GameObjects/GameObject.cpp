@@ -10,7 +10,7 @@ namespace engine
 	{
 	}
 
-	void GameObject::Update()
+	void GameObject::OnUpdate(IN const engine::GameTime&)
 	{
 	}
 }

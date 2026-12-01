@@ -74,8 +74,11 @@ namespace engine
 		}
 	}
 
-	void VertexBuffer::AddLayout(IN const std::size_t nnStrideSize, OPTIONAL const  int nComponentSize /*= FOUR_COMPONENT_SIZE*/, OPTIONAL const GLenum eComponentType /*= GL_FLOAT*/,
-		OPTIONAL const GLboolean bNormalized /*= GL_FALSE*/, const void* pCurrentStrideOffset/* = (void*)0*/)
+	void VertexBuffer::AddLayout(IN const std::size_t nnStrideSize, 
+		OPTIONAL const  int nComponentSize /*= FOUR_COMPONENT_SIZE*/,
+		OPTIONAL const void* pCurrentStrideOffset/* = (void*)0*/,
+		OPTIONAL const GLenum eComponentType /*= GL_FLOAT*/,
+		OPTIONAL const GLboolean bNormalized /*= GL_FALSE*/)
 	{
 		const auto oBufferLayout = common::CreateReference<VertexBufferLayout>(m_nBufferLayoutCounter++, nnStrideSize, nComponentSize, eComponentType, bNormalized, pCurrentStrideOffset);
 		m_oVertexBufferLayoutArray.push_back(oBufferLayout);

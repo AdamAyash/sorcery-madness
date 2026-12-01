@@ -5,8 +5,9 @@
 #include "Socket/Base/BaseSocket.h"
 #include "Packets/PacketHeader.h"
 #include "Packets/PendingPacket.h"
+#include "Packets/AcceptPacket.h"
 #include "WinsockContext/WinsockContext.h"
-#include "PacketSendStrategy.h"
+#include "RevievedPacketsHistory/RecievedPacketsHistory.h"
 #include "PendingPacketsQueueManager/PendingPacketsQueueManager.h"
 #include <vector>
 #include <type_traits>
@@ -33,13 +34,11 @@ namespace networking
 
 	public:
 		virtual bool Start() PURE;
-		virtual bool IsPacketAlreadyQueued(IN const ReceivedPacket &oReceivedPacket) const PURE;
 		virtual bool ProcessPacket(IN const ReceivedPacket &oReceivedPacket) PURE;
 
 	public:
 		template <class TPacket>
-		bool SendPacket(IN TPacket &oPacket, IN const SocketAddress *pSocketAddress = nullptr,
-						IN const PacketSendStrategy ePacketSendStrategy = PacketSendStrategy::Unreliable)
+		bool SendPacket(IN TPacket &oPacket, IN const SocketAddress *pSocketAddress = nullptr)
 		{
 			static_assert(std::is_convertible_v<TPacket *, Packet *>,
 						  "TPacket must publicly inherit from Packet");
@@ -61,11 +60,12 @@ namespace networking
 				return false;
 			}
 
-			if (ePacketSendStrategy == PacketSendStrategy::Reliable)
+			if (pBasePacket->ePacketSendStrategy == PacketSendStrategy::Reliable)
 			{
 				PendingPacket oPendingPacket;
 				oPendingPacket.oPacketHeader = *pBasePacket;
 				oPendingPacket.oPacketSerializedData = std::vector<char>(pPacketData, pPacketData + sizeof(TPacket));
+				oPendingPacket.oDestinationAddress = pSocketAddress ? *pSocketAddress : m_oSocket->GetAddress();
 
 				m_oPendingPacketsQueueManager.Submit(oPendingPacket);
 			}
@@ -115,6 +115,35 @@ namespace networking
 					continue;
 				}
 
+				if (pPacketHeader->ePacketType == PacketTypes::Accept)
+				{
+					const auto pAcceptPacket = DeserializePacket<AcceptPacket>(messageBuffer);
+
+					const PendingPacketKey oPendingPacketKey = std::make_pair(oClientAddress.GetUniqueId(),
+						pAcceptPacket->nnAcceptedPacketkId);
+
+					m_oPendingPacketsQueueManager.Remove(oPendingPacketKey);
+					continue;
+				}
+
+				if (pPacketHeader->ePacketSendStrategy == PacketSendStrategy::Reliable)
+				{
+					AcceptPacket oAcceptPacket;
+					oAcceptPacket.nnAcceptedPacketkId = pPacketHeader->nnRequestId;
+					SendPacket<AcceptPacket>(oAcceptPacket, &oClientAddress);
+				}
+
+				if (!m_RecievedPacketsHistory.IsPacketInHistory(oClientAddress, pPacketHeader->nnRequestId))
+				{
+					LOG_WARN(
+						"Duplicate packet ignored | Type: {0} | RequestId: {1} | From: {2}",
+						GetPacketName(pPacketHeader->ePacketType),
+						pPacketHeader->nnRequestId,
+						oClientAddress.GetIpAddress());
+
+					continue;
+				}
+
 				LOG_DEBUG(
 					"Received packet | Type: {0} | RequestId: {1} | Size: {2} bytes | From: {3}",
 					GetPacketName(pPacketHeader->ePacketType),
@@ -128,25 +157,11 @@ namespace networking
 				oReceivedPacket.oSocketAddress = oClientAddress;
 				oReceivedPacket.nPacketSize = nBytesReceived;
 
-				if (!IsPacketAlreadyQueued(oReceivedPacket))
-				{
-					LOG_WARN(
-						"Duplicate packet ignored | Type: {0} | RequestId: {1} | From: {2}",
-						GetPacketName(oReceivedPacket.ePacketType),
-						oReceivedPacket.nnRequestId,
-						oReceivedPacket.oSocketAddress.GetIpAddress());
-					continue;
-				}
-
 				memcpy(oReceivedPacket.oPacketPayload, messageBuffer, nBytesReceived);
 				memset(messageBuffer, 0, nBytesReceived);
 
-				const auto nnPendingPacketId = m_oPendingPacketsQueueManager.FindPendingPacket(oReceivedPacket);
-
-				if (nnPendingPacketId.has_value())
-					m_oPendingPacketsQueueManager.Remove(*nnPendingPacketId);
-
 				m_oReceivedPacketsQueue.push_back(oReceivedPacket);
+				m_RecievedPacketsHistory.AddToHistory(oClientAddress, pPacketHeader->nnRequestId);
 			}
 		}
 
@@ -170,7 +185,7 @@ namespace networking
 				const char *pPacketData = oPendingPacket.oPacketSerializedData.data();
 				const auto nPacketSizeInBytes = static_cast<int>(oPendingPacket.oPacketSerializedData.size());
 
-				if (!SendPacketInternal(pPacketData, nPacketSizeInBytes))
+				if (!SendPacketInternal(pPacketData, nPacketSizeInBytes, &oPendingPacket.oDestinationAddress))
 				{
 					// TODO LOG
 				}
@@ -221,6 +236,7 @@ namespace networking
 
 		std::vector<networking::ReceivedPacket> m_oReceivedPacketsQueue;
 
+		RecievedPacketsHistory m_RecievedPacketsHistory;
 		PendingPacketsQueueManager m_oPendingPacketsQueueManager;
 
 	private:
