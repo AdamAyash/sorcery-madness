@@ -2,8 +2,8 @@
 
 #include <Networking/NetworkEndpoint.h>
 #include <Networking/Socket/Socket.h>
-#include "ClientPacketProcessor/ClientPacketProcessor.h"
 #include <Networking/Packets/ReceivedPacket.h>
+#include "ConnectionStatuses.h"
 
 class Client final : public networking::NetworkEndpoint<networking::Socket>
 {
@@ -13,7 +13,6 @@ public:
 
 public:
 	bool Start() override;
-	bool Connect();
 	void Update();
 
 private:
@@ -21,7 +20,6 @@ private:
 
 private:
 	bool m_bIsRunning = false;
-	ClientConnectionStatuses m_eClientConnectionStatus = ClientConnectionStatuses::Disconnected;
-	//common::Scope<ClientPacketProcessor> m_oClientPacketProcessor;
+	ConnectionStatuses m_eConnectionStatus = ConnectionStatuses::Disconnected;
 	std::vector<networking::ReceivedPacket> m_oReceivedPackets;
 };

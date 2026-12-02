@@ -2,11 +2,6 @@
 
 #include <Common/Common.h>
 #include "Networking.h"
-#include "Socket/Base/BaseSocket.h"
-#include "Packets/PacketHeader.h"
-#include "Packets/PendingPacket.h"
-#include "Packets/AcceptPacket.h"
-#include "WinsockContext/WinsockContext.h"
 #include "RevievedPacketsHistory/RecievedPacketsHistory.h"
 #include "PendingPacketsQueueManager/PendingPacketsQueueManager.h"
 #include <vector>
@@ -33,7 +28,20 @@ namespace networking
 		}
 
 	public:
-		virtual bool Start() PURE;
+		virtual bool Start()
+		{
+			LOG_INFO("Protocol version: {0}", networking::ProtocolVersion::GetVersion());
+
+			m_oWinsockContext = common::CreateScope<networking::WinsockContext>();
+			if (!m_oWinsockContext->Initialize())
+			{
+				LOG_ERROR("An error occurred while initializing winsock context");
+				return false;
+			}
+
+			return true;
+		}
+
 		virtual bool ProcessPacket(IN const ReceivedPacket &oReceivedPacket) PURE;
 
 	public:
@@ -133,7 +141,7 @@ namespace networking
 					SendPacket<AcceptPacket>(oAcceptPacket, &oClientAddress);
 				}
 
-				if (!m_RecievedPacketsHistory.IsPacketInHistory(oClientAddress, pPacketHeader->nnRequestId))
+				if (m_RecievedPacketsHistory.IsPacketInHistory(oClientAddress, pPacketHeader->nnRequestId))
 				{
 					LOG_WARN(
 						"Duplicate packet ignored | Type: {0} | RequestId: {1} | From: {2}",

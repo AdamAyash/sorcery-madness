@@ -1,5 +1,5 @@
 #include "GameApplication.h"
-#include "ExampleBaseGameLayer.h"
+#include "GameStates/ExampleGameState/ExampleBaseGameLayer.h"
 
 GameApplication::GameApplication()
 {
@@ -15,11 +15,6 @@ bool GameApplication::Initialize()
 	{
 		//TODO ERROR.
 		return false;
-	}
-
-	if (!m_oClient.Connect())
-	{
-
 	}
 
 	/*if (!PushLayer(new ExampleBaseGameLayer()))

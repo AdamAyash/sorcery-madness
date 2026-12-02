@@ -4,7 +4,7 @@
 #include <chrono>
 #include <vector>
 #include "../NetworkingConfig.h"
-#include "../SocketAddress.h"
+#include "../Socket/SocketAddress.h"
 
 namespace networking
 {

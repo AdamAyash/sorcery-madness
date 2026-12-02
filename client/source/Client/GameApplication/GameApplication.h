@@ -1,7 +1,6 @@
 #pragma once
 
 #include <Engine/Core/Application/Application.h>
-#include "Client/Client.h"
 
 class GameApplication : public engine::Application
 {
@@ -13,5 +12,4 @@ protected:
 	bool Initialize() override;
 
 private:
-	Client m_oClient;
 };

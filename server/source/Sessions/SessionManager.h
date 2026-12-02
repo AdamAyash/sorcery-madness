@@ -1,9 +1,9 @@
 #pragma once
 
 #include <Common/Common.h>
-#include <Networking/SocketAddress.h>
 #include <optional>
 #include <unordered_map>
+#include <Networking/Socket/SocketAddress.h>
 
 class Session;
 

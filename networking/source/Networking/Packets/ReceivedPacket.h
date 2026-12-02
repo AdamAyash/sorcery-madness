@@ -2,8 +2,8 @@
 
 #include <Common/Common.h>
 #include "PacketHeader.h"
-#include "../SocketAddress.h"
 #include "../NetworkingConfig.h"
+#include "../Socket/SocketAddress.h"
 
 namespace networking
 {

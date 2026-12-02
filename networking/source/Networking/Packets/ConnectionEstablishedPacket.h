@@ -9,6 +9,7 @@ namespace networking
 		ConnectionEstablishedPacket()
 		{
 			ePacketType = PacketTypes::ConnectionEstablished;
+			ePacketSendStrategy = PacketSendStrategy::Reliable;
 		}
 
 		int nPlayerSessionId = 0;

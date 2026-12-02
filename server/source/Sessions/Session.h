@@ -1,8 +1,8 @@
 #pragma once
 
 #include <Common/Common.h>
-#include "Networking/SocketAddress.h"
-	 
+#include <Networking/Socket/SocketAddress.h>	 
+
 class Session final
 {
 public:

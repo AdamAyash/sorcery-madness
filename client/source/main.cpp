@@ -1,4 +1,4 @@
-#include "GameApplication.h"
+#include "Client/GameApplication/GameApplication.h"
 
 int main()
 {

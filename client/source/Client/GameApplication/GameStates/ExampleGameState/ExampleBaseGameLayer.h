@@ -4,9 +4,9 @@
 #include <Engine/Layers/BaseGameLayer.h>
 #include <Engine/Graphics/OpenGL/Shader.h>
 #include <Engine/Graphics/Renderer2D/Renderer2D.h>
-#include "Client/PlayerGameObject.h"
 #include <Engine/EventSystem/Event.h>
 #include <Engine/Core/Application/GameTime.h>
+#include "PlayerGameObject.h"
 
 class ExampleBaseGameLayer : public engine::BaseGameLayer
 {

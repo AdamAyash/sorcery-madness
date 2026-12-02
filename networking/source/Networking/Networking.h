@@ -3,6 +3,12 @@
 #include "Packets/ReceivedPacket.h"
 #include "Packets/Packet.h"
 #include <memory>
+#include "Socket/Base/BaseSocket.h"
+#include "Packets/PacketHeader.h"
+#include "Packets/PendingPacket.h"
+#include "Packets/AcceptPacket.h"
+#include "WinsockContext/WinsockContext.h"
+#include "Version/ProtocolVersion.h"
 
 namespace networking
 {

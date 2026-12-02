@@ -1,6 +1,6 @@
 #pragma once
 
-enum class ClientConnectionStatuses
+enum class ConnectionStatuses
 {
 	Disconnected,
 	Connecting,

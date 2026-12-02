@@ -10,6 +10,7 @@ namespace networking
 		{
 			ePacketType = networking::PacketTypes::Connect;
 			eRetryPolicy = PacketRetryPolicy::Unlimited;
+			ePacketSendStrategy = PacketSendStrategy::Reliable;
 		}
 	};
 }
