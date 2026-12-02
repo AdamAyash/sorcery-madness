@@ -1,11 +1,11 @@
 #include "Texture2D.h"
+#include "stb_image.h"
+#include "glad/glad.h"
 
 namespace engine
 {
 	Texture2D::Texture2D(IN unsigned int nWidth, IN unsigned int nHeight, const PBYTE pTextureData)
-		: m_nWidth(nWidth)
-		, m_nHeight(nHeight)
-		, m_pTextureData(pTextureData)
+		: m_nWidth(nWidth), m_nHeight(nHeight), m_pTextureData(pTextureData)
 	{
 		Generate();
 	}
@@ -39,6 +39,8 @@ namespace engine
 
 	void Texture2D::Destroy()
 	{
+		glDeleteTextures(1, &m_nObjectID);
+		stbi_image_free(m_pTextureData);
 	}
 
 	constexpr inline unsigned int Texture2D::GetWidth() const

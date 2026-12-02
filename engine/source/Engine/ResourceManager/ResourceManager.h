@@ -5,7 +5,6 @@
 #include <mutex>
 #include <Common/Common.h>
 #include "../Graphics/OpenGL/OpenGLObject.h"
-#include "../GameObjects/Material.h"
 
 namespace engine
 {

@@ -1,13 +1,12 @@
 #pragma once
 
 #include <Common/Common.h>
-#include <glad/glad.h>
 
 #define INVALID_OBJECT_ID 0
 
 namespace engine
 {
-	class OpenGLObject
+	class OpenGLObject : public common::NonCopyableObject
 	{
 	protected:
 		OpenGLObject();

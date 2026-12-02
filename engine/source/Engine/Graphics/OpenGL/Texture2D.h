@@ -28,4 +28,3 @@ namespace engine
 		const PBYTE m_pTextureData;
 	};
 }
-

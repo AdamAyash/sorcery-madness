@@ -61,8 +61,7 @@ namespace engine
 			return false;
 		}
 
-		Texture2D oTexture2D(nWidth, nHeight, pTextureData);
-		common::Reference<Texture2D> pTexture2D = common::CreateReference<Texture2D>(oTexture2D);
+		common::Reference<Texture2D> pTexture2D = common::CreateReference<Texture2D>(nWidth, nHeight, pTextureData);
 
 		m_ResourcesMap[strResourceName] = pTexture2D;
 

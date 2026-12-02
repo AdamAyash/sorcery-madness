@@ -1,8 +1,6 @@
 
 #include "Timer.h"
 
-#define ONE_THOUSAND_OF_A_SECOND 1000.0f
-
 namespace common
 {
 	Timer::Timer()
@@ -20,11 +18,11 @@ namespace common
 
 	float Timer::Elapsed()
 	{
-		return static_cast<float>(std::chrono::duration_cast<std::chrono::seconds>(std::chrono::steady_clock::now() - m_oStartInterval).count());
+		return std::chrono::duration<float>(std::chrono::steady_clock::now() - m_oStartInterval).count();
 	}
 
 	float Timer::ElapsedMilliseconds()
 	{
-		return Elapsed() / ONE_THOUSAND_OF_A_SECOND;
+		return std::chrono::duration<float, std::milli>(std::chrono::steady_clock::now() - m_oStartInterval).count();
 	}
 }

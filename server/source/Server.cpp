@@ -53,6 +53,7 @@ void Server::Run()
 		const auto currentTime = common::Clock::now();
 
 		ReceivePackets();
+		ProcessPendingPackets();
 		ProcessPackets();
 
 		if (currentTime >= nextWorldStateUpdate)

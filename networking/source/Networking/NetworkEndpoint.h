@@ -6,7 +6,6 @@
 #include "PendingPacketsQueueManager/PendingPacketsQueueManager.h"
 #include <vector>
 #include <type_traits>
-#include <optional>
 
 namespace networking
 {

@@ -1,7 +1,6 @@
 #include "Application.h"
 #include "../../Layers/Base/ILayer.h"
 #include "../../EventSystem/EventDispatcher.h"
-#include "../../EventSystem/EventBus.h"
 
 namespace engine
 {
