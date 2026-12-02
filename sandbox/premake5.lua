@@ -1,4 +1,4 @@
-project "Client"
+project "Sandbox"
 kind "ConsoleApp"
 language "C++"
 cppdialect "C++23"

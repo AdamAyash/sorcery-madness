@@ -23,7 +23,7 @@ include "common"
 include "networking"
 
 -- Client
-include "client"
+include "sandbox"
 
 --Server
 include "server"
