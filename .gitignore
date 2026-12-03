@@ -137,3 +137,4 @@ conan_cache/
 # ---- Keep source assets, project scripts and dependencies ----
 # Do not ignore source code, shaders, models, textures,
 # audio, premake5.lua, or tracked vendor dependencies.
+/engine/source/Engine/Graphics/OpenGL/VertexBuffer.h
