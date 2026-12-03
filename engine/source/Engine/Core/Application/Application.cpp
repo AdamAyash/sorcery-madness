@@ -1,6 +1,7 @@
 #include "Application.h"
 #include "../../Layers/Base/ILayer.h"
 #include "../../EventSystem/EventDispatcher.h"
+#include "../../ResourceManager/ResourceManager.h"
 
 namespace engine
 {
@@ -10,7 +11,7 @@ namespace engine
 
 	Application::~Application()
 	{
-		UNREGISTER_EVENT_LISTENER(this);
+		ShutDown();
 	}
 
 	bool Application::Initialize()
@@ -82,5 +83,11 @@ namespace engine
 	bool Application::OnWindowResize(IN const events::WindowResizeEvent&)
 	{
 		return true;
+	}
+
+	void Application::ShutDown()
+	{
+		UNREGISTER_EVENT_LISTENER(this);
+		ResourceManager::GetInstance().Clear();
 	}
 }

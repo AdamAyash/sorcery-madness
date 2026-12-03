@@ -8,6 +8,7 @@
 
 namespace engine
 {
+	class Application;
 	class Shader;
 
 	class  ResourceManager final
@@ -49,5 +50,8 @@ namespace engine
 	private:
 		std::map <std::string, common::Reference<OpenGLObject>> m_ResourcesMap;
 		static std::mutex m_oMutex;
+
+		friend Application;
 	};
+
 }

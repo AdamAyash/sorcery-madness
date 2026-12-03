@@ -1,7 +1,9 @@
 #include "ResourceManager.h"
 #include "../Graphics/OpenGL/Shader.h"
 #include "../Graphics/OpenGL/Texture2D.h"
+#include "../GameObjects/Material.h"
 #include "stb_image.cpp"
+#include "../Core/Application/Application.h"
 
 namespace engine
 {

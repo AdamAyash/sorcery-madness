@@ -17,10 +17,5 @@ bool GameApplication::Initialize()
 		return false;
 	}
 
-	/*if (!PushLayer(new ExampleBaseGameLayer()))
-	{
-		return false;
-	}*/
-
 	return true;
 }

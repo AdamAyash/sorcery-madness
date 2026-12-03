@@ -38,6 +38,8 @@ namespace engine
 		bool OnWindowClose(IN const events::WindowCloseEvent &oWindowCloseEvent);
 		bool OnWindowResize(IN const events::WindowResizeEvent &oWindowResizeEvent);
 
+		void ShutDown();
+
 	private:
 		bool m_bIsRunning = false;
 

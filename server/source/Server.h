@@ -16,7 +16,7 @@ public:
 
 private:
 	bool ProcessPacket(const networking::ReceivedPacket &oReceivedPacket) override;
-	void Update();
+	void Simulate();
 
 private:
 	bool m_bIsRunning = false;

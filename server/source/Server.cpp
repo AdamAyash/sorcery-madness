@@ -58,7 +58,7 @@ void Server::Run()
 
 		if (currentTime >= nextWorldStateUpdate)
 		{
-			Update();
+			Simulate();
 			nextWorldStateUpdate += WORLD_STATE_RATE;
 		}
 	}
@@ -69,6 +69,6 @@ bool Server::ProcessPacket(const networking::ReceivedPacket &oReceivedPacket)
 	return true;
 }
 
-void Server::Update()
+void Server::Simulate()
 {
 }
