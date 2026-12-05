@@ -1,10 +1,14 @@
 
 #pragma once
 
+#include <Engine/Layers/BaseGameLayer.h>
+
+class GameContext;
+
 class ConnectingGameStateLayer : public engine::BaseGameLayer
 {
 public:
-	ConnectingGameStateLayer();
+	ConnectingGameStateLayer(IN GameContext& oGameContext);
 	~ConnectingGameStateLayer();
 
 public:
@@ -16,4 +20,5 @@ private:
 	bool LoadContent() override;
 
 private:
+	GameContext& m_oGameContext;
 };

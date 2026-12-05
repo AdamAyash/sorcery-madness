@@ -4,7 +4,6 @@ GameContext::GameContext()
 {
 }
 
-
 GameContext::~GameContext()
 {
 }

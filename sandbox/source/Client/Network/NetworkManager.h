@@ -9,5 +9,5 @@ public:
 	~NetworkManager();
 
 private:
-	Client m_oClient;
+	common::Scope<Client> m_oClient = nullptr;
 };
