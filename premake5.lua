@@ -22,7 +22,10 @@ include "common"
 --Networking
 include "networking"
 
--- Client
+--Game Shared
+include "gameShared"
+
+-- Sandbox
 include "sandbox"
 
 --Server
@@ -34,3 +37,9 @@ include "engine"
 group "Dependencies"
 include "vendor/GLFW"
 group ""
+
+externalwarnings "Off"
+externalincludedirs
+{
+    IncludeDirectories["spdlog"]
+}

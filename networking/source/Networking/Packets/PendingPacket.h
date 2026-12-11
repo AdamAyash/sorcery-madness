@@ -15,9 +15,11 @@ namespace networking
 			nPacketRetryTimeoutInSeconds = n_MAX_PACKET_RETRY_TIMEOUT_IN_SECONDS;
 		}
 
-		PacketHeader oPacketHeader;
+		uint32_t nRequestId = 0;
+		PacketTypes ePacketType = PacketTypes::Undefined;
+		PacketRetryPolicy eRetryPolicy = PacketRetryPolicy::Limited;
 		short sRetryCount = 0;
-		std::vector<char> oPacketSerializedData;
+		std::vector<uint8_t> oPacketSerializedData;
 		int nPacketRetryTimeoutInSeconds = 0;
 		SocketAddress oDestinationAddress;
 		std::chrono::steady_clock::time_point oLastSentTimeStamp;

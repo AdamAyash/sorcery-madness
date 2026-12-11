@@ -4,6 +4,7 @@
 #include <string>
 #include <winsock2.h>
 #include "../SocketAddress.h"
+#include <vector>
 
 namespace networking
 {
@@ -19,8 +20,8 @@ namespace networking
 		virtual bool Open();
 
 	public:
-		int Send(IN const char* pMessageBuffer, IN const int nMessageBufferSizeInBytes, IN const SocketAddress* pSocketAddress = nullptr) const;
-		int Receive(OUT char* pMessageBuffer, OUT SocketAddress* pSenderAddress = nullptr) const;
+		int Send(IN const uint8_t* pData, IN const int nDataSizeInBytes, IN const SocketAddress* pSocketAddress = nullptr) const;
+		int Receive(OUT std::vector<uint8_t>& oDataBuffer, OUT SocketAddress* pSenderAddress = nullptr) const;
 		const SocketAddress GetAddress() const;
 		void Close();
 

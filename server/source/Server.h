@@ -1,23 +1,26 @@
 #pragma once
 
 #include <Common/Common.h>
-#include <Networking/Socket/ServerSocket.h>
-#include <Networking/NetworkEndpoint.h>
+#include "ServerContext/ServerContext.h"
+#include "Networking/NetworkManager.h"
+#include "Actions/ServerActionManager/ServerActionManager.h"
 
-class Server final : public networking::NetworkEndpoint<networking::ServerSocket>
+class Server final
 {
 public:
-	Server(const std::string &strServerIpAddress, const std::string &strPort);
+	Server();
 	~Server();
 
 public:
-	bool Start() override;
 	void Run();
 
 private:
-	bool ProcessPacket(const networking::ReceivedPacket &oReceivedPacket) override;
+	bool ProcessActions();
 	void Simulate();
 
 private:
 	bool m_bIsRunning = false;
+	common::Scope<NetworkManager> m_oNetworkManager = nullptr;
+	common::Scope<ServerContext> m_oServerContext = nullptr;
+	ServerActionManager& m_oServerActionManager = ServerActionManager::GetInstance();
 };

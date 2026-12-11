@@ -16,13 +16,28 @@ void ConnectingGameStateLayer::OnEvent(engine::events::Event& oEvent)
 
 void ConnectingGameStateLayer::OnUpdate(IN const engine::GameTime& oGameTime)
 {
+	if(m_oGameContext.pNetworkClient->GetConnectionStatus() == ConnectionStatuses::Connected)
+	{
+		LOG_INFO("Successfully connected to the server.");
+	}
+
+	m_oGameContext.pNetworkClient->Update();
 }
 
 bool ConnectingGameStateLayer::Initialize()
 {
-	m_oGameContext.m_oNetworkManager.
+	m_oGameContext.pNetworkClient = common::CreateScope<NetworkClient>("127.0.0.1", "3000");
+
+	if(!m_oGameContext.pNetworkClient->Start())
+		return false;
+
+	if(!m_oGameContext.pNetworkClient->ConnectToServer())
+		return false;
+
+	return true;
 }
 
 bool ConnectingGameStateLayer::LoadContent()
 {
+	return true;
 }

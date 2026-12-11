@@ -1,11 +1,19 @@
 #pragma once
 
 #include <Common/Common.h>
-#include "Networking.h"
+#include <vector>
 #include "RevievedPacketsHistory/RecievedPacketsHistory.h"
 #include "PendingPacketsQueueManager/PendingPacketsQueueManager.h"
-#include <vector>
-#include <type_traits>
+#include "Packets/Impementations/AcceptPacket.h"
+#include "Packets/PendingPacket.h"
+#include "Packets/ReceivedPacket.h"
+#include "WinsockContext/WinsockContext.h"
+#include "Socket/SocketAddress.h"
+#include "NetworkingConfig.h"
+#include "Serialization/PacketWriter.h"
+#include "Serialization/PacketReader.h"
+#include "Version/ProtocolVersion.h"
+#include "Socket/Base/BaseSocket.h"
 
 namespace networking
 {
@@ -41,43 +49,39 @@ namespace networking
 			return true;
 		}
 
-		virtual bool ProcessPacket(IN const ReceivedPacket &oReceivedPacket) PURE;
+		virtual bool ProcessPacket(const IN ReceivedPacket& oReceivedPacket) PURE;
 
 	public:
-		template <class TPacket>
-		bool SendPacket(IN TPacket &oPacket, IN const SocketAddress *pSocketAddress = nullptr)
+		bool SendPacket(IN Packet& oPacket, IN const SocketAddress *pSocketAddress = nullptr)
 		{
-			static_assert(std::is_convertible_v<TPacket *, Packet *>,
-						  "TPacket must publicly inherit from Packet");
+			PacketHeader& oPacketHeader = oPacket.oPacketHeader;
 
-			Packet *const pBasePacket = static_cast<Packet *>(&oPacket);
-			if (!pBasePacket)
-			{
-				// TODO ERROR
-				return false;
-			}
+			if (oPacketHeader.nRequestId <= 0)
+				oPacketHeader.nRequestId = m_nnNextRequestId++;
 
-			if (pBasePacket->nnRequestId <= 0)
-				pBasePacket->nnRequestId = m_nnNextRequestId++;
+			PacketWriter oPacketWriter;
+			oPacket.Serialize(oPacketWriter);
 
-			const char *pPacketData = SerializePacket(oPacket);
+			const uint8_t* pPacketData = oPacketWriter.GetBufferData();
 			if (!pPacketData)
 			{
-				LOG_ERROR("An error occurred while serializing packet: {0}", GetPacketName(pBasePacket->ePacketType));
+				LOG_ERROR("An error occurred while serializing packet: {0}", GetPacketName(oPacketHeader.ePacketType));
 				return false;
 			}
 
-			if (pBasePacket->ePacketSendStrategy == PacketSendStrategy::Reliable)
+			if (oPacketHeader.ePacketSendStrategy == PacketSendStrategy::Reliable)
 			{
 				PendingPacket oPendingPacket;
-				oPendingPacket.oPacketHeader = *pBasePacket;
-				oPendingPacket.oPacketSerializedData = std::vector<char>(pPacketData, pPacketData + sizeof(TPacket));
+				oPendingPacket.nRequestId = oPacketHeader.nRequestId;
+				oPendingPacket.ePacketType = oPacketHeader.ePacketType;
+				oPendingPacket.eRetryPolicy = oPacketHeader.eRetryPolicy;
+				oPendingPacket.oPacketSerializedData = std::vector<uint8_t>(pPacketData, pPacketData + oPacketWriter.GetBufferSize());
 				oPendingPacket.oDestinationAddress = pSocketAddress ? *pSocketAddress : m_oSocket->GetAddress();
 
 				m_oPendingPacketsQueueManager.Submit(oPendingPacket);
 			}
 
-			if (!SendPacketInternal(pPacketData, sizeof(TPacket), pSocketAddress))
+			if (!SendPacketInternal(pPacketData, oPacketWriter.GetBufferSize(), pSocketAddress))
 			{
 				// TODO LOG
 				return false;
@@ -85,9 +89,9 @@ namespace networking
 
 			LOG_DEBUG(
 				"Packet sent | Type: {0} | RequestId: {1} | Size: {2} bytes",
-				GetPacketName(pBasePacket->ePacketType),
-				pBasePacket->nnRequestId,
-				sizeof(TPacket));
+				GetPacketName(oPacketHeader.ePacketType),
+				oPacketHeader.nRequestId,
+				oPacketWriter.GetBufferSize());
 
 			return true;
 		}
@@ -97,10 +101,10 @@ namespace networking
 		{
 			while (true)
 			{
-				char messageBuffer[n_MAX_PACKET_SIZE]{};
+				std::vector<uint8_t> oPacketData{};
 				SocketAddress oClientAddress;
 
-				const auto nBytesReceived = m_oSocket->Receive(messageBuffer, &oClientAddress);
+				const auto nBytesReceived = m_oSocket->Receive(oPacketData, &oClientAddress);
 				if (nBytesReceived == SOCKET_ERROR)
 				{
 					auto nNetworkError = WSAGetLastError();
@@ -111,41 +115,45 @@ namespace networking
 					return;
 				}
 
-				const PacketHeader *const pPacketHeader = reinterpret_cast<PacketHeader *>(messageBuffer);
+				PacketReader oPacketReader(oPacketData);
 
-				if (!pPacketHeader)
-					continue;
-
-				if (!ValidatePacketHeader(*pPacketHeader, nBytesReceived))
+				PacketHeader oPacketHeader;
+				if (!ValidatePacketHeader(nBytesReceived))
 				{
-					LOG_ERROR("The received packet is corrupted: {0}", GetPacketName(pPacketHeader->ePacketType));
+					LOG_ERROR("The received packet is corrupted: {0}", GetPacketName(oPacketHeader.ePacketType));
 					continue;
 				}
 
-				if (pPacketHeader->ePacketType == PacketTypes::Accept)
+				if (!oPacketHeader.Deserialize(oPacketReader))
 				{
-					const auto pAcceptPacket = DeserializePacket<AcceptPacket>(messageBuffer);
+					//TODO LOG
+					continue;
+				}
+
+				if (oPacketHeader.ePacketType == PacketTypes::Accept)
+				{
+					oPacketReader.Reset();
+
+					 AcceptPacket oAcceptPacket;
+					 if (!oAcceptPacket.Deserialize(oPacketReader))
+					 {
+						 //TODO LOG
+						 continue;
+					 }
 
 					const PendingPacketKey oPendingPacketKey = std::make_pair(oClientAddress.GetUniqueId(),
-						pAcceptPacket->nnAcceptedPacketkId);
+						oAcceptPacket.nAcceptedPacketRequestId);
 
 					m_oPendingPacketsQueueManager.Remove(oPendingPacketKey);
 					continue;
 				}
 
-				if (pPacketHeader->ePacketSendStrategy == PacketSendStrategy::Reliable)
-				{
-					AcceptPacket oAcceptPacket;
-					oAcceptPacket.nnAcceptedPacketkId = pPacketHeader->nnRequestId;
-					SendPacket<AcceptPacket>(oAcceptPacket, &oClientAddress);
-				}
-
-				if (m_RecievedPacketsHistory.IsPacketInHistory(oClientAddress, pPacketHeader->nnRequestId))
+				if (m_RecievedPacketsHistory.IsPacketInHistory(oClientAddress, oPacketHeader.nRequestId))
 				{
 					LOG_WARN(
 						"Duplicate packet ignored | Type: {0} | RequestId: {1} | From: {2}",
-						GetPacketName(pPacketHeader->ePacketType),
-						pPacketHeader->nnRequestId,
+						GetPacketName(oPacketHeader.ePacketType),
+						oPacketHeader.nRequestId,
 						oClientAddress.GetIpAddress());
 
 					continue;
@@ -153,22 +161,28 @@ namespace networking
 
 				LOG_DEBUG(
 					"Received packet | Type: {0} | RequestId: {1} | Size: {2} bytes | From: {3}",
-					GetPacketName(pPacketHeader->ePacketType),
-					pPacketHeader->nnRequestId,
+					GetPacketName(oPacketHeader.ePacketType),
+					oPacketHeader.nRequestId,
 					nBytesReceived,
 					oClientAddress.GetIpAddress());
 
 				ReceivedPacket oReceivedPacket;
-				oReceivedPacket.nnRequestId = pPacketHeader->nnRequestId;
-				oReceivedPacket.ePacketType = pPacketHeader->ePacketType;
+				oReceivedPacket.nRequestId = oPacketHeader.nRequestId;
+				oReceivedPacket.ePacketType = oPacketHeader.ePacketType;
 				oReceivedPacket.oSocketAddress = oClientAddress;
 				oReceivedPacket.nPacketSize = nBytesReceived;
 
-				memcpy(oReceivedPacket.oPacketPayload, messageBuffer, nBytesReceived);
-				memset(messageBuffer, 0, nBytesReceived);
+				oReceivedPacket.oPacketPayload = std::move(oPacketData);
 
 				m_oReceivedPacketsQueue.push_back(oReceivedPacket);
-				m_RecievedPacketsHistory.AddToHistory(oClientAddress, pPacketHeader->nnRequestId);
+				m_RecievedPacketsHistory.AddToHistory(oClientAddress, oPacketHeader.nRequestId);
+
+				if (oPacketHeader.ePacketSendStrategy == PacketSendStrategy::Reliable)
+				{
+					AcceptPacket oAcceptPacket;
+					oAcceptPacket.nAcceptedPacketRequestId = oPacketHeader.nRequestId;
+					SendPacket(oAcceptPacket, &oClientAddress);
+				}
 			}
 		}
 
@@ -189,26 +203,26 @@ namespace networking
 
 			for (const auto &oPendingPacket : oPendingPackets)
 			{
-				const char *pPacketData = oPendingPacket.oPacketSerializedData.data();
 				const auto nPacketSizeInBytes = static_cast<int>(oPendingPacket.oPacketSerializedData.size());
 
-				if (!SendPacketInternal(pPacketData, nPacketSizeInBytes, &oPendingPacket.oDestinationAddress))
+				if (!SendPacketInternal(oPendingPacket.oPacketSerializedData.data(), nPacketSizeInBytes, &oPendingPacket.oDestinationAddress))
 				{
 					// TODO LOG
 				}
 
 				LOG_DEBUG(
 					"Packet sent for retry | Type: {0} | RequestId: {1} | Size: {2} bytes",
-					GetPacketName(oPendingPacket.oPacketHeader.ePacketType),
-					oPendingPacket.oPacketHeader.nnRequestId,
+					GetPacketName(oPendingPacket.ePacketType),
+					oPendingPacket.nRequestId,
 					nPacketSizeInBytes);
 			}
 		}
 
 	private:
-		bool ValidatePacketHeader(IN const PacketHeader &packetHeader, IN const int nBytesReceived)
+		bool ValidatePacketHeader(IN const int nBytesReceived)
 		{
-			const auto nPacketSize = sizeof(PacketHeader);
+			PacketHeader oPacketHeader;
+			const auto nPacketSize = oPacketHeader.GetPacketSize();
 
 			if (nBytesReceived < nPacketSize)
 			{
@@ -221,7 +235,7 @@ namespace networking
 			return true;
 		}
 
-		bool SendPacketInternal(IN const char *pPacketData, IN const int nPacketSize, IN const SocketAddress *pSocketAddress = nullptr)
+		bool SendPacketInternal(IN const uint8_t *pPacketData, IN const int nPacketSize, IN const SocketAddress *pSocketAddress = nullptr)
 		{
 			const auto nBytesSent = m_oSocket->Send(pPacketData, nPacketSize, pSocketAddress);
 

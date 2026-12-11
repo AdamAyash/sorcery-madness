@@ -16,7 +16,7 @@ namespace networking
 	void PendingPacketsQueueManager::Submit(IN PendingPacket& oPendingPacket)
 	{
 		const PendingPacketKey oPendingPacketKey = std::make_pair(oPendingPacket.oDestinationAddress.GetUniqueId(),
-			oPendingPacket.oPacketHeader.nnRequestId);
+			oPendingPacket.nRequestId);
 
 		oPendingPacket.oLastSentTimeStamp = common::Clock::now();
 		m_oPendingPacketsQueue[oPendingPacketKey] = oPendingPacket;
@@ -52,7 +52,7 @@ namespace networking
 					continue;
 				}
 
-				if (pendingPacketIterator->second.oPacketHeader.eRetryPolicy == PacketRetryPolicy::Unlimited)
+				if (pendingPacketIterator->second.eRetryPolicy == PacketRetryPolicy::Unlimited)
 				{
 					pendingPacketIterator->second.nPacketRetryTimeoutInSeconds += 2;
 				}

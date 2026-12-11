@@ -2,7 +2,7 @@
 
 namespace networking
 {
-	enum class PacketRetryPolicy
+	enum class PacketRetryPolicy : uint16_t
 	{
 		Limited,
 		Unlimited

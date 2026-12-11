@@ -2,7 +2,7 @@
 
 namespace networking
 {
-    enum class PacketSendStrategy
+    enum class PacketSendStrategy : uint16_t
     {
         Unreliable,
         Reliable

@@ -26,7 +26,8 @@
     "group",
     "debugdir",
     "warnings",
-    "flags"
+    "flags",
+    "externalincludedirs"
   ],
   "cSpell.words": [
     "buildcfg",
@@ -35,6 +36,7 @@
     "COPYDIR",
     "cppdialect",
     "debugdir",
+    "externalincludedirs",
     "externalwarnings",
     "GLFW",
     "includedirs",

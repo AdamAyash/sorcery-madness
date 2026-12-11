@@ -6,9 +6,8 @@ namespace networking
 	{
 		Undefined,
 		Accept,
-		Connect,
-		ConnectionEstablished,
-		UpdateWorldState,
+		ConnectToServer,
+		ConnectionAccepted
 	};
 
 	inline const std::string GetPacketName(const PacketTypes ePacketType)
@@ -17,12 +16,11 @@ namespace networking
 		{
 		case PacketTypes::Accept:
 			return "Accept";
-		case PacketTypes::Connect:
-			return "Connect";
-		case PacketTypes::ConnectionEstablished:
-			return "ConnectionEstablished";
-		case PacketTypes::UpdateWorldState:
-			return "UpdateWorldState";
+		case PacketTypes::ConnectToServer:
+			return "ConnectToServer";
+		case PacketTypes::ConnectionAccepted:
+			return "ConnectionAccepted";
+
 		default:
 			return "Not implemented packet type.";
 		}

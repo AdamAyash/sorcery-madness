@@ -1,6 +1,7 @@
 #pragma once
 
-#include "../Network/NetworkManager.h"
+#include <Common/Common.h>
+#include "../Network/NetworkClient.h"
 #include "GameWorld.h"
 	 
 class GameContext
@@ -10,6 +11,6 @@ public:
 	~GameContext();
 
 public:
-	NetworkManager m_oNetworkManager;
-	GameWorld m_oGameWorld;
+	common::Scope<NetworkClient> pNetworkClient = nullptr;
+	common::Scope<GameWorld> pGameWorld = nullptr;
 };

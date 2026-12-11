@@ -13,12 +13,11 @@ namespace networking
 		{
 		}
 
-		__int64 nnRequestId = 0;
+		uint32_t nRequestId = 0;
+		SocketAddress oSocketAddress;
 		PacketTypes ePacketType = PacketTypes::Undefined;
 		int nPacketSize = 0;
-
-		SocketAddress oSocketAddress;
-		char oPacketPayload[n_MAX_PACKET_SIZE]{};
+		std::vector<uint8_t> oPacketPayload{};
 	};
 
 	using ReceivedPacketsList = std::vector<ReceivedPacket>;

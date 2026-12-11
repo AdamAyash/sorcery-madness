@@ -1,5 +1,5 @@
 #include "BaseSocket.h"
-#include "../../Networking.h"
+#include "../../NetworkingConfig.h"
 
 namespace networking
 {
@@ -55,7 +55,7 @@ namespace networking
 		return true;
 	}
 
-	int BaseSocket::Send(IN const char* pMessageBuffer, IN const int nMessageBufferSizeInBytes, 
+	int BaseSocket::Send(IN const uint8_t* pData, IN const int nDataSizeInBytes,
 		IN const SocketAddress* pSocketAddress /*= nullptr*/) const
 	{
 		if (m_oSocket == INVALID_SOCKET)
@@ -64,7 +64,7 @@ namespace networking
 			return SOCKET_ERROR;
 		}
 
-		if (nMessageBufferSizeInBytes <= 0)
+		if (nDataSizeInBytes <= 0)
 		{
 			//TODO ERROR
 			return SOCKET_ERROR;
@@ -77,8 +77,8 @@ namespace networking
 
 		auto nBytesSent = sendto(
 			m_oSocket,
-			pMessageBuffer,
-			nMessageBufferSizeInBytes,
+			reinterpret_cast<const char*>(pData),
+			nDataSizeInBytes,
 			0,
 			&pSocketAddress->Get(),
 			pSocketAddress->Size()
@@ -88,7 +88,8 @@ namespace networking
 	}
 
 
-	int BaseSocket::Receive(OUT char* pMessageBuffer, OUT SocketAddress* pSenderAddress /*= nullptr*/) const
+	int BaseSocket::Receive(OUT std::vector<uint8_t>& oDataBuffer,
+		OUT SocketAddress* pSenderAddress) const
 	{
 		if (m_oSocket == INVALID_SOCKET)
 		{
@@ -96,20 +97,37 @@ namespace networking
 			return SOCKET_ERROR;
 		}
 
-		sockaddr oAddressFrom {};
+		oDataBuffer.resize(n_MAX_PACKET_SIZE);
+
+		sockaddr_in oAddressFrom{};
 		int nAddressFromSizeInBytes = sizeof(oAddressFrom);
 
-		const int bytesReceived = recvfrom(m_oSocket, 
-			pMessageBuffer, 
-			n_MAX_PACKET_SIZE, 
-			0, 
-			&oAddressFrom, 
-			&nAddressFromSizeInBytes);
+		const int nBytesReceived = recvfrom(
+			m_oSocket,
+			reinterpret_cast<char*>(oDataBuffer.data()),
+			static_cast<int>(oDataBuffer.size()),
+			0,
+			reinterpret_cast<sockaddr*>(&oAddressFrom),
+			&nAddressFromSizeInBytes
+		);
+
+		if (nBytesReceived == SOCKET_ERROR)
+		{
+			const int nError = WSAGetLastError();
+
+			if (nError != WSAEWOULDBLOCK)
+				LOG_ERROR("recvfrom failed. Error: {}", nError);
+
+			oDataBuffer.clear();
+			return SOCKET_ERROR;
+		}
+
+		oDataBuffer.resize(nBytesReceived);
 
 		if (pSenderAddress)
-			pSenderAddress->Set(oAddressFrom);
+			pSenderAddress->Set(reinterpret_cast<sockaddr&>(oAddressFrom));
 
-		return bytesReceived;
+		return nBytesReceived;
 	}
 
 	const SocketAddress BaseSocket::GetAddress() const
