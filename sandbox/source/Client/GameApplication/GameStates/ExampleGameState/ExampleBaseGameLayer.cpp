@@ -1,5 +1,4 @@
 #include "ExampleBaseGameLayer.h"
-#include <Engine/Graphics/OpenGL/OpenGLQuad.h>
 #include "../../../LogMessages/ClientLogMessages.h"
 
 ExampleBaseGameLayer::ExampleBaseGameLayer()

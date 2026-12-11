@@ -2,7 +2,6 @@
 
 #include <Networking/NetworkEndpoint.h>
 #include <Networking/Socket/Socket.h>
-#include <Networking/Packets/Packet.h>
 
 enum class ConnectionStatuses
 {
