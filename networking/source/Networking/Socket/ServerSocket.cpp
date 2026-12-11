@@ -1,4 +1,5 @@
 #include "ServerSocket.h"
+#include "../LogMessages/NetworkingLogMessages.h"
 
 namespace networking
 {
@@ -15,13 +16,13 @@ namespace networking
 	{
 		if (!BASE::Open())
 		{
-			//TODO LOG
+			LOG_DEBUG(NET_LOG_SOCKET_OPEN_FAILED, m_strDomainAddress, m_strPort);
 			return false;
 		}
 
 		if (SOCKET_ERROR == bind(m_oSocket, &m_oSocketAddress.Get(), m_oSocketAddress.Size()))
 		{
-			LOG_ERROR("An error occurred while binding the socket on {0}:{1}", m_strDomainAddress, m_strPort);
+			LOG_ERROR(NET_LOG_SOCKET_BIND_FAILED, m_strDomainAddress, m_strPort, WSAGetLastError());
 			return false;
 		}
 

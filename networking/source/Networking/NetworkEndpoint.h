@@ -14,6 +14,7 @@
 #include "Serialization/PacketReader.h"
 #include "Version/ProtocolVersion.h"
 #include "Socket/Base/BaseSocket.h"
+#include "LogMessages/NetworkingLogMessages.h"
 
 namespace networking
 {
@@ -37,12 +38,12 @@ namespace networking
 	public:
 		virtual bool Start()
 		{
-			LOG_INFO("Protocol version: {0}", networking::ProtocolVersion::GetVersion());
+			LOG_INFO(NET_LOG_PROTOCOL_VERSION, networking::ProtocolVersion::GetVersion());
 
 			m_oWinsockContext = common::CreateScope<networking::WinsockContext>();
 			if (!m_oWinsockContext->Initialize())
 			{
-				LOG_ERROR("An error occurred while initializing winsock context");
+				LOG_ERROR(NET_LOG_WINSOCK_INIT_FAILED);
 				return false;
 			}
 
@@ -65,7 +66,7 @@ namespace networking
 			const uint8_t* pPacketData = oPacketWriter.GetBufferData();
 			if (!pPacketData)
 			{
-				LOG_ERROR("An error occurred while serializing packet: {0}", GetPacketName(oPacketHeader.ePacketType));
+				LOG_ERROR(NET_LOG_PACKET_SERIALIZE_FAILED, GetPacketName(oPacketHeader.ePacketType), oPacketHeader.nRequestId);
 				return false;
 			}
 
@@ -81,17 +82,23 @@ namespace networking
 				m_oPendingPacketsQueueManager.Submit(oPendingPacket);
 			}
 
+			const SocketAddress& oDestinationAddress = pSocketAddress ? *pSocketAddress : m_oSocket->GetAddress();
+
 			if (!SendPacketInternal(pPacketData, oPacketWriter.GetBufferSize(), pSocketAddress))
 			{
-				// TODO LOG
+				LOG_ERROR(NET_LOG_PACKET_SEND_FAILED,
+					GetPacketName(oPacketHeader.ePacketType),
+					oPacketHeader.nRequestId,
+					oDestinationAddress.ToString());
+
 				return false;
 			}
 
-			LOG_DEBUG(
-				"Packet sent | Type: {0} | RequestId: {1} | Size: {2} bytes",
+			LOG_DEBUG(NET_LOG_PACKET_SENT,
 				GetPacketName(oPacketHeader.ePacketType),
 				oPacketHeader.nRequestId,
-				oPacketWriter.GetBufferSize());
+				oPacketWriter.GetBufferSize(),
+				oDestinationAddress.ToString());
 
 			return true;
 		}
@@ -120,13 +127,13 @@ namespace networking
 				PacketHeader oPacketHeader;
 				if (!ValidatePacketHeader(nBytesReceived))
 				{
-					LOG_ERROR("The received packet is corrupted: {0}", GetPacketName(oPacketHeader.ePacketType));
+					LOG_WARN(NET_LOG_PACKET_DROPPED_INVALID_HEADER, nBytesReceived, oClientAddress.ToString());
 					continue;
 				}
 
 				if (!oPacketHeader.Deserialize(oPacketReader))
 				{
-					//TODO LOG
+					LOG_WARN(NET_LOG_PACKET_DROPPED_INVALID_HEADER, nBytesReceived, oClientAddress.ToString());
 					continue;
 				}
 
@@ -137,7 +144,11 @@ namespace networking
 					 AcceptPacket oAcceptPacket;
 					 if (!oAcceptPacket.Deserialize(oPacketReader))
 					 {
-						 //TODO LOG
+						 LOG_WARN(NET_LOG_PACKET_DROPPED_INVALID_PAYLOAD,
+							 GetPacketName(oPacketHeader.ePacketType),
+							 oPacketHeader.nRequestId,
+							 oClientAddress.ToString());
+
 						 continue;
 					 }
 
@@ -150,21 +161,19 @@ namespace networking
 
 				if (m_RecievedPacketsHistory.IsPacketInHistory(oClientAddress, oPacketHeader.nRequestId))
 				{
-					LOG_WARN(
-						"Duplicate packet ignored | Type: {0} | RequestId: {1} | From: {2}",
+					LOG_WARN(NET_LOG_PACKET_DUPLICATE,
 						GetPacketName(oPacketHeader.ePacketType),
 						oPacketHeader.nRequestId,
-						oClientAddress.GetIpAddress());
+						oClientAddress.ToString());
 
 					continue;
 				}
 
-				LOG_DEBUG(
-					"Received packet | Type: {0} | RequestId: {1} | Size: {2} bytes | From: {3}",
+				LOG_DEBUG(NET_LOG_PACKET_RECEIVED,
 					GetPacketName(oPacketHeader.ePacketType),
 					oPacketHeader.nRequestId,
 					nBytesReceived,
-					oClientAddress.GetIpAddress());
+					oClientAddress.ToString());
 
 				ReceivedPacket oReceivedPacket;
 				oReceivedPacket.nRequestId = oPacketHeader.nRequestId;
@@ -191,7 +200,12 @@ namespace networking
 			for (const auto &oPendingPacket : m_oReceivedPacketsQueue)
 			{
 				if (!ProcessPacket(oPendingPacket))
-					LOG_ERROR("Process packet failed: {0}", GetPacketName(oPendingPacket.ePacketType));
+				{
+					LOG_WARN(NET_LOG_PACKET_PROCESS_FAILED,
+						GetPacketName(oPendingPacket.ePacketType),
+						oPendingPacket.nRequestId,
+						oPendingPacket.oSocketAddress.ToString());
+				}
 			}
 
 			m_oReceivedPacketsQueue.clear();
@@ -207,14 +221,19 @@ namespace networking
 
 				if (!SendPacketInternal(oPendingPacket.oPacketSerializedData.data(), nPacketSizeInBytes, &oPendingPacket.oDestinationAddress))
 				{
-					// TODO LOG
+					LOG_ERROR(NET_LOG_PACKET_RESEND_FAILED,
+						GetPacketName(oPendingPacket.ePacketType),
+						oPendingPacket.nRequestId,
+						oPendingPacket.oDestinationAddress.ToString());
+
+					continue;
 				}
 
-				LOG_DEBUG(
-					"Packet sent for retry | Type: {0} | RequestId: {1} | Size: {2} bytes",
+				LOG_DEBUG(NET_LOG_PACKET_RESENT,
 					GetPacketName(oPendingPacket.ePacketType),
 					oPendingPacket.nRequestId,
-					nPacketSizeInBytes);
+					nPacketSizeInBytes,
+					oPendingPacket.oDestinationAddress.ToString());
 			}
 		}
 
@@ -226,8 +245,7 @@ namespace networking
 
 			if (nBytesReceived < nPacketSize)
 			{
-				LOG_ERROR("Incomplete packet received | Expected: {0} | Actual: {1}",
-						  nPacketSize, nBytesReceived);
+				LOG_WARN(NET_LOG_PACKET_TOO_SHORT_FOR_HEADER, nPacketSize, nBytesReceived);
 
 				return false;
 			}
@@ -241,7 +259,10 @@ namespace networking
 
 			if (nBytesSent == SOCKET_ERROR)
 			{
-				LOG_ERROR("Failed to send packet");
+				const int nError = WSAGetLastError();
+				const SocketAddress& oDestinationAddress = pSocketAddress ? *pSocketAddress : m_oSocket->GetAddress();
+				LOG_ERROR(NET_LOG_SOCKET_SEND_FAILED, nPacketSize, oDestinationAddress.ToString(), nError);
+
 				return false;
 			}
 

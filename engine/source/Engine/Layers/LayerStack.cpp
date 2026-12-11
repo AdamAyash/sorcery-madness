@@ -1,5 +1,7 @@
 #include "LayerStack.h"
 #include "Base/ILayer.h"
+#include "../LogMessages/EngineLogMessages.h"
+#include <typeinfo>
 
 namespace engine
 {
@@ -16,7 +18,7 @@ namespace engine
 	{
 		if (!oLayer->OnAttach())
 		{
-			LOG_ERROR("Failed to attach layer");
+			LOG_ERROR(ENGINE_LOG_LAYER_ATTACH_FAILED, typeid(*oLayer).name());
 			return false;
 		}
 

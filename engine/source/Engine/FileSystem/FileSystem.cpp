@@ -1,6 +1,7 @@
 #include "FileSystem.h"
 #include <Common//Common.h>
 #include <fstream>
+#include "../LogMessages/EngineLogMessages.h"
 
 namespace engine
 {
@@ -20,12 +21,12 @@ namespace engine
 			}
 			else
 			{
-				LOG_ERROR("Could not read from file '{0}'", strFilePath);
+				LOG_ERROR(ENGINE_LOG_FILE_EMPTY, strFilePath);
 			}
 		}
 		else
 		{
-			LOG_ERROR("Could not open file '{0}'", strFilePath);
+			LOG_ERROR(ENGINE_LOG_FILE_OPEN_FAILED, strFilePath);
 		}
 
 		return strFileContents;

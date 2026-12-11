@@ -1,4 +1,5 @@
 #include "AcceptPacket.h"
+#include "../../LogMessages/NetworkingLogMessages.h"
 
 namespace networking
 {
@@ -11,7 +12,7 @@ namespace networking
 	{
 		if (!BASE::Serialize(oWriter))
 		{
-			//TODO LOG
+			LOG_ERROR(NET_LOG_PACKET_HEADER_WRITE_FAILED, GetPacketName(oPacketHeader.ePacketType));
 			return false;
 		}
 
@@ -24,7 +25,7 @@ namespace networking
 	{
 		if (!BASE::Deserialize(oReader))
 		{
-			//TODO LOG
+			LOG_DEBUG(NET_LOG_PACKET_HEADER_READ_FAILED);
 			return false;
 		}
 		

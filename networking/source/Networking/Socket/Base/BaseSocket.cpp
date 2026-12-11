@@ -1,5 +1,6 @@
 #include "BaseSocket.h"
 #include "../../NetworkingConfig.h"
+#include "../../LogMessages/NetworkingLogMessages.h"
 
 namespace networking
 {
@@ -23,9 +24,10 @@ namespace networking
 
 		addrinfo* pAddressResult = nullptr;
 
-		if (0 != getaddrinfo(m_strDomainAddress.c_str(), m_strPort.c_str(), &oAddressOptions, &pAddressResult))
+		const int nResolveResult = getaddrinfo(m_strDomainAddress.c_str(), m_strPort.c_str(), &oAddressOptions, &pAddressResult);
+		if (0 != nResolveResult)
 		{
-			//TODO ERROR
+			LOG_ERROR(NET_LOG_SOCKET_RESOLVE_FAILED, m_strDomainAddress, m_strPort, nResolveResult);
 			return false;
 		}
 
@@ -38,7 +40,7 @@ namespace networking
 				u_long ulMode = 1;
 				if (SOCKET_ERROR == ioctlsocket(m_oSocket, FIONBIO, &ulMode))
 				{
-					//TODO ERROR
+					LOG_ERROR(NET_LOG_SOCKET_NON_BLOCKING_FAILED, WSAGetLastError());
 					continue;
 				}
 
@@ -50,7 +52,10 @@ namespace networking
 		freeaddrinfo(pAddressResult);
 
 		if (m_oSocket == INVALID_SOCKET || m_oSocket == SOCKET_ERROR)
+		{
+			LOG_ERROR(NET_LOG_SOCKET_CREATE_FAILED, m_strDomainAddress, m_strPort);
 			return false;
+		}
 
 		return true;
 	}
@@ -60,13 +65,13 @@ namespace networking
 	{
 		if (m_oSocket == INVALID_SOCKET)
 		{
-			LOG_ERROR("Closed or corrupted socket.");
+			LOG_ERROR(NET_LOG_SOCKET_INVALID);
 			return SOCKET_ERROR;
 		}
 
 		if (nDataSizeInBytes <= 0)
 		{
-			//TODO ERROR
+			LOG_ERROR(NET_LOG_SOCKET_INVALID_SEND_SIZE, nDataSizeInBytes);
 			return SOCKET_ERROR;
 		}
 
@@ -93,7 +98,7 @@ namespace networking
 	{
 		if (m_oSocket == INVALID_SOCKET)
 		{
-			LOG_ERROR("Closed or corrupted socket.");
+			LOG_ERROR(NET_LOG_SOCKET_INVALID);
 			return SOCKET_ERROR;
 		}
 
@@ -116,7 +121,7 @@ namespace networking
 			const int nError = WSAGetLastError();
 
 			if (nError != WSAEWOULDBLOCK)
-				LOG_ERROR("recvfrom failed. Error: {}", nError);
+				LOG_ERROR(NET_LOG_SOCKET_RECEIVE_FAILED, nError);
 
 			oDataBuffer.clear();
 			return SOCKET_ERROR;

@@ -2,6 +2,7 @@
 #include "../Packets/PendingPacket.h"
 #include "../Packets/ReceivedPacket.h"
 #include "../NetworkingConfig.h"
+#include "../LogMessages/NetworkingLogMessages.h"
 
 namespace networking
 {
@@ -36,7 +37,12 @@ namespace networking
 		{
 			if (pendingPacketIterator->second.sRetryCount >= n_MAX_PACKET_RETRY_COUNT)
 			{
-				LOG_WARN("Packet #{0} dropped after {1} retries", pendingPacketIterator->first.second, n_MAX_PACKET_RETRY_COUNT);
+				LOG_WARN(NET_LOG_PACKET_DROPPED_AFTER_RETRIES,
+					n_MAX_PACKET_RETRY_COUNT,
+					GetPacketName(pendingPacketIterator->second.ePacketType),
+					pendingPacketIterator->second.nRequestId,
+					pendingPacketIterator->second.oDestinationAddress.ToString());
+
 				pendingPacketIterator = m_oPendingPacketsQueue.erase(pendingPacketIterator);
 				continue;
 			}
@@ -48,6 +54,12 @@ namespace networking
 			{
 				if (pendingPacketIterator->second.nPacketRetryTimeoutInSeconds >= n_MAX_PACKET_RETRY_TIMEOUT_IN_SECONDS_FOR_UNLIMITED_POLICY)
 				{
+					LOG_WARN(NET_LOG_PACKET_DROPPED_AFTER_TIMEOUT,
+						pendingPacketIterator->second.nPacketRetryTimeoutInSeconds,
+						GetPacketName(pendingPacketIterator->second.ePacketType),
+						pendingPacketIterator->second.nRequestId,
+						pendingPacketIterator->second.oDestinationAddress.ToString());
+
 					pendingPacketIterator = m_oPendingPacketsQueue.erase(pendingPacketIterator);
 					continue;
 				}

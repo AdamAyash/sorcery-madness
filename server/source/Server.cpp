@@ -1,5 +1,6 @@
 #include "Server.h"
 #include "Sessions/Session.h"
+#include "LogMessages/ServerLogMessages.h"
 #include <chrono>
 #include <thread>
 
@@ -22,7 +23,7 @@ void Server::Run()
 	m_bIsRunning = m_oNetworkManager->Start();
 	if (!m_bIsRunning)
 	{
-		LOG_ERROR("Failed to start the server.");
+		LOG_ERROR(SERVER_LOG_START_FAILED);
 		return;
 	}
 

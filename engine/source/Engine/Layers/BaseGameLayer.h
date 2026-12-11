@@ -4,6 +4,8 @@
 #include "../GameObjects/GameObject.h"
 #include "../InputManager/InputManager.h"
 #include "../ResourceManager/ResourceManager.h"
+#include "../LogMessages/EngineLogMessages.h"
+#include <typeinfo>
 
 namespace engine
 {
@@ -29,7 +31,7 @@ namespace engine
 
 			if (!oGameObject.Initialize())
 			{
-				//TODO LOG
+				LOG_ERROR(ENGINE_LOG_GAME_OBJECT_INIT_FAILED, typeid(TGameObject).name());
 				return;
 			}
 

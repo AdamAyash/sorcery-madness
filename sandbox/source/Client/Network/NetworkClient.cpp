@@ -1,6 +1,7 @@
 #include "NetworkClient.h"
 #include <Common/Common.h>
 #include <Networking/Packets/Impementations/ConnectToServerPacket.h>
+#include "../LogMessages/ClientLogMessages.h"
 
 NetworkClient::NetworkClient(const std::string &strServerIpAddress, const std::string &strPort)
 	: NetworkEndpoint(strServerIpAddress, strPort)
@@ -15,28 +16,28 @@ bool NetworkClient::Start()
 {
 	if (m_bIsRunning)
 	{
-		LOG_ERROR("Network client is already running.");
+		LOG_ERROR(CLIENT_LOG_NETWORK_ALREADY_RUNNING);
 		return false;
 	}
 
 	if (!BASE::Start())
 	{
-		LOG_ERROR("Failed to start.");
+		LOG_ERROR(CLIENT_LOG_NETWORK_START_FAILED);
 		return false;
 	}
 
-	LOG_INFO("Network client is starting...");
+	LOG_INFO(CLIENT_LOG_NETWORK_STARTING);
 
 	m_oSocket = common::CreateScope<networking::Socket>(m_strIpAddress, m_strPort);
 	if (!m_oSocket->Open())
 	{
-		LOG_ERROR("An error occurred while opening the NetworkClient socket");
+		LOG_ERROR(CLIENT_LOG_NETWORK_SOCKET_OPEN_FAILED, m_strIpAddress, m_strPort);
 		return false;
 	}
 
 	m_bIsRunning = true;
 
-	LOG_INFO("Network client successfully started on {0}:{1}", m_strIpAddress, m_strPort);
+	LOG_INFO(CLIENT_LOG_NETWORK_STARTED, m_strIpAddress, m_strPort);
 
 	return m_bIsRunning;
 }
@@ -51,7 +52,7 @@ bool NetworkClient::ConnectToServer()
 	networking::ConnectToServerPacket oConnectToServerPacket;
 	if(!SendPacket(oConnectToServerPacket))
 	{
-		LOG_ERROR("Failed to send connect to server packet.");
+		LOG_ERROR(CLIENT_LOG_CONNECT_SEND_FAILED, m_strIpAddress, m_strPort);
 		return false;
 	}
 

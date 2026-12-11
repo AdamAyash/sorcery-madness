@@ -6,16 +6,35 @@ namespace networking
 {
 	common::Scope<Packet> PacketFactory::ConstructPacket(const IN ReceivedPacket& oRecievedPacket)
 	{
+		common::Scope<Packet> pPacket = nullptr;
+
 		switch (oRecievedPacket.ePacketType)
 		{
 		case PacketTypes::ConnectToServer:
-			return Deserialize<ConnectToServerPacket>(oRecievedPacket.oPacketPayload);
+			pPacket = Deserialize<ConnectToServerPacket>(oRecievedPacket.oPacketPayload);
+			break;
 		case PacketTypes::ConnectionAccepted:
-			return Deserialize<ConnectionAcceptedPacket>(oRecievedPacket.oPacketPayload);
+			pPacket = Deserialize<ConnectionAcceptedPacket>(oRecievedPacket.oPacketPayload);
+			break;
 
 		default:
+			LOG_WARN(NET_LOG_PACKET_UNKNOWN_TYPE,
+				static_cast<uint16_t>(oRecievedPacket.ePacketType),
+				oRecievedPacket.nRequestId,
+				oRecievedPacket.oSocketAddress.ToString());
+
 			return nullptr;
 		}
+
+		if (!pPacket)
+		{
+			LOG_WARN(NET_LOG_PACKET_DESERIALIZE_FAILED,
+				GetPacketName(oRecievedPacket.ePacketType),
+				oRecievedPacket.nRequestId,
+				oRecievedPacket.oSocketAddress.ToString());
+		}
+
+		return pPacket;
 	}
 
 }

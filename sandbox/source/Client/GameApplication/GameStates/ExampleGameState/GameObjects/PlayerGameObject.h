@@ -12,5 +12,6 @@ public:
 	bool Initialize() override;
 	void Draw(IN engine::Renderer2D& oRenderer2D) override;
 
-private:
+public:
+	const double dVelocity = 15.5;
 };

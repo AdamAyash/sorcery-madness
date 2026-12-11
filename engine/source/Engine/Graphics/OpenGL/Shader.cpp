@@ -2,6 +2,7 @@
 #include <Common/Common.h>
 #include "../../FileSystem/FileSystem.h"
 #include <gtc/type_ptr.hpp>
+#include "../../LogMessages/EngineLogMessages.h"
 
 #define SHADER_COMPILATION_INFO_BUFFER_SIZE 512
 
@@ -16,10 +17,12 @@ namespace engine
 		m_bIsShaderValid = Create(strVertexShaderSourceFilePath, strFragmentShaderSourceFilePath);
 		if (!m_bIsShaderValid)
 		{
-			LOG_ERROR("Shader creation failed.");
+			LOG_ERROR(ENGINE_LOG_SHADER_CREATE_FAILED, m_strShaderName);
 		}
-
-		LOG_WARN("Shader ({0}) creation took: {1} ms.", m_strShaderName, oTimer.ElapsedMilliseconds());
+		else
+		{
+			LOG_INFO(ENGINE_LOG_SHADER_CREATED, m_strShaderName, oTimer.ElapsedMilliseconds());
+		}
 	}
 
 	Shader::~Shader()
@@ -77,7 +80,7 @@ namespace engine
 		{
 			glGetShaderInfoLog(nVertexShaderProgram, SHADER_COMPILATION_INFO_BUFFER_SIZE, NULL, shaderCompilationInfoBuffer);
 
-			LOG_ERROR("Shader '{0}' vertex:\n{1}", m_strShaderName, shaderCompilationInfoBuffer);
+			LOG_ERROR(ENGINE_LOG_SHADER_COMPILE_FAILED, m_strShaderName, "vertex", shaderCompilationInfoBuffer);
 			glDeleteShader(nVertexShaderProgram);
 
 			return false;
@@ -92,7 +95,7 @@ namespace engine
 		{
 			glGetShaderInfoLog(nFragmentShaderProgram, SHADER_COMPILATION_INFO_BUFFER_SIZE, NULL, shaderCompilationInfoBuffer);
 
-			LOG_ERROR("Shader '{0}' fragment:\n{1}", m_strShaderName, shaderCompilationInfoBuffer);
+			LOG_ERROR(ENGINE_LOG_SHADER_COMPILE_FAILED, m_strShaderName, "fragment", shaderCompilationInfoBuffer);
 
 			glDeleteShader(nVertexShaderProgram);
 			glDeleteShader(nFragmentShaderProgram);
@@ -109,7 +112,7 @@ namespace engine
 		if (!bIsSuccessful)
 		{
 			glGetProgramInfoLog(m_nObjectID, SHADER_COMPILATION_INFO_BUFFER_SIZE, NULL, shaderCompilationInfoBuffer);
-			LOG_ERROR("Shader '{0}' link:\n{1}", m_strShaderName, shaderCompilationInfoBuffer);
+			LOG_ERROR(ENGINE_LOG_SHADER_LINK_FAILED, m_strShaderName, shaderCompilationInfoBuffer);
 
 			glDeleteShader(nVertexShaderProgram);
 			glDeleteShader(nFragmentShaderProgram);

@@ -1,5 +1,6 @@
 #include "PlayerGameObject.h"
 #include <Engine/ResourceManager/ResourceManager.h>
+#include "../../../../LogMessages/ClientLogMessages.h"
 
 PlayerGameObject::PlayerGameObject()
 {
@@ -15,7 +16,7 @@ bool PlayerGameObject::Initialize()
 
 	if (!m_pMaterial)
 	{
-		//TODO LOG
+		LOG_ERROR(CLIENT_LOG_MATERIAL_NOT_FOUND, "Player");
 		return false;
 	}
 

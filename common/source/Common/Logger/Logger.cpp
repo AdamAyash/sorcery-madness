@@ -4,7 +4,7 @@
 #include <spdlog/sinks/basic_file_sink.h>
 #include <vector>
 
-#define DEFAULT_LOGGER_PATTERN	"%^[%T] %n: %v%$"
+#define DEFAULT_LOGGER_PATTERN	"%^[%T.%e] [%n] [%l] %v%$"
 
 namespace common
 {

@@ -2,6 +2,7 @@
 #include "../../Layers/Base/ILayer.h"
 #include "../../EventSystem/EventDispatcher.h"
 #include "../../ResourceManager/ResourceManager.h"
+#include "../../LogMessages/EngineLogMessages.h"
 
 namespace engine
 {
@@ -34,7 +35,7 @@ namespace engine
 	{
 		if (!Initialize())
 		{
-			LOG_ERROR("Failed to initialize the engine.");
+			LOG_ERROR(ENGINE_LOG_APPLICATION_INIT_FAILED);
 			return;
 		}
 

@@ -4,6 +4,7 @@
 #include "../GameObjects/Material.h"
 #include "stb_image.cpp"
 #include "../Core/Application/Application.h"
+#include "../LogMessages/EngineLogMessages.h"
 
 namespace engine
 {
@@ -29,7 +30,7 @@ namespace engine
 	{
 		if (m_ResourcesMap.contains(strShaderName))
 		{
-			LOG_WARN("Shader: '{0}' has alrady been loaded", strShaderName);
+			LOG_WARN(ENGINE_LOG_RESOURCE_ALREADY_LOADED, "Shader", strShaderName);
 			return true;
 		}
 
@@ -48,7 +49,7 @@ namespace engine
 	{
 		if (m_ResourcesMap.contains(strResourceName))
 		{
-			LOG_WARN("Texture: '{0}' has alrady been loaded", strResourceName);
+			LOG_WARN(ENGINE_LOG_RESOURCE_ALREADY_LOADED, "Texture", strResourceName);
 			return true;
 		}
 
@@ -59,7 +60,7 @@ namespace engine
 		const PBYTE const pTextureData = stbi_load(strTexturePath.c_str(), &nWidth, &nHeight, &nChannels, 0);
 		if (!pTextureData)
 		{
-			LOG_ERROR("An error occured while loading texture: '{0}'", strTexturePath);
+			LOG_ERROR(ENGINE_LOG_TEXTURE_LOAD_FAILED, strResourceName, strTexturePath, stbi_failure_reason());
 			return false;
 		}
 
@@ -76,21 +77,21 @@ namespace engine
 	{
 		if (m_ResourcesMap.contains(strMaterialName))
 		{
-			LOG_WARN("Material: '{0}' has alrady been loaded", strMaterialName);
+			LOG_WARN(ENGINE_LOG_RESOURCE_ALREADY_LOADED, "Material", strMaterialName);
 			return true;
 		}
 
 		common::Reference<Shader> oShaderProgram = GetResource<Shader>(strShaderName);
 		if (!oShaderProgram || !oShaderProgram->IsShaderValid())
 		{
-			//TODO LOG
+			LOG_ERROR(ENGINE_LOG_MATERIAL_SHADER_MISSING, strMaterialName, strShaderName);
 			return false;
 		}
 
 		common::Reference<Texture2D> oTexture = GetResource<Texture2D>(strTextureName);
 		if (!oTexture)
 		{
-			//TODO LOG
+			LOG_ERROR(ENGINE_LOG_MATERIAL_TEXTURE_MISSING, strMaterialName, strTextureName);
 			return false;
 		}
 

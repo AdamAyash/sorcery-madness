@@ -1,6 +1,7 @@
 #include "PacketHeader.h"
 #include "../Serialization/PacketReader.h"
 #include "../Serialization/PacketWriter.h"
+#include "../LogMessages/NetworkingLogMessages.h"
 
 namespace networking
 {
@@ -17,14 +18,14 @@ namespace networking
 	{
 		if (!oReader.ReadInteger(nRequestId))
 		{
-			//TODO LOG
+			LOG_DEBUG(NET_LOG_PACKET_HEADER_FIELD_READ_FAILED, "RequestId");
 			return false;
 		}
 
 		uint16_t sRetryPolicy = 0;
 		if (!oReader.ReadShort(sRetryPolicy))
 		{
-			//TODO LOG
+			LOG_DEBUG(NET_LOG_PACKET_HEADER_FIELD_READ_FAILED, "RetryPolicy");
 			return false;
 		}
 
@@ -33,7 +34,7 @@ namespace networking
 		uint16_t sPacketSendStrategy = 0;
 		if (!oReader.ReadShort(sPacketSendStrategy))
 		{
-			//TODO LOG
+			LOG_DEBUG(NET_LOG_PACKET_HEADER_FIELD_READ_FAILED, "SendStrategy");
 			return false;
 		}
 
@@ -42,7 +43,7 @@ namespace networking
 		uint16_t sPacketType = 0;
 		if (!oReader.ReadShort(sPacketType))
 		{
-			//TODO LOG
+			LOG_DEBUG(NET_LOG_PACKET_HEADER_FIELD_READ_FAILED, "Type");
 			return false;
 		}
 

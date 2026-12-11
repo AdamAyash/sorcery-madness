@@ -45,6 +45,12 @@ namespace networking
 		return std::string(szIpAddress);
 	}
 
+	const std::string SocketAddress::ToString() const
+	{
+		const auto* pIpv4Address = reinterpret_cast<const sockaddr_in*>(&m_oRawSocketAddress);
+		return GetIpAddress() + ":" + std::to_string(ntohs(pIpv4Address->sin_port));
+	}
+
 	uint64_t SocketAddress::GetUniqueId() const
 	{
 		const auto* pRawSocketAddress = reinterpret_cast<const sockaddr_in*>(&m_oRawSocketAddress);

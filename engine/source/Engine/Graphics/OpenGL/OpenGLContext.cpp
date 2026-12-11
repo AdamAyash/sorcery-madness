@@ -2,6 +2,7 @@
 #include "glad/glad.h"
 #include "GLFW/glfw3.h"
 #include <Common/Common.h>
+#include "../../LogMessages/EngineLogMessages.h"
 
 namespace engine
 {
@@ -29,7 +30,7 @@ namespace engine
 	{
 		if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
 		{
-			LOG_ERROR("Failed to initialize glad!");
+			LOG_ERROR(ENGINE_LOG_GLAD_INIT_FAILED);
 			return false;
 		}
 
@@ -40,10 +41,10 @@ namespace engine
 
 	void OpenGLContext::DisplayOpenGLContextInfo()
 	{
-		LOG_INFO("OpenGL Vendor: {0}", reinterpret_cast<const char*>(glGetString(GL_VENDOR)));
-		LOG_INFO("OpenGL Renderer:{0}", reinterpret_cast<const char*>(glGetString(GL_RENDERER)));
-		LOG_INFO("OpenGL Version: {0}", reinterpret_cast<const char*>(glGetString(GL_VERSION)));
-		LOG_INFO("OpenGL Shading Language Version: {0}", reinterpret_cast<const char*>(glGetString(GL_SHADING_LANGUAGE_VERSION)));
+		LOG_INFO(ENGINE_LOG_OPENGL_VENDOR, reinterpret_cast<const char*>(glGetString(GL_VENDOR)));
+		LOG_INFO(ENGINE_LOG_OPENGL_RENDERER, reinterpret_cast<const char*>(glGetString(GL_RENDERER)));
+		LOG_INFO(ENGINE_LOG_OPENGL_VERSION, reinterpret_cast<const char*>(glGetString(GL_VERSION)));
+		LOG_INFO(ENGINE_LOG_OPENGL_GLSL_VERSION, reinterpret_cast<const char*>(glGetString(GL_SHADING_LANGUAGE_VERSION)));
 	}
 
 	const bool OpenGLContext::CheckIfClientSupportsOpenGLVersion4() const

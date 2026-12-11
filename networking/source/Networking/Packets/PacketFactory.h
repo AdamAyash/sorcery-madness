@@ -4,6 +4,8 @@
 #include "../Serialization/PacketReader.h"
 #include "ReceivedPacket.h"
 #include "Packet.h"
+#include "../LogMessages/NetworkingLogMessages.h"
+#include <typeinfo>
 
 namespace networking
 {
@@ -29,7 +31,7 @@ namespace networking
 
 			if (!pPacket->Deserialize(oPacketReader))
 			{
-				//TODO LOG
+				LOG_DEBUG(NET_LOG_PACKET_PAYLOAD_READ_FAILED, typeid(TPacket).name());
 				return nullptr;
 			}
 

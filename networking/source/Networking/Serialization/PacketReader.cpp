@@ -1,6 +1,7 @@
 #include "PacketReader.h"
 #include <WinSock2.h>
 #include "ISerializable.h"
+#include "../LogMessages/NetworkingLogMessages.h"
 
 namespace networking
 {
@@ -13,13 +14,13 @@ namespace networking
 	{
 		if (IsAtEnd())
 		{
-			//TODO LOG
+			LOG_WARN(NET_LOG_READER_AT_END, m_nBufferOffset, m_oBuffer.size());
 			return false;
 		}
 
 		if (m_oBuffer.size() - m_nBufferOffset < sizeof(uint32_t))
 		{
-			//TODO LOG
+			LOG_WARN(NET_LOG_READER_NOT_ENOUGH_DATA, sizeof(uint32_t), m_nBufferOffset, m_oBuffer.size());
 			return false;
 		}
 
@@ -38,13 +39,13 @@ namespace networking
 	{
 		if (IsAtEnd())
 		{
-			//TODO LOG
+			LOG_WARN(NET_LOG_READER_AT_END, m_nBufferOffset, m_oBuffer.size());
 			return false;
 		}
 
 		if (m_oBuffer.size() - m_nBufferOffset < sizeof(uint16_t))
 		{
-			//TODO LOG
+			LOG_WARN(NET_LOG_READER_NOT_ENOUGH_DATA, sizeof(uint16_t), m_nBufferOffset, m_oBuffer.size());
 			return false;
 		}
 
@@ -63,8 +64,7 @@ namespace networking
 	{
 		if (IsAtEnd())
 		{
-			//TODO LOG
-			LOG_ERROR("");
+			LOG_WARN(NET_LOG_READER_AT_END, m_nBufferOffset, m_oBuffer.size());
 			return false;
 		}
 

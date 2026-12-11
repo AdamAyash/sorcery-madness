@@ -22,6 +22,7 @@ namespace networking
 		void Set(IN const sockaddr& oSocketAddress);
 		const int Size() const;
 		const std::string GetIpAddress() const;
+		const std::string ToString() const;
 		uint64_t GetUniqueId() const;
 
 	private:

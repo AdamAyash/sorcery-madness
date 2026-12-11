@@ -1,5 +1,6 @@
 #include "Renderer2D.h"
 #include "../../Core/Application/Application.h"
+#include "../../LogMessages/EngineLogMessages.h"
 
 namespace engine
 {
@@ -31,7 +32,7 @@ namespace engine
 			const auto &pMaterial = oRenderCommandIterator.pMaterial;
 			if (!pMaterial)
 			{
-				// TODO LOG
+				LOG_ERROR_ONCE(ENGINE_LOG_RENDER_COMMAND_NO_MATERIAL);
 				continue;
 			}
 

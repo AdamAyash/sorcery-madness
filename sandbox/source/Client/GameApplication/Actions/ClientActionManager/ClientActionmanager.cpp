@@ -1,6 +1,7 @@
 #include "ClientActionManager.h"
 #include "../Implementations/ConnectionAcceptedAction.h"
 #include <Networking/Packets/Impementations/ConnectionAcceptedPacket.h>
+#include "../../../LogMessages/ClientLogMessages.h"
 
 ClientActionManager& ClientActionManager::GetInstance()
 {
@@ -24,7 +25,10 @@ common::Scope<ClientAction> ClientActionManager::ConstructAction(const IN networ
 	const auto pPacket = m_oPacketFactory.ConstructPacket(oRecievedPacket);
 	if (!pPacket)
 	{
-		//TODO LOG
+		LOG_DEBUG(CLIENT_LOG_PACKET_CONSTRUCT_FAILED,
+			networking::GetPacketName(oRecievedPacket.ePacketType),
+			oRecievedPacket.nRequestId);
+
 		return nullptr;
 	}
 
@@ -37,6 +41,10 @@ common::Scope<ClientAction> ClientActionManager::ConstructAction(const IN networ
 	}
 
 	default:
+		LOG_WARN(CLIENT_LOG_NO_ACTION_FOR_PACKET,
+			networking::GetPacketName(oRecievedPacket.ePacketType),
+			oRecievedPacket.nRequestId);
+
 		return nullptr;
 	}
 }

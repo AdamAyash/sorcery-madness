@@ -1,5 +1,7 @@
 #include "BaseGameLayer.h"
 #include "../EventSystem/EventDispatcher.h"
+#include "../LogMessages/EngineLogMessages.h"
+#include <typeinfo>
 
 namespace engine
 {
@@ -17,7 +19,7 @@ namespace engine
 
 		if (!LoadContent())
 		{
-			//TODO LOG
+			LOG_DEBUG(ENGINE_LOG_LAYER_LOAD_CONTENT_FAILED, typeid(*this).name());
 			return false;
 		}
 

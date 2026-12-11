@@ -1,5 +1,7 @@
 #include "ServerActionManager.h"
 #include "../Implementations/ConnectToServerAction.h"
+#include "../../LogMessages/ServerLogMessages.h"
+#include <typeinfo>
 
 ServerActionManager::ServerActionManager()
 {
@@ -16,7 +18,11 @@ bool ServerActionManager::Submit(const IN networking::ReceivedPacket& oRecievedP
 	auto oAction = ConstructAction(oRecievedPacket);
 	if (!oAction)
 	{
-		//TODO LOG
+		LOG_DEBUG(SERVER_LOG_PACKET_NOT_QUEUED,
+			networking::GetPacketName(oRecievedPacket.ePacketType),
+			oRecievedPacket.nRequestId,
+			oRecievedPacket.oSocketAddress.ToString());
+
 		return false;
 	}
 
@@ -31,8 +37,7 @@ bool ServerActionManager::Execute(IN ServerContext& oServerContext)
 	{
 		if (!oAction->Execute(oServerContext))
 		{
-			//TODO LOG
-			return false;
+			LOG_WARN(SERVER_LOG_ACTION_FAILED, typeid(*oAction).name());
 		}
 	}
 
@@ -46,7 +51,11 @@ common::Scope<ServerAction> ServerActionManager::ConstructAction(const IN networ
 	const auto pPacket =  m_oPacketFactory.ConstructPacket(oRecievedPacket);
 	if (!pPacket)
 	{
-		//TODO LOG
+		LOG_DEBUG(SERVER_LOG_PACKET_CONSTRUCT_FAILED,
+			networking::GetPacketName(oRecievedPacket.ePacketType),
+			oRecievedPacket.nRequestId,
+			oRecievedPacket.oSocketAddress.ToString());
+
 		return nullptr;
 	}
 
@@ -56,6 +65,11 @@ common::Scope<ServerAction> ServerActionManager::ConstructAction(const IN networ
 		return common::CreateScope<ConnectToServerAction>(oRecievedPacket.oSocketAddress);
 
 		default:
+			LOG_WARN(SERVER_LOG_NO_ACTION_FOR_PACKET,
+				networking::GetPacketName(oRecievedPacket.ePacketType),
+				oRecievedPacket.nRequestId,
+				oRecievedPacket.oSocketAddress.ToString());
+
 			return nullptr;
 	}
 }

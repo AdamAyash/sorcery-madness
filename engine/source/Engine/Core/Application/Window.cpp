@@ -4,6 +4,7 @@
 #include "../../EventSystem/Events/WindowEvents/WindowResizeEvent.h"
 #include "../../EventSystem/EventDispatcher.h"
 #include "../../InputManager/InputManager.h"
+#include "../../LogMessages/EngineLogMessages.h"
 
 namespace engine
 {
@@ -22,7 +23,7 @@ namespace engine
 		OpenGLContext oOpenGLContext;
 		if (!oOpenGLContext.InitializeOpenGLContext())
 		{
-			LOG_ERROR("Failed to initialize OpenGL context.");
+			LOG_ERROR(ENGINE_LOG_GLFW_INIT_FAILED);
 		}
 
 		m_pWindow = glfwCreateWindow(oWindowProperties.m_nWidth, oWindowProperties.m_nHeight,
@@ -30,7 +31,7 @@ namespace engine
 			, nullptr, nullptr);
 
 		ASSERT(m_pWindow);
-		LOG_INFO("Creating window {0} ({1}, {2})", oWindowProperties.m_strTitle, oWindowProperties.m_nWidth, oWindowProperties.m_nHeight);
+		LOG_INFO(ENGINE_LOG_WINDOW_CREATING, oWindowProperties.m_strTitle, oWindowProperties.m_nWidth, oWindowProperties.m_nHeight);
 
 		glfwMakeContextCurrent(m_pWindow);
 		glfwSetWindowUserPointer(m_pWindow, reinterpret_cast<void*>(this));

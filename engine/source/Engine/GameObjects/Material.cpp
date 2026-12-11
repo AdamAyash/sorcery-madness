@@ -1,4 +1,5 @@
 #include "Material.h"
+#include "../LogMessages/EngineLogMessages.h"
 
 namespace engine
 {
@@ -34,7 +35,7 @@ namespace engine
 	{
 		if (!m_pShaderProgram)
 		{
-			//TODO LOG
+			LOG_ERROR_ONCE(ENGINE_LOG_MATERIAL_NO_SHADER);
 			return;
 		}
 
@@ -49,7 +50,7 @@ namespace engine
 	{
 		if (!m_pShaderProgram)
 		{
-			//TODO LOG
+			LOG_ERROR_ONCE(ENGINE_LOG_MATERIAL_NO_SHADER);
 			return;
 		}
 

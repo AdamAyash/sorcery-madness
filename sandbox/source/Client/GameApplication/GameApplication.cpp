@@ -1,6 +1,7 @@
 #include "GameApplication.h"
 #include "GameStates/ExampleGameState/ExampleBaseGameLayer.h"
 #include "GameStates/ConnectingGameState/ConnectingGameStateLayer.h"
+#include "../LogMessages/ClientLogMessages.h"
 
 GameApplication::GameApplication()
 {
@@ -14,7 +15,7 @@ bool GameApplication::Initialize()
 {
 	if (!BASE::Initialize())
 	{
-		//TODO ERROR.
+		LOG_DEBUG(CLIENT_LOG_ENGINE_INIT_FAILED);
 		return false;
 	}
 

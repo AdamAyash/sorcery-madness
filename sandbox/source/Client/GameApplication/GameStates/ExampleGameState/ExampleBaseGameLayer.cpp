@@ -1,5 +1,6 @@
 #include "ExampleBaseGameLayer.h"
 #include <Engine/Graphics/OpenGL/OpenGLQuad.h>
+#include "../../../LogMessages/ClientLogMessages.h"
 
 ExampleBaseGameLayer::ExampleBaseGameLayer()
 {
@@ -19,13 +20,13 @@ void ExampleBaseGameLayer::OnUpdate(IN const engine::GameTime& oGameTime)
 
 	if (m_oInputManagger.IsKeyPressed(GLFW_KEY_A))
 	{
-		m_oPlayer.oTransform.oPosition.x -= 10 * oGameTime.GetDeltaTime();
+		m_oPlayer.oTransform.oPosition.x -= m_oPlayer.dVelocity * oGameTime.GetDeltaTime();
 
 	}
 
 	if (m_oInputManagger.IsKeyPressed(GLFW_KEY_D))
 	{
-		m_oPlayer.oTransform.oPosition.x += 10 * oGameTime.GetDeltaTime();
+		m_oPlayer.oTransform.oPosition.x += m_oPlayer.dVelocity * oGameTime.GetDeltaTime();
 	}
 }
 
@@ -38,19 +39,19 @@ bool ExampleBaseGameLayer::LoadContent()
 {
 	if (!m_oResourceManager.LoadShaderProgram("Main", "assets/shaders/VertexShader.glsl", "assets/shaders/FragmentShader.glsl"))
 	{
-		//TODO LOG
+		LOG_DEBUG(CLIENT_LOG_RESOURCE_LOAD_FAILED, "Shader", "Main");
 		return false;
 	}
 
 	if (!m_oResourceManager.LoadTexture2D("PlayerTexture", "assets/textures/Player.png"))
 	{
-		//TODO LOG
+		LOG_DEBUG(CLIENT_LOG_RESOURCE_LOAD_FAILED, "Texture", "PlayerTexture");
 		return false;
 	}
 
 	if (!m_oResourceManager.LoadMaterial("Player", "Main", "PlayerTexture"))
 	{
-		//TODO LOG
+		LOG_DEBUG(CLIENT_LOG_RESOURCE_LOAD_FAILED, "Material", "Player");
 		return false;
 	}
 

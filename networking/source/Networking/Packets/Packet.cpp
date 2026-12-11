@@ -1,6 +1,7 @@
 #include "Packet.h"
 #include "../Serialization/PacketWriter.h"
 #include "../Serialization/PacketReader.h"
+#include "../LogMessages/NetworkingLogMessages.h"
 
 namespace networking
 {
@@ -15,7 +16,7 @@ namespace networking
 	{
 		if (!oReader.Read(oPacketHeader))
 		{
-			//TODO LOG
+			LOG_DEBUG(NET_LOG_PACKET_HEADER_READ_FAILED);
 			return false;
 		}
 
