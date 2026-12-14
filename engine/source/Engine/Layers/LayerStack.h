@@ -17,7 +17,8 @@ namespace engine
 		~LayerStack();
 
 	public:
-		bool PushLayer(IN ILayer* const oLayer);
+		bool PushLayer(IN ILayer* const pLayer);
+		void PopLayer(IN ILayer* pLayer);
 
 		void OnEvent(events::Event& oEvent);
 		void OnUpdate(IN const GameTime& oGameTime);

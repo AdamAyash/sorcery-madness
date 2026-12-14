@@ -1,8 +1,6 @@
 #pragma once
 
 #include "../Packet.h"
-#include "../../Serialization/PacketReader.h"
-#include "../../Serialization/PacketWriter.h"
 
 namespace networking
 {
@@ -13,10 +11,10 @@ namespace networking
 		~AcceptPacket() = default;
 
 	public:
-		bool Serialize(IN PacketWriter& oWriter) const override;
-		bool Deserialize(IN PacketReader& oReader) override;
+		bool Serialize(IN common::PacketWriter& oWriter) const override;
+		bool Deserialize(IN common::PacketReader& oReader) override;
 
-		size_t GetPacketSize() const override;
+		size_t GetSize() const override;
 
 	public:
 		uint32_t nAcceptedPacketRequestId = 0;

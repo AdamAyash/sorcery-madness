@@ -4,11 +4,17 @@
 
 namespace gameShared
 {
-	class Player final
+	class Player final : public common::ISerializable
 	{
 	public:
 		Player();
 		~Player();
+
+	public:
+		 bool Serialize(IN common::PacketWriter& oWriter) const override;
+		 bool Deserialize(IN common::PacketReader& oReader) override;
+
+		 size_t GetSize() const override;
 
 	public:
 		uint32_t nSessionId = 0;

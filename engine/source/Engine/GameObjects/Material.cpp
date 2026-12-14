@@ -39,6 +39,12 @@ namespace engine
 			return;
 		}
 
+		if (!m_pTexture)
+		{
+			LOG_ERROR_ONCE(ENGINE_LOG_MATERIAL_NO_TEXTURE);
+			return;
+		}
+
 		m_pTexture->Bind();
 		m_pShaderProgram->Bind();
 

@@ -28,7 +28,7 @@ namespace engine
 		IN const std::string& strVertexShaderSourceFilePath,
 		IN const std::string& strFragmentShaderSourceFilePath)
 	{
-		if (m_ResourcesMap.contains(strShaderName))
+		if (m_oResourcesMap.contains(strShaderName))
 		{
 			LOG_WARN(ENGINE_LOG_RESOURCE_ALREADY_LOADED, "Shader", strShaderName);
 			return true;
@@ -40,14 +40,14 @@ namespace engine
 		if (!oShaderProgram->IsShaderValid())
 			return false;
 
-		m_ResourcesMap[strShaderName] = oShaderProgram;
+		m_oResourcesMap[strShaderName] = oShaderProgram;
 
 		return true;
 	}
 
 	bool ResourceManager::LoadTexture2D(IN const std::string& strResourceName, IN const std::string& strTexturePath)
 	{
-		if (m_ResourcesMap.contains(strResourceName))
+		if (m_oResourcesMap.contains(strResourceName))
 		{
 			LOG_WARN(ENGINE_LOG_RESOURCE_ALREADY_LOADED, "Texture", strResourceName);
 			return true;
@@ -57,7 +57,7 @@ namespace engine
 		int nHeight = 0;
 		int nChannels = 0;
 
-		const PBYTE const pTextureData = stbi_load(strTexturePath.c_str(), &nWidth, &nHeight, &nChannels, 0);
+		const PBYTE const pTextureData = stbi_load(strTexturePath.c_str(), &nWidth, &nHeight, &nChannels, STBI_rgb_alpha);
 		if (!pTextureData)
 		{
 			LOG_ERROR(ENGINE_LOG_TEXTURE_LOAD_FAILED, strResourceName, strTexturePath, stbi_failure_reason());
@@ -66,7 +66,7 @@ namespace engine
 
 		common::Reference<Texture2D> pTexture2D = common::CreateReference<Texture2D>(nWidth, nHeight, pTextureData);
 
-		m_ResourcesMap[strResourceName] = pTexture2D;
+		m_oResourcesMap[strResourceName] = pTexture2D;
 
 		return true;
 	}
@@ -75,7 +75,7 @@ namespace engine
 		IN const std::string& strShaderName,
 		IN const std::string& strTextureName)
 	{
-		if (m_ResourcesMap.contains(strMaterialName))
+		if (m_oResourcesMap.contains(strMaterialName))
 		{
 			LOG_WARN(ENGINE_LOG_RESOURCE_ALREADY_LOADED, "Material", strMaterialName);
 			return true;
@@ -99,13 +99,13 @@ namespace engine
 		oMaterial->SetShaderProgram(oShaderProgram);
 		oMaterial->SetTexture(oTexture);
 
-		m_ResourcesMap[strMaterialName] = oMaterial;
+		m_oResourcesMap[strMaterialName] = oMaterial;
 
 		return true;
 	}
 
 	void ResourceManager::Clear()
 	{
-		m_ResourcesMap.clear();
+		m_oResourcesMap.clear();
 	}
 }

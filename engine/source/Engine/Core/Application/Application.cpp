@@ -12,7 +12,6 @@ namespace engine
 
 	Application::~Application()
 	{
-		ShutDown();
 	}
 
 	bool Application::Initialize()
@@ -23,6 +22,12 @@ namespace engine
 		m_pWindow = common::CreateScope<Window>(oWindowProperties);
 		m_pLayerStack = common::CreateScope<LayerStack>();
 		m_pRenderer2D = common::CreateScopeFromRaw<Renderer2D>(new Renderer2D());
+
+		if (!m_pRenderer2D->Initialize())
+		{
+			//TODO LOG
+			return false;
+		}
 
 		REGISTER_EVENT_LISTENER(this);
 
@@ -46,6 +51,8 @@ namespace engine
 
 			m_pWindow->OnUpdate();
 		}
+
+		ShutDown();
 	}
 
 	void Application::OnEvent(IN events::Event &oEvent)
@@ -75,6 +82,11 @@ namespace engine
 		return m_pLayerStack->PushLayer(pLayer);
 	}
 
+	void Application::PopLayer(IN ILayer* pLayer)
+	{
+		m_pLayerStack->PopLayer(pLayer);
+	}
+
 	bool Application::OnWindowClose(IN const events::WindowCloseEvent&)
 	{
 		m_bIsRunning = false;
@@ -89,6 +101,8 @@ namespace engine
 	void Application::ShutDown()
 	{
 		UNREGISTER_EVENT_LISTENER(this);
+
+		m_pLayerStack->Clear();
 		ResourceManager::GetInstance().Clear();
 	}
 }

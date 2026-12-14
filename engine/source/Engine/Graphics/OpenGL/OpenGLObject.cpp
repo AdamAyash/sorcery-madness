@@ -8,6 +8,7 @@ namespace engine
 
 	OpenGLObject::~OpenGLObject()
 	{
+		m_nObjectID = INVALID_OBJECT_ID;
 	}
 
 	unsigned int OpenGLObject::GetObjectID() const

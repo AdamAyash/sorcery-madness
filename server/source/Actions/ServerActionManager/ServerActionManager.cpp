@@ -31,10 +31,13 @@ bool ServerActionManager::Submit(const IN networking::ReceivedPacket& oRecievedP
 	return true;
 }
 
-bool ServerActionManager::Execute(IN ServerContext& oServerContext)
+bool ServerActionManager::Execute(IN ServerContext& oServerContext, OPTIONAL ActionCategory eActionCatergory)
 {
 	for (const auto& oAction : m_oActionQueue)
 	{
+		if (eActionCatergory != oAction->GetActionCategory())
+			continue;
+
 		if (!oAction->Execute(oServerContext))
 		{
 			LOG_WARN(SERVER_LOG_ACTION_FAILED, typeid(*oAction).name());

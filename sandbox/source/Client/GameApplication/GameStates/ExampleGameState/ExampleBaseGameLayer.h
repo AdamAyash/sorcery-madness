@@ -7,11 +7,12 @@
 #include <Engine/EventSystem/Event.h>
 #include <Engine/Core/Application/GameTime.h>
 #include "GameObjects/PlayerGameObject.h"
+#include "../../GameContext.h"
 
 class ExampleBaseGameLayer : public engine::BaseGameLayer
 {
 public:
-	ExampleBaseGameLayer();
+	ExampleBaseGameLayer(IN GameContext& oGameContext);
 	~ExampleBaseGameLayer();
 	
 public:
@@ -24,4 +25,5 @@ private:
 
 private:
 	PlayerGameObject m_oPlayer;
+	GameContext& m_oGameContext;
 };

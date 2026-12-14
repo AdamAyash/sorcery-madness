@@ -5,13 +5,8 @@
 #include <Networking/Packets/PacketFactory.h>
 #include "../../Actions/Base/ServerAction.h" 
 #include "../../ServerContext/ServerContext.h"
+#include "../Base/ActionCategory.h"
 #include <vector>
-
-enum class ServerActionCategory
-{
-	System,
-	Gameplay
-};
 
 class ServerActionManager final : public common::NonCopyableObject
 {
@@ -24,7 +19,7 @@ public:
 	static ServerActionManager& GetInstance();
 
 	bool Submit(const IN networking::ReceivedPacket& oRecievedPacket);
-	bool Execute(IN ServerContext& oServerContext);
+	bool Execute(IN ServerContext& oServerContext, OPTIONAL ActionCategory eActionCatergory = ActionCategory::Undefined);
 
 private:
 	common::Scope<ServerAction> ConstructAction(const IN networking::ReceivedPacket& oRecievedPacket);

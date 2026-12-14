@@ -1,6 +1,7 @@
 #include "PacketFactory.h"
 #include "Impementations/ConnectToServerPacket.h"
 #include "Impementations/ConnectionAcceptedPacket.h"
+#include "Impementations/WorldSimulationPacket.h"
 
 namespace networking
 {
@@ -15,6 +16,9 @@ namespace networking
 			break;
 		case PacketTypes::ConnectionAccepted:
 			pPacket = Deserialize<ConnectionAcceptedPacket>(oRecievedPacket.oPacketPayload);
+			break;
+		case PacketTypes::WorldSimulation:
+			pPacket = Deserialize<WorldSimulationPacket>(oRecievedPacket.oPacketPayload);
 			break;
 
 		default:

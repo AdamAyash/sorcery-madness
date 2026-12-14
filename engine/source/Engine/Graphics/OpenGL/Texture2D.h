@@ -2,10 +2,11 @@
 
 #include "OpenGLObject.h"
 #include "glm.hpp"
+#include "../../ResourceManager/IResource.h"
 
 namespace engine
 {
-	class Texture2D : public OpenGLObject
+	class Texture2D : public OpenGLObject, public IResource
 	{
 	public:
 		Texture2D(IN unsigned int nWidth, IN unsigned int nHeight, const PBYTE pTextureData);
@@ -17,9 +18,9 @@ namespace engine
 		virtual void UnBind() const override;
 		virtual void Destroy() override;
 
-		constexpr inline unsigned int GetWidth() const;
-		constexpr inline unsigned int GetHeight() const;
-		constexpr inline glm::vec2 GetSize() const;
+		unsigned int GetWidth() const;
+		unsigned int GetHeight() const;
+		glm::vec2 GetSize() const;
 
 	private:
 		unsigned int m_nWidth;

@@ -1,24 +1,29 @@
 #include "PacketHeader.h"
-#include "../Serialization/PacketReader.h"
-#include "../Serialization/PacketWriter.h"
 #include "../LogMessages/NetworkingLogMessages.h"
 
 namespace networking
 {
-	bool PacketHeader::Serialize(IN PacketWriter& oWriter) const
+	bool PacketHeader::Serialize(IN common::PacketWriter& oWriter) const
 	{
-		oWriter.Write(nRequestId);
-		oWriter.Write(static_cast<uint16_t>(eRetryPolicy));
-		oWriter.Write(static_cast<uint16_t>(ePacketSendStrategy));
-		oWriter.Write(static_cast<uint16_t>(ePacketType));
+		oWriter.WriteInteger(nRequestId);
+		oWriter.WriteShort(sProtocolVersion);
+		oWriter.WriteShort(static_cast<uint16_t>(eRetryPolicy));
+		oWriter.WriteShort(static_cast<uint16_t>(ePacketSendStrategy));
+		oWriter.WriteShort(static_cast<uint16_t>(ePacketType));
 
 		return true;
 	}
-	bool PacketHeader::Deserialize(IN PacketReader& oReader)
+	bool PacketHeader::Deserialize(IN common::PacketReader& oReader)
 	{
 		if (!oReader.ReadInteger(nRequestId))
 		{
 			LOG_DEBUG(NET_LOG_PACKET_HEADER_FIELD_READ_FAILED, "RequestId");
+			return false;
+		}
+
+		if (!oReader.ReadShort(sProtocolVersion))
+		{
+			LOG_DEBUG(NET_LOG_PACKET_HEADER_FIELD_READ_FAILED, "ProtocolVersion");
 			return false;
 		}
 
@@ -52,9 +57,10 @@ namespace networking
 		return true;
 	}
 
-	size_t PacketHeader::GetPacketSize() const
+	size_t PacketHeader::GetSize() const
 	{
 		return sizeof(uint32_t) +
+			sizeof(uint16_t) +
 			sizeof(PacketRetryPolicy) +
 			sizeof(PacketSendStrategy) +
 			sizeof(PacketTypes);

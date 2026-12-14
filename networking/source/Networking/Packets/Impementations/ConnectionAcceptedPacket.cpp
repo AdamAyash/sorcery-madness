@@ -12,17 +12,17 @@ namespace networking
 	{
 	}
 
-	bool ConnectionAcceptedPacket::Serialize(IN PacketWriter& oWriter) const
+	bool ConnectionAcceptedPacket::Serialize(IN common::PacketWriter& oWriter) const
 	{
 		if (!BASE::Serialize(oWriter))
 			return false;
 
-		oWriter.Write(nSessionId);
+		oWriter.WriteInteger(nSessionId);
 
 		return true;
 	}
 
-	bool ConnectionAcceptedPacket::Deserialize(IN PacketReader& oReader)
+	bool ConnectionAcceptedPacket::Deserialize(IN common::PacketReader& oReader)
 	{
 		if (!BASE::Deserialize(oReader))
 			return false;
@@ -33,8 +33,8 @@ namespace networking
 		return true;
 	}
 
-	size_t ConnectionAcceptedPacket::GetPacketSize() const
+	size_t ConnectionAcceptedPacket::GetSize() const
 	{
-		return BASE::GetPacketSize() + sizeof(uint32_t);
+		return BASE::GetSize() + sizeof(uint32_t);
 	}
 }

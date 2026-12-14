@@ -6,6 +6,9 @@
 #include "Logger/Logger.h"
 #include "Timer.h"
 #include "Assert.h"
+#include "Serialization/ISerializable.h"
+#include "Serialization/PacketReader.h"
+#include "Serialization/PacketWriter.h"
 #include <chrono>
 
 #define IN

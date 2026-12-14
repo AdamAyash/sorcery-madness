@@ -4,27 +4,29 @@
 #include "PacketTypes.h"
 #include "PacketRetryPolicy.h"
 #include "PacketSendStrategy.h"
-#include "../Serialization/ISerializable.h"
+#include "../Version/ProtocolVersion.h"
+#include <Common/Serialization/ISerializable.h>
 
 namespace networking
 {
 	class PacketWriter;
 	class PacketReader;
 
-	class PacketHeader final : public ISerializable
+	class PacketHeader final : public common::ISerializable
 	{
 	public:
 		PacketHeader() = default;
 		~PacketHeader() = default;
 		
 	public:
-		bool Serialize(IN PacketWriter& oWriter) const override;
-		bool Deserialize(IN PacketReader& oReader) override;
+		bool Serialize(IN common::PacketWriter& oWriter) const override;
+		bool Deserialize(IN common::PacketReader& oReader) override;
 
-		size_t GetPacketSize() const override;
+		size_t GetSize() const override;
 
 	public:
 		uint32_t nRequestId = 0;
+		uint16_t sProtocolVersion = ProtocolVersion::GetVersion();
 		PacketTypes ePacketType = PacketTypes::Undefined;
 		PacketRetryPolicy eRetryPolicy = PacketRetryPolicy::Limited;
 		PacketSendStrategy ePacketSendStrategy = PacketSendStrategy::Unreliable;

@@ -35,3 +35,8 @@ bool ConnectToServerAction::Execute(IN ServerContext& oServerContext)
 
 	return true;
 }
+
+ActionCategory ConnectToServerAction::GetActionCategory() const
+{
+	return ActionCategory::System;
+}

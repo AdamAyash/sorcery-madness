@@ -15,17 +15,13 @@ objdir("%{wks.location}/bin-int/" .. outputdir .. "/%{prj.name}")
 includedirs {
     IncludeDirectories["Common"],
     IncludeDirectories["spdlog"],
+    IncludeDirectories["GameShared"]
 }
 
-filter "system:windows"
 links {
     "Ws2_32",
-    "Common"
-}
-
-filter "system:linux"
-links {
-    "Common"
+    "Common",
+    "GameShared"
 }
 
 filter "configurations:Debug"
@@ -33,5 +29,3 @@ symbols "On"
 
 filter "configurations:Release"
 optimize "On"
-
-filter {}

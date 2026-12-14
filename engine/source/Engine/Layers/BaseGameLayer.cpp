@@ -15,7 +15,11 @@ namespace engine
 
 	bool BaseGameLayer::OnAttach()
 	{
-		Initialize();
+		if (!Initialize())
+		{
+			LOG_ERROR(ENGINE_LOG_LAYER_INIT_FAILED, typeid(*this).name());
+			return false;
+		}
 
 		if (!LoadContent())
 		{
@@ -28,6 +32,17 @@ namespace engine
 
 	bool BaseGameLayer::OnDetach()
 	{
+		for (auto pGameObject : m_oGameObjects)
+		{
+			if (pGameObject)
+			{
+				delete pGameObject;
+				pGameObject = nullptr;
+			}
+
+			m_oGameObjects.clear();
+		}
+
 		return true;
 	}
 

@@ -2,6 +2,7 @@
 
 #include <Networking/Socket/SocketAddress.h>
 #include "../../ServerContext/ServerContext.h"
+#include "ActionCategory.h"
 
 class ServerAction
 {
@@ -18,6 +19,7 @@ public:
 
 public:
 	virtual bool Execute(IN ServerContext& oServerContext) PURE;
+	virtual ActionCategory GetActionCategory() const PURE;
 
 protected:
 	networking::SocketAddress m_oClientAddress;

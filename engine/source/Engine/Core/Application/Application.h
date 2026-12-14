@@ -25,14 +25,15 @@ namespace engine
 		void Run();
 
 	public:
-		void OnEvent(IN events::Event &oEvent) override;
+		virtual void OnEvent(IN events::Event &oEvent) override;
 
 	protected:
 		virtual bool Initialize();
 		virtual void OnUpdate();
 		virtual void Draw();
 
-		bool PushLayer(ILayer *pLayer);
+		bool PushLayer(IN ILayer *pLayer);
+		void PopLayer(IN ILayer* pLayer);
 
 	private:
 		bool OnWindowClose(IN const events::WindowCloseEvent &oWindowCloseEvent);

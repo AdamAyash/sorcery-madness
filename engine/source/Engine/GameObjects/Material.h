@@ -6,10 +6,11 @@
 #include <matrix.hpp>
 #include "../Graphics/OpenGL/OpenGLObject.h"
 #include "../Graphics/OpenGL/Texture2D.h"
+#include "../ResourceManager/ResourceManager.h"
 
 namespace engine
 {
-	class Material final : public OpenGLObject
+	class Material final : public OpenGLObject, public IResource
 	{
 	public:
 		Material();

@@ -9,6 +9,7 @@ ConnectionAccptedAction::ConnectionAccptedAction(IN const uint32_t nSessionId)
 bool ConnectionAccptedAction::Execute(IN GameContext& oGameContext)
 {
 	oGameContext.pNetworkClient->SetConnectionStatus(ConnectionStatuses::Connected);
+	oGameContext.nSessionId = m_nSessionId;
 
 	return true;
 }

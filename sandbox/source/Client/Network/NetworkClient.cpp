@@ -2,6 +2,7 @@
 #include <Common/Common.h>
 #include <Networking/Packets/Impementations/ConnectToServerPacket.h>
 #include "../LogMessages/ClientLogMessages.h"
+#include "../GameApplication/Actions/ClientActionManager/ClientActionManager.h"
 
 NetworkClient::NetworkClient(const std::string &strServerIpAddress, const std::string &strPort)
 	: NetworkEndpoint(strServerIpAddress, strPort)
@@ -78,5 +79,8 @@ void NetworkClient::SetConnectionStatus(const IN ConnectionStatuses eConnectionS
 
 bool NetworkClient::ProcessPacket(const IN networking::ReceivedPacket& oReceivedPacket)
 {
+	if (!ClientActionManager::GetInstance().Submit(oReceivedPacket))
+		return false;
+
 	return true;
 }

@@ -12,6 +12,14 @@ namespace engine
 	{
 	}
 
+	bool Renderer2D::Initialize()
+	{
+		glEnable(GL_BLEND);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+		return true;
+	}
+
 	void Renderer2D::Submit(IN const RenderCommand &oRenderCommand)
 	{
 		m_oRenderCommands.push_back(oRenderCommand);

@@ -4,9 +4,6 @@ configurations { "Debug", "Release" }
 startproject "Client"
 outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 
-warnings "Extra"
---buildoptions { "/WX" }
-
 filter "system:windows"
 buildoptions { "/utf-8" }
 
@@ -15,6 +12,9 @@ defines { "DEBUG" }
 
 --Dependencies
 include "dependencies"
+
+-- Build Config
+include "buildConfig"
 
 --Common
 include "common"
@@ -37,9 +37,3 @@ include "engine"
 group "Dependencies"
 include "vendor/GLFW"
 group ""
-
-externalwarnings "Off"
-externalincludedirs
-{
-    IncludeDirectories["spdlog"]
-}

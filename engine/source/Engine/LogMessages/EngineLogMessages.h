@@ -36,9 +36,11 @@
 
 // Rendering
 #define ENGINE_LOG_MATERIAL_NO_SHADER				LOG_WITH_FUNCTION("Material has no shader program")
+#define ENGINE_LOG_MATERIAL_NO_TEXTURE				LOG_WITH_FUNCTION("Material has no texture")
 #define ENGINE_LOG_RENDER_COMMAND_NO_MATERIAL		LOG_WITH_FUNCTION("Render command skipped: no material")
 
 // Layers and game objects
+#define ENGINE_LOG_LAYER_INIT_FAILED				LOG_WITH_FUNCTION("Failed to initialize layer | Layer: {0}")
 #define ENGINE_LOG_LAYER_ATTACH_FAILED				LOG_WITH_FUNCTION("Failed to attach layer | Layer: {0}")
 #define ENGINE_LOG_LAYER_LOAD_CONTENT_FAILED		LOG_WITH_FUNCTION("Failed to load layer content | Layer: {0}")
 #define ENGINE_LOG_GAME_OBJECT_INIT_FAILED			LOG_WITH_FUNCTION("Failed to initialize game object | Type: {0}")

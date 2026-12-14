@@ -19,6 +19,6 @@ namespace engine::events
     };
 
 #define EVENT(type)                                                     \
-    static EventTypes GetStaticEventType() { return EventTypes::type; } \
-    EventTypes GetEventType() const override { return GetStaticEventType(); }
+    static engine::events::EventTypes GetStaticEventType() { return engine::events::EventTypes::type; } \
+    engine::events::EventTypes GetEventType() const override { return GetStaticEventType(); }
 }

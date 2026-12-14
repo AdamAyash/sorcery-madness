@@ -25,6 +25,8 @@ namespace engine
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+		stbi_image_free(m_pTextureData);
 	}
 
 	void Texture2D::Bind() const
@@ -40,20 +42,19 @@ namespace engine
 	void Texture2D::Destroy()
 	{
 		glDeleteTextures(1, &m_nObjectID);
-		stbi_image_free(m_pTextureData);
 	}
 
-	constexpr inline unsigned int Texture2D::GetWidth() const
+	unsigned int Texture2D::GetWidth() const
 	{
 		return m_nWidth;
 	}
 
-	constexpr inline unsigned int Texture2D::GetHeight() const
+	unsigned int Texture2D::GetHeight() const
 	{
 		return m_nHeight;
 	}
 
-	constexpr inline glm::vec2 Texture2D::GetSize() const
+	glm::vec2 Texture2D::GetSize() const
 	{
 		return glm::vec2(GetWidth(), GetHeight());
 	}

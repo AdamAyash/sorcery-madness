@@ -1,7 +1,6 @@
 #pragma once
 
 #include <Common/Common.h>
-#include "../Serialization/PacketReader.h"
 #include "ReceivedPacket.h"
 #include "Packet.h"
 #include "../LogMessages/NetworkingLogMessages.h"
@@ -26,7 +25,7 @@ namespace networking
 		{
 			static_assert(std::is_convertible_v<TPacket*, Packet*>, "TEvent must publicly inherit from Event");
 
-			PacketReader oPacketReader(oPacketPayload);
+			common::PacketReader oPacketReader(oPacketPayload);
 			common::Scope<TPacket> pPacket = common::CreateScope<TPacket>();
 
 			if (!pPacket->Deserialize(oPacketReader))

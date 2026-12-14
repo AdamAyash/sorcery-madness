@@ -6,3 +6,5 @@
 // Format: "What happened | Key: {0} | Key: {1}". Errors and warnings start with [Class::Method].
 
 #define COMMON_LOG_ASSERTION_FAILED		LOG_WITH_FUNCTION("Assertion failed | Expression: {0} | File: {1} | Line: {2}")
+#define COMMON_LOG_READER_AT_END						LOG_WITH_FUNCTION("Nothing left to read | Offset: {0} | Buffer size: {1} bytes")
+#define COMMON_LOG_READER_NOT_ENOUGH_DATA				LOG_WITH_FUNCTION("Not enough data to read | Requested: {0} bytes | Offset: {1} | Buffer size: {2} bytes")

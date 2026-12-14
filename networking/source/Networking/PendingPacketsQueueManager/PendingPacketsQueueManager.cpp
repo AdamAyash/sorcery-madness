@@ -52,7 +52,8 @@ namespace networking
 
 			if (oCurrentTimeStamp - pendingPacketIterator->second.oLastSentTimeStamp >= oPacketRetryTimeoutInSeconds)
 			{
-				if (pendingPacketIterator->second.nPacketRetryTimeoutInSeconds >= n_MAX_PACKET_RETRY_TIMEOUT_IN_SECONDS_FOR_UNLIMITED_POLICY)
+				if (pendingPacketIterator->second.eRetryPolicy == PacketRetryPolicy::Limited &&
+					pendingPacketIterator->second.nPacketRetryTimeoutInSeconds >= n_MAX_PACKET_RETRY_TIMEOUT_IN_SECONDS_FOR_UNLIMITED_POLICY)
 				{
 					LOG_WARN(NET_LOG_PACKET_DROPPED_AFTER_TIMEOUT,
 						pendingPacketIterator->second.nPacketRetryTimeoutInSeconds,

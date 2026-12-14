@@ -1,7 +1,9 @@
 #include "ExampleBaseGameLayer.h"
 #include "../../../LogMessages/ClientLogMessages.h"
+#include "../../Actions/ClientActionManager/ClientActionManager.h"
 
-ExampleBaseGameLayer::ExampleBaseGameLayer()
+ExampleBaseGameLayer::ExampleBaseGameLayer(IN GameContext& oGameContext)
+	: m_oGameContext(oGameContext)
 {
 }
 
@@ -16,6 +18,9 @@ void ExampleBaseGameLayer::OnEvent(engine::events::Event& oEvent)
 void ExampleBaseGameLayer::OnUpdate(IN const engine::GameTime& oGameTime)
 {
 	BASE::OnUpdate(oGameTime);
+
+	m_oGameContext.pNetworkClient->Update();
+	ClientActionManager::GetInstance().Execute(m_oGameContext);
 
 	if (m_oInputManagger.IsKeyPressed(GLFW_KEY_A))
 	{

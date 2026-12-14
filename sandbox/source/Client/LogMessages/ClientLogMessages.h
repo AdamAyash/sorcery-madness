@@ -25,3 +25,5 @@
 // Actions
 #define CLIENT_LOG_PACKET_CONSTRUCT_FAILED			LOG_WITH_FUNCTION("No packet constructed | Type: {0} | RequestId: {1}")
 #define CLIENT_LOG_NO_ACTION_FOR_PACKET				LOG_WITH_FUNCTION("No action for packet type | Type: {0} | RequestId: {1}")
+#define CLIENT_LOG_PACKET_NOT_QUEUED				LOG_WITH_FUNCTION("Packet not queued as an action | Type: {0} | RequestId: {1} | From: {2}")
+#define CLIENT_LOG_ACTION_FAILED					LOG_WITH_FUNCTION("Action failed | Action: {0}")

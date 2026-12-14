@@ -5,10 +5,11 @@
 #include <GLFW/glfw3.h>
 #include <matrix.hpp>
 #include <unordered_map>
+#include "../../ResourceManager/IResource.h"
 
 namespace engine
 {
-	class Shader : public OpenGLObject
+	class Shader : public OpenGLObject, public IResource
 	{
 	public:
 		Shader(IN const std::string& strShaderName, 

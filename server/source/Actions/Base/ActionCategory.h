@@ -1,6 +1,8 @@
 #pragma once
 
-enum class ActionCatergory
+enum class ActionCategory
 {
-
+	Undefined,
+	System,
+	Gameplay
 };

@@ -1,6 +1,7 @@
 #include "Server.h"
 #include "Sessions/Session.h"
 #include "LogMessages/ServerLogMessages.h"
+#include <Networking/Packets/Impementations/ServerSimulationPacket.h>
 #include <chrono>
 #include <thread>
 
@@ -39,6 +40,7 @@ void Server::Run()
 		if (currentTime >= nextServerTick)
 		{
 			m_oNetworkManager->Update();
+			m_oServerActionManager.Execute(*m_oServerContext, ActionCategory::System);
 			nextServerTick += SERVER_TICK_RATE;
 		}
 
@@ -53,14 +55,20 @@ void Server::Run()
 	}
 }
 
-bool Server::ProcessActions()
-{
-	m_oServerActionManager.Execute(*m_oServerContext);
-
-	return true;
-}
-
 void Server::Simulate()
 {
-	ProcessActions();
+	m_oServerActionManager.Execute(*m_oServerContext, ActionCategory::Gameplay);
+
+	networking::WorldSimulationPacket oServerSimulationPacket;
+	oServerSimulationPacket.oPlayers = m_oServerContext->oServerWorld->m_oPlayers;
+
+	for (const auto& player : m_oServerContext->oServerWorld->m_oPlayers)
+	{
+		const auto& oSession = m_oServerContext->oSessionManager->GetSession(player.nSessionId);
+
+		if (!m_oNetworkManager->SendPacket(oServerSimulationPacket, &oSession.GetClientAddress()))
+		{
+			continue;
+		}
+	}
 }

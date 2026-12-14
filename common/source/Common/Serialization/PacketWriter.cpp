@@ -2,9 +2,9 @@
 #include <WinSock2.h>
 #include "ISerializable.h"
 
-namespace networking
+namespace common
 {
-	void PacketWriter::Write(IN const uint32_t nValue)
+	void PacketWriter::WriteInteger(const uint32_t nValue)
 	{
 		const auto lValueInternal = htonl(nValue);
 
@@ -12,7 +12,7 @@ namespace networking
 		m_oBuffer.insert(m_oBuffer.end(), pData, pData + sizeof(lValueInternal));
 	}
 
-	void PacketWriter::Write(IN const uint16_t sValue)
+	void PacketWriter::WriteShort(const uint16_t sValue)
 	{
 		const auto sValueInternal = htons(sValue);
 
@@ -20,7 +20,15 @@ namespace networking
 		m_oBuffer.insert(m_oBuffer.end(), pData, pData + sizeof(sValueInternal));
 	}
 
-	void PacketWriter::Write(IN const ISerializable& oObject)
+	void PacketWriter::WriteFloat(const float fValue)
+	{
+		const auto fValueInternal = htonf(fValue);
+
+		const auto* const pData = reinterpret_cast<const uint8_t*>(&fValueInternal);
+		m_oBuffer.insert(m_oBuffer.end(), pData, pData + sizeof(fValueInternal));
+	}
+
+	void PacketWriter::WriteObject(const ISerializable& oObject)
 	{
 		oObject.Serialize(*this);
 	}

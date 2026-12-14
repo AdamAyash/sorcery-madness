@@ -11,4 +11,5 @@ public:
 
 public:
 	bool Execute(IN ServerContext& oServerContext) override;
+	ActionCategory GetActionCategory() const override;
 };

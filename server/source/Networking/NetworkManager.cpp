@@ -45,7 +45,7 @@ void NetworkManager::Update()
 bool NetworkManager::ProcessPacket(const IN networking::ReceivedPacket& oReceivedPacket)
 {
 	if (!ServerActionManager::GetInstance().Submit(oReceivedPacket))
-		return false;	// NetworkEndpoint::ProcessPackets logs the failure with the packet details
+		return false;
 
 	return true;
 }

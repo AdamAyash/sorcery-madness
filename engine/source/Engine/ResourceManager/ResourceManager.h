@@ -4,12 +4,11 @@
 #include <string>
 #include <mutex>
 #include <Common/Common.h>
-#include "../Graphics/OpenGL/OpenGLObject.h"
+#include "IResource.h"
 
 namespace engine
 {
 	class Application;
-	class Shader;
 
 	class  ResourceManager final
 	{
@@ -38,17 +37,22 @@ namespace engine
 			IN const std::string& strTextureName);
 
 		template<typename TResource>
-		common::Reference<TResource> GetResource(IN const std::string& strResourceName)
+		common::Reference<TResource> GetResource(IN const std::string& strResourceName) const
 		{
-			static_assert(std::is_convertible_v<TResource*, OpenGLObject*>, "TResource must publicly inherit from OpenGLObject");
-			return std::dynamic_pointer_cast<TResource>(m_ResourcesMap[strResourceName]);
+			static_assert(std::is_convertible_v<TResource*, IResource*>, "TResource must publicly inherit from IResource");
+
+			const auto oResourceIterator = m_oResourcesMap.find(strResourceName);
+			if (oResourceIterator == m_oResourcesMap.end())
+				return nullptr;
+
+			return std::dynamic_pointer_cast<TResource>(m_oResourcesMap.at(strResourceName));
 		}
 
 	private:
 		void Clear();
 
 	private:
-		std::map <std::string, common::Reference<OpenGLObject>> m_ResourcesMap;
+		std::map <std::string, common::Reference<IResource>> m_oResourcesMap;
 		static std::mutex m_oMutex;
 
 		friend Application;

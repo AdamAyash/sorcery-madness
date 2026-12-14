@@ -1,30 +1,32 @@
 #include "Packet.h"
-#include "../Serialization/PacketWriter.h"
-#include "../Serialization/PacketReader.h"
 #include "../LogMessages/NetworkingLogMessages.h"
 
 namespace networking
 {
-	bool Packet::Serialize(IN PacketWriter& oWriter) const
+	bool Packet::Serialize(IN common::PacketWriter& oWriter) const
 	{
-		oWriter.Write(oPacketHeader);
+		oWriter.WriteObject(oPacketHeader);
 
 		return true;
 	}
 
-	bool Packet::Deserialize(IN PacketReader& oReader)
+	bool Packet::Deserialize(IN common::PacketReader& oReader)
 	{
-		if (!oReader.Read(oPacketHeader))
+		if (!oReader.ReadObject(oPacketHeader))
 		{
 			LOG_DEBUG(NET_LOG_PACKET_HEADER_READ_FAILED);
 			return false;
 		}
 
+		if (oPacketHeader.ePacketType == PacketTypes::Undefined
+			|| oPacketHeader.ePacketType >= PacketTypes::PacketCount)
+			return false;
+
 		return true;
 	}
 
-	size_t Packet::GetPacketSize() const
+	size_t Packet::GetSize() const
 	{
-		return oPacketHeader.GetPacketSize();
+		return oPacketHeader.GetSize();
 	}
 }

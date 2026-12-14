@@ -1,9 +1,8 @@
 #include "PacketReader.h"
 #include <WinSock2.h>
 #include "ISerializable.h"
-#include "../LogMessages/NetworkingLogMessages.h"
 
-namespace networking
+namespace common
 {
 	PacketReader::PacketReader(const IN std::vector<uint8_t>& oBuffer)
 		: m_oBuffer(oBuffer)
@@ -14,13 +13,13 @@ namespace networking
 	{
 		if (IsAtEnd())
 		{
-			LOG_WARN(NET_LOG_READER_AT_END, m_nBufferOffset, m_oBuffer.size());
+			LOG_WARN(COMMON_LOG_READER_AT_END, m_nBufferOffset, m_oBuffer.size());
 			return false;
 		}
 
 		if (m_oBuffer.size() - m_nBufferOffset < sizeof(uint32_t))
 		{
-			LOG_WARN(NET_LOG_READER_NOT_ENOUGH_DATA, sizeof(uint32_t), m_nBufferOffset, m_oBuffer.size());
+			LOG_WARN(COMMON_LOG_READER_NOT_ENOUGH_DATA, sizeof(uint32_t), m_nBufferOffset, m_oBuffer.size());
 			return false;
 		}
 
@@ -39,13 +38,13 @@ namespace networking
 	{
 		if (IsAtEnd())
 		{
-			LOG_WARN(NET_LOG_READER_AT_END, m_nBufferOffset, m_oBuffer.size());
+			LOG_WARN(COMMON_LOG_READER_AT_END, m_nBufferOffset, m_oBuffer.size());
 			return false;
 		}
 
 		if (m_oBuffer.size() - m_nBufferOffset < sizeof(uint16_t))
 		{
-			LOG_WARN(NET_LOG_READER_NOT_ENOUGH_DATA, sizeof(uint16_t), m_nBufferOffset, m_oBuffer.size());
+			LOG_WARN(COMMON_LOG_READER_NOT_ENOUGH_DATA, sizeof(uint16_t), m_nBufferOffset, m_oBuffer.size());
 			return false;
 		}
 
@@ -60,11 +59,36 @@ namespace networking
 		return true;
 	}
 
-	bool PacketReader::Read(OUT ISerializable& oObject)
+	bool PacketReader::ReadFloat(OUT float& fValue)
 	{
 		if (IsAtEnd())
 		{
-			LOG_WARN(NET_LOG_READER_AT_END, m_nBufferOffset, m_oBuffer.size());
+			LOG_WARN(COMMON_LOG_READER_AT_END, m_nBufferOffset, m_oBuffer.size());
+			return false;
+		}
+
+		if (m_oBuffer.size() - m_nBufferOffset < sizeof(float))
+		{
+			LOG_WARN(COMMON_LOG_READER_NOT_ENOUGH_DATA, sizeof(float), m_nBufferOffset, m_oBuffer.size());
+			return false;
+		}
+
+		float fNetworkValue = 0;
+
+		std::memcpy(&fNetworkValue, m_oBuffer.data() + m_nBufferOffset, sizeof(float));
+
+		fValue = ntohf(fNetworkValue);
+
+		m_nBufferOffset += sizeof(float);
+
+		return true;
+	}
+
+	bool PacketReader::ReadObject(OUT ISerializable& oObject)
+	{
+		if (IsAtEnd())
+		{
+			LOG_WARN(COMMON_LOG_READER_AT_END, m_nBufferOffset, m_oBuffer.size());
 			return false;
 		}
 

@@ -1,14 +1,14 @@
 #pragma once
 
 #include "PacketHeader.h"
-#include "../Serialization/ISerializable.h"
+#include <Common/Common.h>
 
 namespace networking
 {
 	class PacketWriter;
 	class PacketReader;
 
-	class Packet : public ISerializable
+	class Packet : public common::ISerializable
 	{
 	protected:
 		Packet() = default;
@@ -17,9 +17,9 @@ namespace networking
 		virtual ~Packet() = default;
 
 	public:
-		virtual bool Serialize(IN PacketWriter& oWriter) const override;
-		virtual bool Deserialize(IN PacketReader& oReader) override;
-		virtual size_t GetPacketSize() const override;
+		virtual bool Serialize(IN common::PacketWriter& oWriter) const override;
+		virtual bool Deserialize(IN common::PacketReader& oReader) override;
+		virtual size_t GetSize() const override;
 
 	public:
 		PacketHeader oPacketHeader;

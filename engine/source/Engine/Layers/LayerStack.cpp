@@ -14,17 +14,27 @@ namespace engine
 		Clear();
 	}
 
-	bool LayerStack::PushLayer(IN ILayer *const oLayer)
+	bool LayerStack::PushLayer(IN ILayer *const pLayer)
 	{
-		if (!oLayer->OnAttach())
+		if (!pLayer->OnAttach())
 		{
-			LOG_ERROR(ENGINE_LOG_LAYER_ATTACH_FAILED, typeid(*oLayer).name());
+			LOG_ERROR(ENGINE_LOG_LAYER_ATTACH_FAILED, typeid(*pLayer).name());
 			return false;
 		}
 
-		m_oLayers.push_back(oLayer);
+		m_oLayers.push_back(pLayer);
 
 		return true;
+	}
+
+	void LayerStack::PopLayer(IN ILayer* pLayer)
+	{
+		auto it = std::find(m_oLayers.begin(), m_oLayers.end(), pLayer);
+		if (it != m_oLayers.end())
+		{
+			pLayer->OnDetach();
+			m_oLayers.erase(it);
+		}
 	}
 
 	void LayerStack::OnEvent(events::Event &oEvent)
@@ -75,8 +85,6 @@ namespace engine
 				continue;
 
 			pCurrentLayer->OnDetach();
-
-			delete pCurrentLayer;
 		}
 
 		m_oLayers.clear();

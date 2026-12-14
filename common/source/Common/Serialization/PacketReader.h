@@ -1,10 +1,10 @@
 #pragma once
 
-#include <Common/Common.h>
 #include <vector>
 #include <cstdint>
+#include "../Common.h"
 
-namespace networking
+namespace common
 {
 	class ISerializable;
 
@@ -17,7 +17,8 @@ namespace networking
 	public:
 		bool ReadInteger(OUT uint32_t& nValue);
 		bool ReadShort(OUT uint16_t& sValue);
-		bool Read(OUT ISerializable& oObject);
+		bool ReadFloat(OUT float& fValue);
+		bool ReadObject(OUT ISerializable& oObject);
 
 		void Reset();
 
@@ -26,6 +27,6 @@ namespace networking
 
 	private:
 		size_t m_nBufferOffset = 0;
-		std::vector<uint8_t> m_oBuffer;
+		std::vector<uint8_t> m_oBuffer{};
 	};
 }

@@ -31,6 +31,7 @@ namespace engine
 		~Renderer2D();
 
 	public:
+		bool Initialize();
 		void Submit(IN const RenderCommand& oRenderCommand);
 
 	private:

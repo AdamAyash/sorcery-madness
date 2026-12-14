@@ -8,9 +8,10 @@
 // LOG_DEBUG where a failure is only passed up and the caller logs it with more context.
 
 // Endpoint
-#define NET_LOG_PROTOCOL_VERSION					"Protocol version: {0}"
-#define NET_LOG_WINSOCK_INIT_FAILED					LOG_WITH_FUNCTION("Failed to initialize the Winsock context")
-#define NET_LOG_WINSOCK_STARTUP_FAILED				LOG_WITH_FUNCTION("WSAStartup failed | Error: {0}")
+#define NET_LOG_PROTOCOL_VERSION						"Protocol version: {0}"
+#define NET_LOG_PROTOCOL_VERSION_DIFFERENT				"Protocol version mismatch"
+#define NET_LOG_WINSOCK_INIT_FAILED						LOG_WITH_FUNCTION("Failed to initialize the Winsock context")
+#define NET_LOG_WINSOCK_STARTUP_FAILED					LOG_WITH_FUNCTION("WSAStartup failed | Error: {0}")
 
 // Sending
 #define NET_LOG_PACKET_SENT							"Packet sent | Type: {0} | RequestId: {1} | Size: {2} bytes | To: {3}"
@@ -36,8 +37,6 @@
 #define NET_LOG_PACKET_HEADER_WRITE_FAILED			LOG_WITH_FUNCTION("Failed to write packet header | Type: {0}")
 #define NET_LOG_PACKET_HEADER_READ_FAILED			LOG_WITH_FUNCTION("Failed to read packet header")
 #define NET_LOG_PACKET_HEADER_FIELD_READ_FAILED		LOG_WITH_FUNCTION("Failed to read packet header field | Field: {0}")
-#define NET_LOG_READER_AT_END						LOG_WITH_FUNCTION("Nothing left to read | Offset: {0} | Buffer size: {1} bytes")
-#define NET_LOG_READER_NOT_ENOUGH_DATA				LOG_WITH_FUNCTION("Not enough data to read | Requested: {0} bytes | Offset: {1} | Buffer size: {2} bytes")
 
 // Sockets
 #define NET_LOG_SOCKET_RESOLVE_FAILED				LOG_WITH_FUNCTION("Failed to resolve address | Address: {0}:{1} | Error: {2}")

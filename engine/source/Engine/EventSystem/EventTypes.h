@@ -5,7 +5,8 @@ namespace engine::events
 	enum class EventTypes
 	{
 		WindowCloseEvent,
-		WindowResizeEvent
+		WindowResizeEvent,
+		ChangeGameStateEvent
 	};
 
 	inline const std::string GetEventTypeName(const EventTypes eEventType)

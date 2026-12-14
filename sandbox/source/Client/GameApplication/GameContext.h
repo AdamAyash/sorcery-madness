@@ -13,4 +13,6 @@ public:
 public:
 	common::Scope<NetworkClient> pNetworkClient = nullptr;
 	common::Scope<GameWorld> pGameWorld = nullptr;
+
+	uint32_t nSessionId = 0;
 };

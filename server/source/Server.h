@@ -15,7 +15,6 @@ public:
 	void Run();
 
 private:
-	bool ProcessActions();
 	void Simulate();
 
 private:

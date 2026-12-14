@@ -1,6 +1,9 @@
 #include "ConnectingGameStateLayer.h"
 #include "../../GameContext.h"
 #include "../../../LogMessages/ClientLogMessages.h"
+#include "../../Actions/ClientActionManager/ClientActionManager.h"
+#include <Engine/EventSystem/EventDispatcher.h>
+#include "../../Events/ChangeGameStateEvent.h"
 
 ConnectingGameStateLayer::ConnectingGameStateLayer(IN GameContext& oGameContext)
 	: m_oGameContext(oGameContext)
@@ -19,10 +22,13 @@ void ConnectingGameStateLayer::OnUpdate(IN const engine::GameTime& oGameTime)
 {
 	if(m_oGameContext.pNetworkClient->GetConnectionStatus() == ConnectionStatuses::Connected)
 	{
+		ChangeGameStateEvent oChangeGameStateEvent;
+		engine::SUBMIT_EVENT(oChangeGameStateEvent);
 		LOG_INFO(CLIENT_LOG_CONNECTED);
 	}
 
 	m_oGameContext.pNetworkClient->Update();
+	ClientActionManager::GetInstance().Execute(m_oGameContext);
 }
 
 bool ConnectingGameStateLayer::Initialize()

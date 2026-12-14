@@ -15,8 +15,9 @@ files {
 }
 
 links {
+    "GameShared",
     "Networking",
-    "Engine"
+    "Engine",
 }
 
 includedirs {
@@ -26,12 +27,10 @@ includedirs {
     IncludeDirectories["Engine"],
     IncludeDirectories["GLFW"],
     IncludeDirectories["Glad"],
-    IncludeDirectories["GLM"]
+    IncludeDirectories["GLM"],
+    IncludeDirectories["GameShared"]
 }
 
 filter "configurations:Debug"
 defines { "DEBUG" }
 symbols "On"
-
-filter "configurations:Release"
-optimize "On"

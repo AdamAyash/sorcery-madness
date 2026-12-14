@@ -8,7 +8,7 @@ namespace networking
 		oPacketHeader.ePacketType = PacketTypes::Accept;
 	}
 
-	bool AcceptPacket::Serialize(IN PacketWriter& oWriter) const
+	bool AcceptPacket::Serialize(IN common::PacketWriter& oWriter) const
 	{
 		if (!BASE::Serialize(oWriter))
 		{
@@ -16,12 +16,12 @@ namespace networking
 			return false;
 		}
 
-		oWriter.Write(nAcceptedPacketRequestId);
+		oWriter.WriteInteger(nAcceptedPacketRequestId);
 
 		return true;
 	}
 
-	bool AcceptPacket::Deserialize(IN PacketReader& oReader)
+	bool AcceptPacket::Deserialize(IN common::PacketReader& oReader)
 	{
 		if (!BASE::Deserialize(oReader))
 		{
@@ -34,8 +34,8 @@ namespace networking
 		return true;
 	}
 
-	size_t AcceptPacket::GetPacketSize() const
+	size_t AcceptPacket::GetSize() const
 	{
-		return BASE::GetPacketSize();
+		return BASE::GetSize();
 	}
 }

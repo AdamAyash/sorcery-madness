@@ -24,7 +24,7 @@ std::optional<int> SessionManager::CreateSession(const IN networking::SocketAddr
 		if (oClientSessionIterator->second.GetClientAddress() == oClientSocketAddress)
 		{
 			LOG_WARN(SERVER_LOG_CLIENT_ALREADY_CONNECTED, oClientSocketAddress.ToString());
-			return std::nullopt;
+			return oClientSessionIterator->second.GetSessionId();
 		}
 	}
 

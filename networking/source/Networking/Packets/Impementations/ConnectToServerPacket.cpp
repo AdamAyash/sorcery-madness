@@ -6,5 +6,6 @@ namespace networking
 	{
 		oPacketHeader.ePacketType = PacketTypes::ConnectToServer;
 		oPacketHeader.ePacketSendStrategy = PacketSendStrategy::Reliable;
+		oPacketHeader.eRetryPolicy = PacketRetryPolicy::Unlimited;
 	}
 }

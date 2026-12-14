@@ -7,7 +7,10 @@ namespace networking
 		Undefined,
 		Accept,
 		ConnectToServer,
-		ConnectionAccepted
+		ConnectionAccepted,
+		WorldSimulation,
+
+		PacketCount
 	};
 
 	inline const std::string GetPacketName(const PacketTypes ePacketType)
@@ -20,6 +23,8 @@ namespace networking
 			return "ConnectToServer";
 		case PacketTypes::ConnectionAccepted:
 			return "ConnectionAccepted";
+		case PacketTypes::WorldSimulation:
+			return "ServerSimulation";
 
 		default:
 			return "Not implemented packet type.";

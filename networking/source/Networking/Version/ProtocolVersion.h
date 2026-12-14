@@ -11,16 +11,12 @@ namespace networking
         ~ProtocolVersion() = default;
 
     public:
-        static const std::string GetVersion()
+        static uint16_t GetVersion()
         {
-            return std::to_string(MAJOR) + "." +
-                std::to_string(MINOR) + "." +
-                std::to_string(PATCH);
+            return sVersion;
         }
 
-    public:
-        static constexpr std::uint16_t MAJOR = 0;
-        static constexpr std::uint16_t MINOR = 1;
-        static constexpr std::uint16_t PATCH = 0;
+    private:
+        const static std::uint16_t sVersion = PROTOCOL_VERSION;
     };
 }
