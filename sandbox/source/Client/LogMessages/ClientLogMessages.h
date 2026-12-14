@@ -19,6 +19,7 @@
 #define CLIENT_LOG_NETWORK_STARTING					"Network client is starting..."
 #define CLIENT_LOG_NETWORK_SOCKET_OPEN_FAILED		LOG_WITH_FUNCTION("Failed to open the client socket | Server: {0}:{1}")
 #define CLIENT_LOG_NETWORK_STARTED					"Network client started | Server: {0}:{1}"
+#define CLIENT_LOG_CONNECT_NOT_RUNNING				LOG_WITH_FUNCTION("Cannot connect, the network client is not running | Server: {0}:{1}")
 #define CLIENT_LOG_CONNECT_SEND_FAILED				LOG_WITH_FUNCTION("Failed to send the connect request | Server: {0}:{1}")
 #define CLIENT_LOG_CONNECTED						"Connected to the server"
 

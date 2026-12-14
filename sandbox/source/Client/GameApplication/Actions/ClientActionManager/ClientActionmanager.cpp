@@ -73,7 +73,7 @@ common::Scope<ClientAction> ClientActionManager::ConstructAction(const IN networ
 		if (!pServerSimulationPacket)
 			return nullptr;
 
-		return common::CreateScope<SimulateWorldAction>();
+		return common::CreateScope<SimulateWorldAction>(pServerSimulationPacket->oPlayers);
 	}
 
 	default:

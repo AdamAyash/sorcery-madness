@@ -64,7 +64,7 @@ namespace engine
 		}
 	}
 
-	void LayerStack::Draw(IN Renderer2D &oRenderer2D)
+	void LayerStack::Draw(IN graphics::Renderer2D &oRenderer2D)
 	{
 		for (size_t nIndex = m_oLayers.size(); nIndex > 0; nIndex--)
 		{

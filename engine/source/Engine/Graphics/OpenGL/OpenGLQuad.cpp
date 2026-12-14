@@ -1,7 +1,7 @@
 #include "OpenGLQuad.h"
 #include <glad/glad.h>
 
-namespace engine
+namespace engine::graphics
 {
 	OpenGLQuad::OpenGLQuad()
 	{

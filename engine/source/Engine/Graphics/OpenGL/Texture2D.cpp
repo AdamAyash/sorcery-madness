@@ -2,7 +2,7 @@
 #include "stb_image.h"
 #include "glad/glad.h"
 
-namespace engine
+namespace engine::graphics
 {
 	Texture2D::Texture2D(IN unsigned int nWidth, IN unsigned int nHeight, const PBYTE pTextureData)
 		: m_nWidth(nWidth), m_nHeight(nHeight), m_pTextureData(pTextureData)

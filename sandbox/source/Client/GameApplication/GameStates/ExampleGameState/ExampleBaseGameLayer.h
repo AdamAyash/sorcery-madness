@@ -2,8 +2,6 @@
 
 #include <Common/Common.h>
 #include <Engine/Layers/BaseGameLayer.h>
-#include <Engine/Graphics/OpenGL/Shader.h>
-#include <Engine/Graphics/Renderer2D/Renderer2D.h>
 #include <Engine/EventSystem/Event.h>
 #include <Engine/Core/Application/GameTime.h>
 #include "GameObjects/PlayerGameObject.h"
@@ -24,6 +22,6 @@ private:
 	bool LoadContent() override;
 
 private:
-	PlayerGameObject m_oPlayer;
+	PlayerGameObject* m_pPlayer = nullptr;
 	GameContext& m_oGameContext;
 };

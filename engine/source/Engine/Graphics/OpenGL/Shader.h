@@ -7,7 +7,7 @@
 #include <unordered_map>
 #include "../../ResourceManager/IResource.h"
 
-namespace engine
+namespace engine::graphics
 {
 	class Shader : public OpenGLObject, public IResource
 	{

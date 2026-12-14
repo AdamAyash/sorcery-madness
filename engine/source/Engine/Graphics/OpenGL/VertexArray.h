@@ -4,7 +4,7 @@
 #include "OpenGLObject.h"
 #include "VertexBuffer.h"
 
-namespace engine
+namespace engine::graphics
 {
 	class VertexArray : public OpenGLObject
 	{

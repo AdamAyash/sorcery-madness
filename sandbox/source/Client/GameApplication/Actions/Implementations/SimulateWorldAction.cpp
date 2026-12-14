@@ -7,17 +7,7 @@ SimulateWorldAction::SimulateWorldAction(IN const std::vector<gameShared::Player
 
 bool SimulateWorldAction::Execute(IN GameContext& oGameContext)
 {
-    auto& oWorld = oGameContext.pGameWorld;
-
-    for (const auto& oPlayer : m_oPlayers)
-    {
-        auto* pPlayer = oWorld.GetPlayer(oPlayer.GetId());
-
-        if (!pPlayer)
-            continue;
-
-        pPlayer->SetPosition(oPlayer.GetPosition());
-    }
+    auto& pGameWorld = oGameContext.pGameWorld;
 
 	return true;
 }

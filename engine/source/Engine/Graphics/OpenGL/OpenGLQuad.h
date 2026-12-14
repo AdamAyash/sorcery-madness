@@ -1,10 +1,9 @@
 #pragma once
 
 #include <Common/Common.h>
-#include "VertexBuffer.h"
 #include "VertexArray.h"
 
-namespace engine
+namespace engine::graphics
 {
 	class OpenGLQuad final : public OpenGLObject
 	{

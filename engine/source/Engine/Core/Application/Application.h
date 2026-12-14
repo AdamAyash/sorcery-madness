@@ -46,7 +46,7 @@ namespace engine
 
 		common::Scope<Window> m_pWindow = nullptr;
 		common::Scope<LayerStack> m_pLayerStack = nullptr;
-		common::Scope<Renderer2D> m_pRenderer2D = nullptr;
+		common::Scope<graphics::Renderer2D> m_pRenderer2D = nullptr;
 
 		GameTime m_oGameTime;
 	};

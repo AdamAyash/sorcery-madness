@@ -12,12 +12,12 @@ namespace engine
 		Destroy();
 	}
 
-	void Material::SetShaderProgram(IN const common::Reference<Shader> oShaderProgam)
+	void Material::SetShaderProgram(IN const common::Reference<graphics::Shader> oShaderProgam)
 	{
 		m_pShaderProgram = oShaderProgam;
 	}
 
-	void Material::SetTexture(IN const common::Reference<Texture2D> oTexture2D)
+	void Material::SetTexture(IN const common::Reference<graphics::Texture2D> oTexture2D)
 	{
 		m_pTexture = oTexture2D;
 	}
@@ -25,10 +25,6 @@ namespace engine
 	void Material::SetUniforms(IN const std::string& strName, IN const glm::mat4& oMatrix)
 	{
 		m_oMatrixUniformsMap[strName] =  oMatrix;
-	}
-
-	void Material::Generate()
-	{
 	}
 
 	void Material::Bind() const

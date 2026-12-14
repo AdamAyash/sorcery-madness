@@ -1,17 +1,13 @@
 #include "BaseGameLayer.h"
-#include "../EventSystem/EventDispatcher.h"
 #include "../LogMessages/EngineLogMessages.h"
-#include <typeinfo>
 
 namespace engine
 {
 	BaseGameLayer::BaseGameLayer()
-	{
-	}
+	{}
 
 	BaseGameLayer::~BaseGameLayer()
-	{
-	}
+	{}
 
 	bool BaseGameLayer::OnAttach()
 	{
@@ -32,16 +28,7 @@ namespace engine
 
 	bool BaseGameLayer::OnDetach()
 	{
-		for (auto pGameObject : m_oGameObjects)
-		{
-			if (pGameObject)
-			{
-				delete pGameObject;
-				pGameObject = nullptr;
-			}
-
-			m_oGameObjects.clear();
-		}
+		m_oGameObjects.clear();
 
 		return true;
 	}
@@ -54,7 +41,7 @@ namespace engine
 		}
 	}
 
-	void BaseGameLayer::Draw(IN Renderer2D& oRenderer2D)
+	void BaseGameLayer::Draw(IN graphics::Renderer2D& oRenderer2D)
 	{
 		for (auto& gameObjectIterator : m_oGameObjects)
 		{

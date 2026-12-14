@@ -1,6 +1,6 @@
 #include "VertexArray.h"
 
-namespace engine 
+namespace engine::graphics
 {
 	VertexArray::VertexArray()
 	{

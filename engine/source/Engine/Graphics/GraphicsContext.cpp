@@ -1,6 +1,6 @@
 #include "GraphicsContext.h"
 
-namespace engine
+namespace engine::graphics
 {
     GraphicsContext::GraphicsContext()
 	{

@@ -5,7 +5,7 @@
 
 #define INVALID_OBJECT_ID 0
 
-namespace engine
+namespace engine::graphics
 {
 	class OpenGLObject : public common::NonCopyableObject
 	{

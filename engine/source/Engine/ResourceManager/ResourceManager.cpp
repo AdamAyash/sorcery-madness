@@ -34,7 +34,7 @@ namespace engine
 			return true;
 		}
 
-		common::Reference<Shader> oShaderProgram = common::CreateReference<Shader>(strShaderName, strVertexShaderSourceFilePath, 
+		common::Reference<graphics::Shader> oShaderProgram = common::CreateReference<graphics::Shader>(strShaderName, strVertexShaderSourceFilePath,
 			strFragmentShaderSourceFilePath);
 
 		if (!oShaderProgram->IsShaderValid())
@@ -64,7 +64,7 @@ namespace engine
 			return false;
 		}
 
-		common::Reference<Texture2D> pTexture2D = common::CreateReference<Texture2D>(nWidth, nHeight, pTextureData);
+		common::Reference<graphics::Texture2D> pTexture2D = common::CreateReference<graphics::Texture2D>(nWidth, nHeight, pTextureData);
 
 		m_oResourcesMap[strResourceName] = pTexture2D;
 
@@ -81,14 +81,14 @@ namespace engine
 			return true;
 		}
 
-		common::Reference<Shader> oShaderProgram = GetResource<Shader>(strShaderName);
+		common::Reference<graphics::Shader> oShaderProgram = GetResource<graphics::Shader>(strShaderName);
 		if (!oShaderProgram || !oShaderProgram->IsShaderValid())
 		{
 			LOG_ERROR(ENGINE_LOG_MATERIAL_SHADER_MISSING, strMaterialName, strShaderName);
 			return false;
 		}
 
-		common::Reference<Texture2D> oTexture = GetResource<Texture2D>(strTextureName);
+		common::Reference<graphics::Texture2D> oTexture = GetResource<graphics::Texture2D>(strTextureName);
 		if (!oTexture)
 		{
 			LOG_ERROR(ENGINE_LOG_MATERIAL_TEXTURE_MISSING, strMaterialName, strTextureName);

@@ -20,22 +20,25 @@ namespace engine
 		virtual bool OnAttach() override;
 		virtual bool OnDetach() override;
 		virtual void OnUpdate(IN const GameTime& oGameTime) override;
-		virtual void Draw(IN Renderer2D& oRenderer2D) override;
+		virtual void Draw(IN graphics::Renderer2D& oRenderer2D) override;
 
 	protected:
 		template<class TGameObject>
-		void AddGameObject(IN TGameObject& oGameObject)
+		TGameObject* AddGameObject(IN common::Scope<TGameObject> pGameObject)
 		{
 			static_assert(std::is_convertible_v<TGameObject*, GameObject*>,
 				"TGameObject must publicly inherit from GameObject");
 
-			if (!oGameObject.Initialize())
+			if (!pGameObject || !pGameObject->Initialize())
 			{
 				LOG_ERROR(ENGINE_LOG_GAME_OBJECT_INIT_FAILED, typeid(TGameObject).name());
-				return;
+				return nullptr;
 			}
 
-			m_oGameObjects.push_back(&oGameObject);
+			TGameObject* pRawGameObject = pGameObject.get();
+			m_oGameObjects.push_back(std::move(pGameObject));
+
+			return pRawGameObject;
 		}
 
 	private:

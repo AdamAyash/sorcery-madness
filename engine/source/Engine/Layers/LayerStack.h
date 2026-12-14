@@ -22,7 +22,7 @@ namespace engine
 
 		void OnEvent(events::Event& oEvent);
 		void OnUpdate(IN const GameTime& oGameTime);
-		void Draw(IN Renderer2D& oRenderer2D);
+		void Draw(IN graphics::Renderer2D& oRenderer2D);
 
 		void Clear();
 

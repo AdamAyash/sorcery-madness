@@ -1,6 +1,6 @@
 #include "OpenGLObject.h"
 
-namespace engine
+namespace engine::graphics
 {
 	OpenGLObject::OpenGLObject()
 	{

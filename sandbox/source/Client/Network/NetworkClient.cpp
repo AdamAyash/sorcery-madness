@@ -46,7 +46,11 @@ bool NetworkClient::Start()
 
 bool NetworkClient::ConnectToServer()
 {
-	ASSERT(m_bIsRunning);
+	if (!m_bIsRunning)
+	{
+		LOG_ERROR(CLIENT_LOG_CONNECT_NOT_RUNNING, m_strIpAddress, m_strPort);
+		return false;
+	}
 
 	m_eConnectionStatus = ConnectionStatuses::Connecting;
 

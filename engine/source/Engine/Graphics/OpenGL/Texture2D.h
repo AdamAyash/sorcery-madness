@@ -1,10 +1,10 @@
 #pragma once
 
 #include "OpenGLObject.h"
-#include "glm.hpp"
 #include "../../ResourceManager/IResource.h"
+#include <glm.hpp>
 
-namespace engine
+namespace engine::graphics
 {
 	class Texture2D : public OpenGLObject, public IResource
 	{

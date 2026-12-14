@@ -24,13 +24,13 @@ void ExampleBaseGameLayer::OnUpdate(IN const engine::GameTime& oGameTime)
 
 	if (m_oInputManagger.IsKeyPressed(GLFW_KEY_A))
 	{
-		m_oPlayer.oTransform.oPosition.x -= m_oPlayer.dVelocity * oGameTime.GetDeltaTime();
+		m_pPlayer->oTransform.oPosition.x -= m_pPlayer->dVelocity * oGameTime.GetDeltaTime();
 
 	}
 
 	if (m_oInputManagger.IsKeyPressed(GLFW_KEY_D))
 	{
-		m_oPlayer.oTransform.oPosition.x += m_oPlayer.dVelocity * oGameTime.GetDeltaTime();
+		m_pPlayer->oTransform.oPosition.x += m_pPlayer->dVelocity * oGameTime.GetDeltaTime();
 	}
 }
 
@@ -58,11 +58,14 @@ bool ExampleBaseGameLayer::LoadContent()
 		LOG_DEBUG(CLIENT_LOG_RESOURCE_LOAD_FAILED, "Material", "Player");
 		return false;
 	}
+	
+	m_pPlayer = AddGameObject(common::CreateScope<PlayerGameObject>());
+	if (!m_pPlayer)
+		return false;
 
-	m_oPlayer.oTransform.oPosition = glm::vec3(100.0f, 100.0f, 0.0f);
-	m_oPlayer.oTransform.oScale = glm::vec3(32.0f, 32.0f, 1.0f);
+	m_pPlayer->oTransform.oPosition = glm::vec3(100.0f, 100.0f, 0.0f);
+	m_pPlayer->oTransform.oScale = glm::vec3(32.0f, 32.0f, 1.0f);
 
-	AddGameObject<PlayerGameObject>(m_oPlayer);
 
 	return true;
 }

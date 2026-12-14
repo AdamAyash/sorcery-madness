@@ -23,9 +23,9 @@ bool PlayerGameObject::Initialize()
 	return true;
 }
 
-void PlayerGameObject::Draw(IN engine::Renderer2D& oRenderer2D)
+void PlayerGameObject::Draw(IN engine::graphics::Renderer2D& oRenderer2D)
 {
-	engine::RenderCommand oRenderCommand;
+	engine::graphics::RenderCommand oRenderCommand;
 	oRenderCommand.oTransform = oTransform;
 	oRenderCommand.pMaterial = m_pMaterial;
 

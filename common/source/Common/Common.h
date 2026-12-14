@@ -5,7 +5,7 @@
 #include <utility>
 #include "Logger/Logger.h"
 #include "Timer.h"
-#include "Assert.h"
+#include "Assert/Assert.h"
 #include "Serialization/ISerializable.h"
 #include "Serialization/PacketReader.h"
 #include "Serialization/PacketWriter.h"

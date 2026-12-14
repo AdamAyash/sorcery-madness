@@ -2,7 +2,7 @@
 
 #include <Common/Common.h>
 
-namespace engine
+namespace engine::graphics
 {
     class GraphicsContext final : public common::NonCopyableObject
     {

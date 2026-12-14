@@ -22,7 +22,7 @@ namespace engine
 	public:
 		virtual bool OnAttach() PURE;
 		virtual void OnUpdate(IN const GameTime& oGameTime) PURE;
-		virtual void Draw(IN Renderer2D& oRenderer2D) PURE;
+		virtual void Draw(IN graphics::Renderer2D& oRenderer2D) PURE;
 		virtual bool OnDetach() PURE;
 	};
 }

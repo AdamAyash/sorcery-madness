@@ -20,7 +20,7 @@ namespace engine
 	public:
 		virtual bool Initialize() PURE;
 		virtual void OnUpdate(IN const engine::GameTime& oGameTime);
-		virtual void Draw(IN Renderer2D& oRenderer2D) PURE;
+		virtual void Draw(IN graphics::Renderer2D& oRenderer2D) PURE;
 
 	public:
 		Transform oTransform;
@@ -33,5 +33,5 @@ namespace engine
 
 	};
 
-	using GameObjectsList = std::vector<GameObject*>;
+	using GameObjectsList = std::vector<common::Scope<GameObject>>;
 }

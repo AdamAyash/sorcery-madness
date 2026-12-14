@@ -4,20 +4,25 @@
 #include <Common/Common.h>
 #include "../../LogMessages/EngineLogMessages.h"
 
-namespace engine
+namespace engine::graphics
 {
 	OpenGLContext::OpenGLContext()
-	{
-	}
+	{}
 
 	OpenGLContext::~OpenGLContext()
-	{
-	}
+	{}
 
 	const bool OpenGLContext::InitializeOpenGLContext()
 	{
 		const int nIsGLFWInitialized = glfwInit();
-		ASSERT(nIsGLFWInitialized);
+		if (!nIsGLFWInitialized)
+		{
+			const char* pDescription = nullptr;
+			const int nErrorCode = glfwGetError(&pDescription);
+
+			LOG_ERROR(ENGINE_LOG_GLFW_INIT_FAILED, nErrorCode, pDescription ? pDescription : "unknown");
+			return false;
+		}
 
 		glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
 		glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 4);
@@ -34,7 +39,13 @@ namespace engine
 			return false;
 		}
 
-		ASSERT(CheckIfClientSupportsOpenGLVersion4());
+		if (!CheckIfClientSupportsOpenGLVersion4())
+		{
+			LOG_ERROR(ENGINE_LOG_UNSUPPORTED_OPENGL_VERSION,
+				reinterpret_cast<const char*>(glGetString(GL_VERSION)));
+
+			return false;
+		}
 
 		return true;
 	}
@@ -49,6 +60,6 @@ namespace engine
 
 	const bool OpenGLContext::CheckIfClientSupportsOpenGLVersion4() const
 	{
-		return GLVersion.major > 4 || (GLVersion.major == 4 && GLVersion.minor >= 3);
+		return GLVersion.major > 4 || (GLVersion.major == 4 && GLVersion.minor >= 4);
 	}
 }

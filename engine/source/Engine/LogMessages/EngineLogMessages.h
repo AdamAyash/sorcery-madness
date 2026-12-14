@@ -8,8 +8,11 @@
 
 // Application and window
 #define ENGINE_LOG_APPLICATION_INIT_FAILED			LOG_WITH_FUNCTION("Failed to initialize the application")
-#define ENGINE_LOG_GLFW_INIT_FAILED					LOG_WITH_FUNCTION("Failed to initialize GLFW")
-#define ENGINE_LOG_WINDOW_CREATING					"Creating window | Title: {0} | Size: {1}x{2}"
+#define ENGINE_LOG_WINDOW_INIT_FAILED				LOG_WITH_FUNCTION("Failed to initialize the window | Title: {0} | Size: {1}x{2}")
+#define ENGINE_LOG_RENDERER_INIT_FAILED				LOG_WITH_FUNCTION("Failed to initialize the 2D renderer")
+#define ENGINE_LOG_GLFW_INIT_FAILED					LOG_WITH_FUNCTION("Failed to initialize GLFW | Error: {0} | Reason: {1}")
+#define ENGINE_LOG_WINDOW_CREATE_FAILED				LOG_WITH_FUNCTION("Failed to create the GLFW window | Title: {0} | Size: {1}x{2} | Error: {3} | Reason: {4}")
+#define ENGINE_LOG_WINDOW_CREATED					"Window created | Title: {0} | Size: {1}x{2}"
 
 // OpenGL
 #define ENGINE_LOG_GLAD_INIT_FAILED					LOG_WITH_FUNCTION("Failed to load the OpenGL functions (glad)")
@@ -17,6 +20,7 @@
 #define ENGINE_LOG_OPENGL_RENDERER					"OpenGL renderer: {0}"
 #define ENGINE_LOG_OPENGL_VERSION					"OpenGL version: {0}"
 #define ENGINE_LOG_OPENGL_GLSL_VERSION				"GLSL version: {0}"
+#define ENGINE_LOG_UNSUPPORTED_OPENGL_VERSION		LOG_WITH_FUNCTION("OpenGL version: {0} is not supported.")
 
 // Files
 #define ENGINE_LOG_FILE_OPEN_FAILED					LOG_WITH_FUNCTION("Failed to open file | Path: {0}")

@@ -6,7 +6,7 @@
 
 #define SHADER_COMPILATION_INFO_BUFFER_SIZE 512
 
-namespace engine
+namespace engine::graphics
 {
 	Shader::Shader(IN const std::string& strShaderName, 
 				   IN const std::string &strVertexShaderSourceFilePath,

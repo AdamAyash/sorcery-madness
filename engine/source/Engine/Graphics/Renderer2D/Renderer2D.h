@@ -11,39 +11,42 @@ namespace engine
 {
 	class Application;
 
-	struct RenderCommand
+	namespace graphics
 	{
-		RenderCommand()
+		struct RenderCommand
 		{
-		}
+			RenderCommand()
+			{
+			}
 
-		Transform oTransform;
-		common::Reference<Material> pMaterial = nullptr;
-	};
+			Transform oTransform;
+			common::Reference<Material> pMaterial = nullptr;
+		};
 
-	class Renderer2D final : public common::NonCopyableObject
-	{
+		class Renderer2D final : public common::NonCopyableObject
+		{
 
-	private:
-		Renderer2D();
+		private:
+			Renderer2D();
 
-	public:
-		~Renderer2D();
+		public:
+			~Renderer2D();
 
-	public:
-		bool Initialize();
-		void Submit(IN const RenderCommand& oRenderCommand);
+		public:
+			bool Initialize();
+			void Submit(IN const RenderCommand& oRenderCommand);
 
-	private:
-		void Draw();
+		private:
+			void Draw();
 
-	private:
-		OpenGLQuad m_oOpenGLQuad;
-		glm::mat4 m_oProjectionMatrix = glm::mat4(1);
-		std::vector<RenderCommand> m_oRenderCommands;
+		private:
+			OpenGLQuad m_oOpenGLQuad;
+			glm::mat4 m_oProjectionMatrix = glm::mat4(1);
+			std::vector<RenderCommand> m_oRenderCommands;
 
-		GraphicsContext& m_oGraphicsContext = GraphicsContext::GetInstance();
+			GraphicsContext& m_oGraphicsContext = GraphicsContext::GetInstance();
 
-		friend Application;
-	};
+			friend Application;
+		};
+	}
 }

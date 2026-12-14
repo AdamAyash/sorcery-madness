@@ -18,16 +18,25 @@ namespace engine
 	{
 		common::Logger::Init("Application");
 
-		WindowProperties oWindowProperties;
-		m_pWindow = common::CreateScope<Window>(oWindowProperties);
-		m_pLayerStack = common::CreateScope<LayerStack>();
-		m_pRenderer2D = common::CreateScopeFromRaw<Renderer2D>(new Renderer2D());
+		m_pWindow = common::CreateScope<Window>();
 
-		if (!m_pRenderer2D->Initialize())
+		WindowProperties oWindowProperties;
+		if (!m_pWindow->Initialize(oWindowProperties))
 		{
-			//TODO LOG
+			LOG_ERROR(ENGINE_LOG_WINDOW_INIT_FAILED, oWindowProperties.m_strTitle, oWindowProperties.m_nWidth,
+				oWindowProperties.m_nHeight);
+
 			return false;
 		}
+
+		m_pRenderer2D = common::CreateScopeFromRaw<graphics::Renderer2D>(new graphics::Renderer2D());
+		if (!m_pRenderer2D->Initialize())
+		{
+			LOG_ERROR(ENGINE_LOG_RENDERER_INIT_FAILED);
+			return false;
+		}
+
+		m_pLayerStack = common::CreateScope<LayerStack>();
 
 		REGISTER_EVENT_LISTENER(this);
 

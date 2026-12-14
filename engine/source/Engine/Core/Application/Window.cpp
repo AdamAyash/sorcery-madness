@@ -8,9 +8,8 @@
 
 namespace engine
 {
-	Window::Window(IN const WindowProperties& oWindowProperties)
+	Window::Window()
 	{
-		Initialize(oWindowProperties);
 	}
 
 	Window::~Window()
@@ -18,26 +17,34 @@ namespace engine
 		ShutDown();
 	}
 
-	void Window::Initialize(IN const WindowProperties& oWindowProperties)
+	bool Window::Initialize(IN const WindowProperties& oWindowProperties)
 	{
-		OpenGLContext oOpenGLContext;
+		graphics::OpenGLContext oOpenGLContext;
 		if (!oOpenGLContext.InitializeOpenGLContext())
-		{
-			LOG_ERROR(ENGINE_LOG_GLFW_INIT_FAILED);
-		}
+			return false;
 
 		m_pWindow = glfwCreateWindow(oWindowProperties.m_nWidth, oWindowProperties.m_nHeight,
 			oWindowProperties.m_strTitle.c_str()
 			, nullptr, nullptr);
 
-		ASSERT(m_pWindow);
-		LOG_INFO(ENGINE_LOG_WINDOW_CREATING, oWindowProperties.m_strTitle, oWindowProperties.m_nWidth, oWindowProperties.m_nHeight);
+		if (!m_pWindow)
+		{
+			const char* pDescription = nullptr;
+			const int nErrorCode = glfwGetError(&pDescription);
+
+			LOG_ERROR(ENGINE_LOG_WINDOW_CREATE_FAILED, oWindowProperties.m_strTitle, oWindowProperties.m_nWidth,
+				oWindowProperties.m_nHeight, nErrorCode, pDescription ? pDescription : "unknown");
+
+			return false;
+		}
+
+		LOG_INFO(ENGINE_LOG_WINDOW_CREATED, oWindowProperties.m_strTitle, oWindowProperties.m_nWidth, oWindowProperties.m_nHeight);
 
 		glfwMakeContextCurrent(m_pWindow);
 		glfwSetWindowUserPointer(m_pWindow, reinterpret_cast<void*>(this));
 
-		const bool bIsGladInitialized = oOpenGLContext.InitializeGlad();
-		ASSERT(bIsGladInitialized);
+		if (!oOpenGLContext.InitializeGlad())
+			return false;
 
 		oOpenGLContext.DisplayOpenGLContextInfo();
 
@@ -71,6 +78,8 @@ namespace engine
 
 		glViewport(0, 0, oWindowProperties.m_nWidth, oWindowProperties.m_nHeight);
 		m_oGraphicsContext.SetViewport(oWindowProperties.m_nWidth, oWindowProperties.m_nHeight);
+
+		return true;
 	}
 
 	void Window::ShutDown()

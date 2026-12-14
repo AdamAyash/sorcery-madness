@@ -1,7 +1,7 @@
 #include "Server.h"
 #include "Sessions/Session.h"
 #include "LogMessages/ServerLogMessages.h"
-#include <Networking/Packets/Impementations/ServerSimulationPacket.h>
+#include <Networking/Packets/Impementations/WorldSimulationPacket.h>
 #include <chrono>
 #include <thread>
 

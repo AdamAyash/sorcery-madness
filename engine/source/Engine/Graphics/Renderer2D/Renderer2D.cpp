@@ -1,8 +1,7 @@
 #include "Renderer2D.h"
-#include "../../Core/Application/Application.h"
 #include "../../LogMessages/EngineLogMessages.h"
 
-namespace engine
+namespace engine::graphics
 {
 	Renderer2D::Renderer2D()
 	{

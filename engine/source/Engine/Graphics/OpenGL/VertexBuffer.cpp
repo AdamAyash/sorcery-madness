@@ -1,6 +1,6 @@
 #include "VertexBuffer.h"
 
-namespace engine
+namespace engine::graphics
 {
 	VertexBuffer::VertexBufferLayout::VertexBufferLayout(unsigned int nIndex, std::size_t nnStrideSize, int nComponentSize /*= FOUR_COMPONENT_SIZE*/,
 		GLenum eComponentType/* = GL_FLOAT*/, GLboolean bNormalized /*= GL_FALSE*/, const void* pCurrentStrideOffset /*= (void*)0*/)

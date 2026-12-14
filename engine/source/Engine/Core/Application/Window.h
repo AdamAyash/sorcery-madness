@@ -33,19 +33,20 @@ namespace engine
 	class Window final 
 	{
 	public:
-		Window(IN const WindowProperties& oWindowProperties);
+		Window();
 		~Window();
 
 	public:
+		bool Initialize(IN const WindowProperties& oWindowProperties);
 		void OnUpdate();
+
 		const GLFWwindow* GetNativeWindow() const;
 
 	private:
-		void Initialize(IN const WindowProperties& oWindowProperties);
 		void ShutDown();
 
 	private:
 		GLFWwindow* m_pWindow = nullptr;
-		GraphicsContext& m_oGraphicsContext = GraphicsContext::GetInstance();
+		graphics::GraphicsContext& m_oGraphicsContext = graphics::GraphicsContext::GetInstance();
 	};
 };

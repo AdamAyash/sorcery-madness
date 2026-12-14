@@ -13,9 +13,6 @@ defines { "DEBUG" }
 --Dependencies
 include "dependencies"
 
--- Build Config
-include "buildConfig"
-
 --Common
 include "common"
 

@@ -6,7 +6,7 @@
 #define TWO_COMPONENT_SIZE 2
 #define FOUR_COMPONENT_SIZE 4
 
-namespace engine
+namespace engine::graphics
 {
 	class VertexBuffer : public OpenGLObject
 	{
