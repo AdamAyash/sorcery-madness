@@ -12,7 +12,7 @@ public:
 	~GameWorld();
 
 public:
-	void ApplySnapshot(IN const std::vector<gameShared::Player>& oPlayers);
+	void SaveSnapshot(IN const std::vector<gameShared::Player>& oPlayers);
 	const std::unordered_map<uint32_t, gameShared::Player>& GetPlayers() const;
 
 private:

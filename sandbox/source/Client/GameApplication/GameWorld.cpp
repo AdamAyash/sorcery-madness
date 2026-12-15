@@ -8,7 +8,7 @@ GameWorld::~GameWorld()
 {
 }
 
-void GameWorld::ApplySnapshot(IN const std::vector<gameShared::Player>& oPlayers)
+void GameWorld::SaveSnapshot(IN const std::vector<gameShared::Player>& oPlayers)
 {
 	m_oPlayers.clear();
 

@@ -241,7 +241,6 @@ namespace networking
 		}
 
 	private:
-
 		virtual bool ProcessPacket(const IN ReceivedPacket& oReceivedPacket) PURE;
 
 		bool ValidatePacketHeader(IN const int nBytesReceived)
@@ -252,12 +251,6 @@ namespace networking
 			if (nBytesReceived < nPacketSize)
 			{
 				LOG_WARN(NET_LOG_PACKET_TOO_SHORT_FOR_HEADER, nPacketSize, nBytesReceived);
-				return false;
-			}
-
-			if (oPacketHeader.sProtocolVersion != networking::ProtocolVersion::GetVersion())
-			{
-				LOG_ERROR(NET_LOG_PROTOCOL_VERSION_DIFFERENT);
 				return false;
 			}
 

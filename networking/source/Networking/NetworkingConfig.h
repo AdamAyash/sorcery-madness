@@ -10,7 +10,7 @@ namespace networking
 
 	//Protocol
 	constexpr uint32_t n_PROTOCOL_MAGIC = 0x534D4144;   // 'SMAD'
-	constexpr uint16_t n_PROTOCOL_VERSION = 2;
+	constexpr uint16_t s_PROTOCOL_VERSION = 2;
 
 	constexpr size_t n_RECEIVED_HISTORY_SIZE = 64;
 

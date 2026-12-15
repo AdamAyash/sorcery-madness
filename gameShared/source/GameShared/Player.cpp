@@ -35,6 +35,6 @@ namespace gameShared
 
 	size_t Player::GetSize() const
 	{
-		return sizeof(uint32_t) + sizeof(float) * sizeof(float);
+		return sizeof(uint32_t) + sizeof(uint32_t) + sizeof(uint32_t);
 	}
 } 

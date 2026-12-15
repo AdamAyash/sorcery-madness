@@ -18,11 +18,7 @@ namespace networking
 		oWriter.WriteInteger(static_cast<uint32_t>(oPlayers.size()));
 
 		for (const auto& oPlayer : oPlayers)
-		{
-			oWriter.WriteInteger(oPlayer.nSessionId);
-			oWriter.WriteFloat(oPlayer.fPositionX);
-			oWriter.WriteFloat(oPlayer.fPositionY);
-		}
+			oWriter.WriteObject(oPlayer);
 
 		return true;
 	}
@@ -49,10 +45,9 @@ namespace networking
 		{
 			gameShared::Player oPlayer;
 
-			if (!oReader.ReadInteger(oPlayer.nSessionId) ||
-				!oReader.ReadFloat(oPlayer.fPositionX) ||
-				!oReader.ReadFloat(oPlayer.fPositionY))
+			if (!oPlayer.Deserialize(oReader))
 			{
+				//TODO LOG
 				return false;
 			}
 

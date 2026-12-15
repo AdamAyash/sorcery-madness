@@ -6,6 +6,7 @@
 #include <Engine/Core/Application/GameTime.h>
 #include "GameObjects/PlayerGameObject.h"
 #include "../../GameContext.h"
+#include <unordered_map>
 
 class ExampleBaseGameLayer : public engine::BaseGameLayer
 {
@@ -22,6 +23,11 @@ private:
 	bool LoadContent() override;
 
 private:
-	PlayerGameObject* m_pPlayer = nullptr;
+	bool SyncPlayers();
+
+private:
+	PlayerGameObject* m_pLocalPlayer = nullptr;
+	std::unordered_map<uint32_t, PlayerGameObject*> m_oPlayerGameObjects;
+
 	GameContext& m_oGameContext;
 };

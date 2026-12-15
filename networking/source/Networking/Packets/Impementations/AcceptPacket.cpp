@@ -29,13 +29,17 @@ namespace networking
 			return false;
 		}
 		
-		oReader.ReadInteger(nAcceptedPacketRequestId);
+		if (!oReader.ReadInteger(nAcceptedPacketRequestId))
+		{
+			//TODO LOG
+			return false;
+		}
 
 		return true;
 	}
 
 	size_t AcceptPacket::GetSize() const
 	{
-		return BASE::GetSize();
+		return BASE::GetSize() + sizeof(uint32_t);
 	}
 }

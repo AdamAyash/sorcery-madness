@@ -8,6 +8,7 @@ SimulateWorldAction::SimulateWorldAction(IN const std::vector<gameShared::Player
 bool SimulateWorldAction::Execute(IN GameContext& oGameContext)
 {
     auto& pGameWorld = oGameContext.pGameWorld;
+	pGameWorld->SaveSnapshot(m_oPlayers);
 
 	return true;
 }

@@ -9,7 +9,7 @@
 
 // Endpoint
 #define NET_LOG_PROTOCOL_VERSION						"Protocol version: {0}"
-#define NET_LOG_PROTOCOL_VERSION_DIFFERENT				"Protocol version mismatch"
+#define NET_LOG_PROTOCOL_VERSION_MISMATCH				"Protocol version mismatch | Local: {0} | Remote: {1}"
 #define NET_LOG_WINSOCK_INIT_FAILED						LOG_WITH_FUNCTION("Failed to initialize the Winsock context")
 #define NET_LOG_WINSOCK_STARTUP_FAILED					LOG_WITH_FUNCTION("WSAStartup failed | Error: {0}")
 
@@ -29,6 +29,7 @@
 #define NET_LOG_PACKET_DROPPED_INVALID_HEADER		LOG_WITH_FUNCTION("Packet dropped: invalid header | Size: {0} bytes | From: {1}")
 #define NET_LOG_PACKET_DROPPED_INVALID_PAYLOAD		LOG_WITH_FUNCTION("Packet dropped: invalid payload | Type: {0} | RequestId: {1} | From: {2}")
 #define NET_LOG_PACKET_PROCESS_FAILED				LOG_WITH_FUNCTION("Failed to process packet | Type: {0} | RequestId: {1} | From: {2}")
+#define NET_LOG_PACKET_BAD_MAGIC					LOG_WITH_FUNCTION("Packet dropped, unknown magic | Magic: {0:#010x}")
 
 // Packets and serialization
 #define NET_LOG_PACKET_UNKNOWN_TYPE					LOG_WITH_FUNCTION("Unknown packet type | Type: {0} | RequestId: {1} | From: {2}")

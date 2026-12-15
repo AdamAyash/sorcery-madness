@@ -1,6 +1,7 @@
 #pragma once
 
 #include <Common/Common.h>
+#include "../NetworkingConfig.h"
 #include <string>
 
 namespace networking
@@ -17,6 +18,6 @@ namespace networking
         }
 
     private:
-        const static std::uint16_t sVersion = PROTOCOL_VERSION;
+        const static std::uint16_t sVersion = s_PROTOCOL_VERSION;
     };
 }

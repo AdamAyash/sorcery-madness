@@ -6,6 +6,7 @@
 #include "PacketSendStrategy.h"
 #include "../Version/ProtocolVersion.h"
 #include <Common/Serialization/ISerializable.h>
+#include "../NetworkingConfig.h"
 
 namespace networking
 {
@@ -26,6 +27,7 @@ namespace networking
 
 	public:
 		uint32_t nRequestId = 0;
+		uint32_t nProtocolMagic = n_PROTOCOL_MAGIC;
 		uint16_t sProtocolVersion = ProtocolVersion::GetVersion();
 		PacketTypes ePacketType = PacketTypes::Undefined;
 		PacketRetryPolicy eRetryPolicy = PacketRetryPolicy::Limited;

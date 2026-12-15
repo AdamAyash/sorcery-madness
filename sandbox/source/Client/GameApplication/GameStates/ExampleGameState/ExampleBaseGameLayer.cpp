@@ -22,20 +22,30 @@ void ExampleBaseGameLayer::OnUpdate(IN const engine::GameTime& oGameTime)
 	m_oGameContext.pNetworkClient->Update();
 	ClientActionManager::GetInstance().Execute(m_oGameContext);
 
+	SyncPlayers();
+
 	if (m_oInputManagger.IsKeyPressed(GLFW_KEY_A))
 	{
-		m_pPlayer->oTransform.oPosition.x -= m_pPlayer->dVelocity * oGameTime.GetDeltaTime();
+		//m_pPlayer->oTransform.oPosition.x -= m_pPlayer->dVelocity * oGameTime.GetDeltaTime();
 
 	}
 
 	if (m_oInputManagger.IsKeyPressed(GLFW_KEY_D))
 	{
-		m_pPlayer->oTransform.oPosition.x += m_pPlayer->dVelocity * oGameTime.GetDeltaTime();
+		//m_pPlayer->oTransform.oPosition.x += m_pPlayer->dVelocity * oGameTime.GetDeltaTime();
 	}
 }
 
 bool ExampleBaseGameLayer::Initialize()
 {
+	if (m_oGameContext.nSessionId == 0)
+	{
+		//TODO LOG
+		return false;
+	}
+
+	m_oGameContext.pGameWorld = common::CreateScope<GameWorld>();
+
 	return true;
 }
 
@@ -58,14 +68,40 @@ bool ExampleBaseGameLayer::LoadContent()
 		LOG_DEBUG(CLIENT_LOG_RESOURCE_LOAD_FAILED, "Material", "Player");
 		return false;
 	}
-	
-	m_pPlayer = AddGameObject(common::CreateScope<PlayerGameObject>());
-	if (!m_pPlayer)
-		return false;
 
-	m_pPlayer->oTransform.oPosition = glm::vec3(100.0f, 100.0f, 0.0f);
-	m_pPlayer->oTransform.oScale = glm::vec3(32.0f, 32.0f, 1.0f);
+	return true;
+}
 
+bool ExampleBaseGameLayer::SyncPlayers()
+{
+	const auto& oPlayers = m_oGameContext.pGameWorld->GetPlayers();
+	for (const auto& oPlayer : oPlayers)
+	{
+		auto oCurrentPlayer = m_oPlayerGameObjects.find(oPlayer.first);
+
+		PlayerGameObject* pPlayerGameObject = nullptr;
+
+		if (oCurrentPlayer == m_oPlayerGameObjects.end())
+		{
+			pPlayerGameObject = AddGameObject(common::CreateScope<PlayerGameObject>());
+			if (!pPlayerGameObject)
+				return false;
+
+			//TODO
+			pPlayerGameObject->oTransform.oScale = glm::vec3(32, 32, 0);
+
+
+			m_oPlayerGameObjects[oPlayer.first] = pPlayerGameObject;
+		}
+		else
+		{
+			pPlayerGameObject = m_oPlayerGameObjects[oPlayer.first];
+		}
+
+		pPlayerGameObject->oTransform.oPosition.x = oPlayer.second.fPositionX;
+		pPlayerGameObject->oTransform.oPosition.y = oPlayer.second.fPositionY;
+
+	}
 
 	return true;
 }

@@ -28,6 +28,8 @@ bool ConnectToServerAction::Execute(IN ServerContext& oServerContext)
 
 	gameShared::Player oPlayer;
 	oPlayer.nSessionId = oClientSession.value();
+	oPlayer.fPositionX = 500;
+	oPlayer.fPositionY = 500;
 
 	oServerContext.oServerWorld->m_oPlayers.push_back(oPlayer);
 

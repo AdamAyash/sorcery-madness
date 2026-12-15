@@ -22,10 +22,10 @@ namespace common
 
 	void PacketWriter::WriteFloat(const float fValue)
 	{
-		const auto fValueInternal = htonf(fValue);
+		const auto nValueInternal = htonf(fValue);
 
-		const auto* const pData = reinterpret_cast<const uint8_t*>(&fValueInternal);
-		m_oBuffer.insert(m_oBuffer.end(), pData, pData + sizeof(fValueInternal));
+		const auto* const pData = reinterpret_cast<const uint8_t*>(&nValueInternal);
+		m_oBuffer.insert(m_oBuffer.end(), pData, pData + sizeof(nValueInternal));
 	}
 
 	void PacketWriter::WriteObject(const ISerializable& oObject)
