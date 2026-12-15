@@ -5,7 +5,6 @@ namespace networking
 	ConnectionAcceptedPacket::ConnectionAcceptedPacket()
 	{
 		oPacketHeader.ePacketType = PacketTypes::ConnectionAccepted;
-		oPacketHeader.ePacketSendStrategy = PacketSendStrategy::Reliable;
 	}
 
 	ConnectionAcceptedPacket::~ConnectionAcceptedPacket()

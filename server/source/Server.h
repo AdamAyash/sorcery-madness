@@ -15,6 +15,7 @@ public:
 	void Run();
 
 private:
+	void Tick();
 	void Simulate();
 
 private:

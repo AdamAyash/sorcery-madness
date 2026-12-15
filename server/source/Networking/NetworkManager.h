@@ -2,7 +2,6 @@
 
 #include <Networking/Socket/ServerSocket.h>
 #include <Networking/NetworkEndpoint.h>
-#include <Networking/Packets/Packet.h>
 
 class NetworkManager final : public networking::NetworkEndpoint<networking::ServerSocket>
 {
@@ -16,4 +15,5 @@ public:
 
 private:
 	bool ProcessPacket(const IN networking::ReceivedPacket& oReceivedPacket) override;
+	bool HandleConnections(const IN networking::ReceivedPacket& oReceivedPacket);
 };

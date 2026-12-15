@@ -5,22 +5,15 @@ namespace networking
 {
 	bool PacketHeader::Serialize(IN common::PacketWriter& oWriter) const
 	{
-		oWriter.WriteInteger(nRequestId);
 		oWriter.WriteInteger(nProtocolMagic);
 		oWriter.WriteShort(sProtocolVersion);
-		oWriter.WriteShort(static_cast<uint16_t>(eRetryPolicy));
-		oWriter.WriteShort(static_cast<uint16_t>(ePacketSendStrategy));
+		oWriter.WriteInteger(nRequestId);
 		oWriter.WriteShort(static_cast<uint16_t>(ePacketType));
 
 		return true;
 	}
 	bool PacketHeader::Deserialize(IN common::PacketReader& oReader)
 	{
-		if (!oReader.ReadInteger(nRequestId))
-		{
-			LOG_DEBUG(NET_LOG_PACKET_HEADER_FIELD_READ_FAILED, "RequestId");
-			return false;
-		}
 
 		if (!oReader.ReadInteger(nProtocolMagic))
 		{
@@ -46,23 +39,11 @@ namespace networking
 			return false;
 		}
 
-		uint16_t sRetryPolicy = 0;
-		if (!oReader.ReadShort(sRetryPolicy))
+		if (!oReader.ReadInteger(nRequestId))
 		{
-			LOG_DEBUG(NET_LOG_PACKET_HEADER_FIELD_READ_FAILED, "RetryPolicy");
+			LOG_DEBUG(NET_LOG_PACKET_HEADER_FIELD_READ_FAILED, "RequestId");
 			return false;
 		}
-
-		eRetryPolicy = static_cast<PacketRetryPolicy>(sRetryPolicy);
-
-		uint16_t sPacketSendStrategy = 0;
-		if (!oReader.ReadShort(sPacketSendStrategy))
-		{
-			LOG_DEBUG(NET_LOG_PACKET_HEADER_FIELD_READ_FAILED, "SendStrategy");
-			return false;
-		}
-
-		ePacketSendStrategy = static_cast<PacketSendStrategy>(sPacketSendStrategy);
 
 		uint16_t sPacketType = 0;
 		if (!oReader.ReadShort(sPacketType))
@@ -81,8 +62,6 @@ namespace networking
 		return sizeof(uint32_t) +
 			sizeof(uint32_t) +
 			sizeof(uint16_t) +
-			sizeof(PacketRetryPolicy) +
-			sizeof(PacketSendStrategy) +
 			sizeof(PacketTypes);
 	}
 }

@@ -1,15 +1,13 @@
 #include "NetworkManager.h"
-#include "../Actions/ServerActionManager/ServerActionManager.h"
 #include "../LogMessages/ServerLogMessages.h"
+#include <Networking/Packets/PacketDetails.h>
 
 NetworkManager::NetworkManager(const std::string& strServerIpAddress, const std::string& strPort)
 	: NetworkEndpoint(strServerIpAddress, strPort)
-{
-}
+{}
 
 NetworkManager::~NetworkManager()
-{
-}
+{}
 
 bool NetworkManager::Start()
 {
@@ -44,8 +42,26 @@ void NetworkManager::Update()
 
 bool NetworkManager::ProcessPacket(const IN networking::ReceivedPacket& oReceivedPacket)
 {
-	if (!ServerActionManager::GetInstance().Submit(oReceivedPacket))
-		return false;
+	const networking::PacketDetails oPacketDetails = networking::GetPacketDetails(oReceivedPacket.ePacketType);
+	if (oPacketDetails.ePacketCategory == networking::PacketCategory::Connection)
+	{
+		if (!HandleConnections(oReceivedPacket))
+		{
+			return false;
+		}
+	}
+
+	return false;
+
+	return true;
+}
+
+bool NetworkManager::HandleConnections(const IN networking::ReceivedPacket& oReceivedPacket)
+{
+	switch (oReceivedPacket.ePacketType)
+	{
+
+	}
 
 	return true;
 }

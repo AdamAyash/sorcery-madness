@@ -39,8 +39,7 @@ void Server::Run()
 
 		if (currentTime >= nextServerTick)
 		{
-			m_oNetworkManager->Update();
-			m_oServerActionManager.Execute(*m_oServerContext, ActionCategory::System);
+			Tick();
 			nextServerTick += SERVER_TICK_RATE;
 		}
 
@@ -53,6 +52,12 @@ void Server::Run()
 		std::this_thread::sleep_until(
 			std::min(nextServerTick, nextWorldStateUpdate));
 	}
+}
+
+void Server::Tick()
+{
+	m_oNetworkManager->Update();
+	m_oServerActionManager.Execute(*m_oServerContext, ActionCategory::System);
 }
 
 void Server::Simulate()

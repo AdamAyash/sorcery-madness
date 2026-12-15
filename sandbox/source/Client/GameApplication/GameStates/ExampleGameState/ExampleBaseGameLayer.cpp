@@ -44,8 +44,6 @@ bool ExampleBaseGameLayer::Initialize()
 		return false;
 	}
 
-	m_oGameContext.pGameWorld = common::CreateScope<GameWorld>();
-
 	return true;
 }
 

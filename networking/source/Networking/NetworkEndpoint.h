@@ -13,6 +13,7 @@
 #include "Version/ProtocolVersion.h"
 #include "Socket/Base/BaseSocket.h"
 #include "LogMessages/NetworkingLogMessages.h"
+#include "Packets/PacketDetails.h"
 
 namespace networking
 {
@@ -72,12 +73,14 @@ namespace networking
 				return false;
 			}
 
-			if (oPacketHeader.ePacketSendStrategy == PacketSendStrategy::Reliable)
+			const PacketDetails oPacketDetails = GetPacketDetails(oPacket.oPacketHeader.ePacketType);
+
+			if (oPacketDetails.ePacketSendStrategy == PacketSendStrategy::Reliable)
 			{
 				PendingPacket oPendingPacket;
 				oPendingPacket.nRequestId = oPacketHeader.nRequestId;
 				oPendingPacket.ePacketType = oPacketHeader.ePacketType;
-				oPendingPacket.eRetryPolicy = oPacketHeader.eRetryPolicy;
+				oPendingPacket.eRetryPolicy = oPacketDetails.ePacketRetryPolicy;
 				oPendingPacket.oPacketSerializedData = std::vector<uint8_t>(pPacketData, pPacketData + oPacketWriter.GetBufferSize());
 				oPendingPacket.oDestinationAddress = pSocketAddress ? *pSocketAddress : m_oSocket->GetAddress();
 
@@ -189,7 +192,8 @@ namespace networking
 
 				m_RecievedPacketsHistory.AddToHistory(oClientAddress, oPacketHeader.nRequestId);
 
-				if (oPacketHeader.ePacketSendStrategy == PacketSendStrategy::Reliable)
+				const PacketDetails oPacketDetails = GetPacketDetails(oReceivedPacket.ePacketType);
+				if (oPacketDetails.ePacketSendStrategy == PacketSendStrategy::Reliable)
 				{
 					AcceptPacket oAcceptPacket;
 					oAcceptPacket.nAcceptedPacketRequestId = oPacketHeader.nRequestId;

@@ -30,7 +30,5 @@ namespace networking
 		uint32_t nProtocolMagic = n_PROTOCOL_MAGIC;
 		uint16_t sProtocolVersion = ProtocolVersion::GetVersion();
 		PacketTypes ePacketType = PacketTypes::Undefined;
-		PacketRetryPolicy eRetryPolicy = PacketRetryPolicy::Limited;
-		PacketSendStrategy ePacketSendStrategy = PacketSendStrategy::Unreliable;
 	};
 }
