@@ -1,13 +1,18 @@
 #include "NetworkManager.h"
 #include "../LogMessages/ServerLogMessages.h"
 #include <Networking/Packets/PacketDetails.h>
+#include <Networking/Packets/Impementations/ConnectionAcceptedPacket.h>
 
-NetworkManager::NetworkManager(const std::string& strServerIpAddress, const std::string& strPort)
+NetworkManager::NetworkManager(SessionManager& oSessionManager, 
+	const std::string& strServerIpAddress, const std::string& strPort)
 	: NetworkEndpoint(strServerIpAddress, strPort)
-{}
+	, m_oSessionManager(oSessionManager)
+{
+}
 
 NetworkManager::~NetworkManager()
-{}
+{
+}
 
 bool NetworkManager::Start()
 {
@@ -47,11 +52,10 @@ bool NetworkManager::ProcessPacket(const IN networking::ReceivedPacket& oReceive
 	{
 		if (!HandleConnections(oReceivedPacket))
 		{
+			//TODO LOG
 			return false;
 		}
 	}
-
-	return false;
 
 	return true;
 }
@@ -60,7 +64,26 @@ bool NetworkManager::HandleConnections(const IN networking::ReceivedPacket& oRec
 {
 	switch (oReceivedPacket.ePacketType)
 	{
+		case networking::PacketTypes::Connect:
+		{
+			const auto oSessionId = m_oSessionManager.CreateSession(oReceivedPacket.oSocketAddress);
+			if (!oSessionId.has_value())
+			{
+				//TODO REJECT PACKET..
+				return false;
+			}
 
+			networking::ConnectionAcceptedPacket oConnectionAcceptedPacket;
+			oConnectionAcceptedPacket.nSessionId = oSessionId.value();
+
+			if (!SendPacket(oConnectionAcceptedPacket, &oReceivedPacket.oSocketAddress))
+			{
+				//TODO LOG
+				return false;
+			}
+
+			break;
+		}
 	}
 
 	return true;

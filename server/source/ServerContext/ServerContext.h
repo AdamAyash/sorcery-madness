@@ -15,5 +15,4 @@ public:
 public:
 	NetworkManager& oNetworkManager;
 	common::Scope<ServerWorld> oServerWorld = common::CreateScope<ServerWorld>();
-	common::Scope<SessionManager> oSessionManager = common::CreateScope<SessionManager>();
 };

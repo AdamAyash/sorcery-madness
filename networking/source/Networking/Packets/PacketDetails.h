@@ -18,7 +18,7 @@ namespace networking
 	{
 		switch (ePacketTypes)
 		{
-		case PacketTypes::ConnectToServer:
+		case PacketTypes::Connect:
 			return { PacketRetryPolicy::Unlimited, PacketSendStrategy::Reliable, PacketCategory::Connection };
 
 		default:

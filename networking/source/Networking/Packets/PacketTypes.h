@@ -6,7 +6,7 @@ namespace networking
 	{
 		Undefined,
 		Accept,
-		ConnectToServer,
+		Connect,
 		ConnectionAccepted,
 		WorldSimulation,
 
@@ -19,8 +19,8 @@ namespace networking
 		{
 		case PacketTypes::Accept:
 			return "Accept";
-		case PacketTypes::ConnectToServer:
-			return "ConnectToServer";
+		case PacketTypes::Connect:
+			return "Connect";
 		case PacketTypes::ConnectionAccepted:
 			return "ConnectionAccepted";
 		case PacketTypes::WorldSimulation:

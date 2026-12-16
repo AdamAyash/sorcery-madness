@@ -18,7 +18,8 @@ Server::~Server()
 
 void Server::Run()
 {
-	m_oNetworkManager = common::CreateScope<NetworkManager>("127.0.0.1", "3000");
+	m_oSessionManager = common::CreateScope<SessionManager>();
+	m_oNetworkManager = common::CreateScope<NetworkManager>(*m_oSessionManager,"127.0.0.1", "3000");
 	m_oServerContext = common::CreateScope<ServerContext>(*m_oNetworkManager);
 
 	m_bIsRunning = m_oNetworkManager->Start();
@@ -57,19 +58,16 @@ void Server::Run()
 void Server::Tick()
 {
 	m_oNetworkManager->Update();
-	m_oServerActionManager.Execute(*m_oServerContext, ActionCategory::System);
 }
 
 void Server::Simulate()
 {
-	m_oServerActionManager.Execute(*m_oServerContext, ActionCategory::Gameplay);
-
 	networking::WorldSimulationPacket oServerSimulationPacket;
 	oServerSimulationPacket.oPlayers = m_oServerContext->oServerWorld->m_oPlayers;
 
 	for (const auto& player : m_oServerContext->oServerWorld->m_oPlayers)
 	{
-		const auto& oSession = m_oServerContext->oSessionManager->GetSession(player.nSessionId);
+		const auto& oSession = m_oSessionManager->GetSession(player.nSessionId);
 
 		if (!m_oNetworkManager->SendPacket(oServerSimulationPacket, &oSession.GetClientAddress()))
 		{

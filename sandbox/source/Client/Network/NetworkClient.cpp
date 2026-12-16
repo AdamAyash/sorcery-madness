@@ -1,8 +1,8 @@
 #include "NetworkClient.h"
 #include <Common/Common.h>
-#include <Networking/Packets/Impementations/ConnectToServerPacket.h>
 #include "../LogMessages/ClientLogMessages.h"
 #include "../GameApplication/Actions/ClientActionManager/ClientActionManager.h"
+#include <Networking/Packets/Impementations/ConnectPacket.h>
 
 NetworkClient::NetworkClient(const std::string &strServerIpAddress, const std::string &strPort)
 	: NetworkEndpoint(strServerIpAddress, strPort)
@@ -54,8 +54,8 @@ bool NetworkClient::ConnectToServer()
 
 	m_eConnectionStatus = ConnectionStatuses::Connecting;
 
-	networking::ConnectToServerPacket oConnectToServerPacket;
-	if(!SendPacket(oConnectToServerPacket))
+	networking::ConnectPacket oConnectPacket;
+	if(!SendPacket(oConnectPacket))
 	{
 		LOG_ERROR(CLIENT_LOG_CONNECT_SEND_FAILED, m_strIpAddress, m_strPort);
 		return false;

@@ -1,5 +1,5 @@
 #include "PacketFactory.h"
-#include "Impementations/ConnectToServerPacket.h"
+#include "Impementations/ConnectPacket.h"
 #include "Impementations/ConnectionAcceptedPacket.h"
 #include "Impementations/WorldSimulationPacket.h"
 
@@ -11,8 +11,8 @@ namespace networking
 
 		switch (oRecievedPacket.ePacketType)
 		{
-		case PacketTypes::ConnectToServer:
-			pPacket = Deserialize<ConnectToServerPacket>(oRecievedPacket.oPacketPayload);
+		case PacketTypes::Connect:
+			pPacket = Deserialize<ConnectPacket>(oRecievedPacket.oPacketPayload);
 			break;
 		case PacketTypes::ConnectionAccepted:
 			pPacket = Deserialize<ConnectionAcceptedPacket>(oRecievedPacket.oPacketPayload);
