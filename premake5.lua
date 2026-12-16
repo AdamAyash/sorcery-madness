@@ -14,23 +14,23 @@ defines { "DEBUG" }
 include "dependencies"
 
 --Common
-include "common"
+include "source/common"
 
 --Networking
-include "networking"
+include "source/networking"
 
 --Game Shared
-include "gameShared"
+include "source/gameShared"
 
 -- Sandbox
-include "sandbox"
+include "source/sandbox"
 
 --Server
-include "server"
+include "source/server"
 
 --Engine
-include "engine"
+include "source/engine"
 
 group "Dependencies"
-include "vendor/GLFW"
+include "source/vendor/GLFW"
 group ""

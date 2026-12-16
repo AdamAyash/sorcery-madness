@@ -1,0 +1,26 @@
+#pragma once
+
+#include <Common/Common.h>
+#include "ServerContext/ServerContext.h"
+#include "Networking/NetworkManager.h"
+
+class Server final : public common::NonCopyableObject
+{
+public:
+	Server();
+	~Server();
+
+public:
+	void Run();
+
+private:
+	void Tick();
+	void Simulate();
+
+private:
+	bool m_bIsRunning = false;
+
+	common::Scope<NetworkManager> m_oNetworkManager = nullptr;
+	common::Scope<ServerContext> m_oServerContext = nullptr;
+	common::Scope<SessionManager> m_oSessionManager = nullptr;
+};
