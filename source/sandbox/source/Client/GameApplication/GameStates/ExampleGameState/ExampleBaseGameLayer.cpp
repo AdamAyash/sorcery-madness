@@ -98,7 +98,6 @@ bool ExampleBaseGameLayer::SyncPlayers()
 
 		pPlayerGameObject->oTransform.oPosition.x = oPlayer.second.fPositionX;
 		pPlayerGameObject->oTransform.oPosition.y = oPlayer.second.fPositionY;
-
 	}
 
 	return true;

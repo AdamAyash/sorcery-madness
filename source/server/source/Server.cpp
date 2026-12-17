@@ -1,6 +1,7 @@
 #include "Server.h"
 #include "LogMessages/ServerLogMessages.h"
 #include <Networking/Packets/Impementations/WorldSimulationPacket.h>
+#include "Sessions/Session.h"
 #include <thread>
 
 constexpr auto SERVER_TICK_RATE = std::chrono::duration_cast<common::Clock::duration>(std::chrono::duration<double>(1.0 / 60.0));
@@ -60,16 +61,17 @@ void Server::Tick()
 
 void Server::Simulate()
 {
-	/*networking::WorldSimulationPacket oServerSimulationPacket;
-	oServerSimulationPacket.oPlayers = m_oServerContext->oServerWorld->m_oPlayers;
+	networking::WorldSimulationPacket oServerSimulationPacket;
+	oServerSimulationPacket.oPlayers = m_oServerContext->oServerWorld->GetPlayers();
 
-	for (const auto& player : m_oServerContext->oServerWorld->m_oPlayers)
+	for (const auto& player : m_oServerContext->oServerWorld->GetPlayers())
 	{
 		const auto& oSession = m_oSessionManager->GetSession(player.nSessionId);
 
 		if (!m_oNetworkManager->SendPacket(oServerSimulationPacket, &oSession.GetClientAddress()))
 		{
+			//TODO LOG
 			continue;
 		}
-	}*/
+	}
 }
