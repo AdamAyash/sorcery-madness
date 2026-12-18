@@ -7,11 +7,11 @@
 class ServerWorld final : public common::NonCopyableObject
 {
 public:
-	ServerWorld() = default;
-	~ServerWorld() = default;
+	ServerWorld();
+	~ServerWorld();
 
 public:
-	void AddPlayer(IN const uint32_t nSessionId);
+	bool AddPlayer(IN const uint32_t nSessionId);
 	const std::vector<gameShared::Player> GetPlayers() const;
 
 private:

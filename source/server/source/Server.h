@@ -3,6 +3,7 @@
 #include <Common/Common.h>
 #include "ServerContext/ServerContext.h"
 #include "Networking/NetworkManager.h"
+#include "Actions/ServerActionManager.h"
 
 class Server final : public common::NonCopyableObject
 {
@@ -22,5 +23,6 @@ private:
 
 	common::Scope<NetworkManager> m_oNetworkManager = nullptr;
 	common::Scope<ServerContext> m_oServerContext = nullptr;
-	common::Scope<SessionManager> m_oSessionManager = nullptr;
+
+	ServerActionManager& m_oServerActionManager = ServerActionManager::GetInstance();
 };

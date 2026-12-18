@@ -6,20 +6,22 @@
 #include <unordered_map>
 #include <vector>
 #include <typeinfo>
+#include "../CommonConfig.h"
 
 namespace common::actions
 {
 	template<class TContext>
-	class ActionQueue final : public NonCopyableObject
+	class ActionQueue : public NonCopyableObject
 	{
-	private:
+	public:
 		using Action = Scope<IAction<TContext>>;
 
-	public:
+	protected:
 		ActionQueue()
 		{
 		}
 
+	public:
 		~ActionQueue()
 		{
 		}
@@ -32,9 +34,9 @@ namespace common::actions
 
 			auto& oActionQueue = m_oActionQueues[oAction->GetCategory()];
 
-			if(oActionQueue.size() >= MAX_QUEUED_ACTIONS)
+			if(oActionQueue.size() >= n_MAX_QUEUED_ACTIONS)
 			{
-				LOG_WARN(COMMON_LOG_ACTION_QUEUE_FULL, typeid(*oAction).name(), MAX_QUEUED_ACTIONS);
+				LOG_WARN(COMMON_LOG_ACTION_QUEUE_FULL, typeid(*oAction).name(), n_MAX_QUEUED_ACTIONS);
 				return false;
 			}
 
@@ -52,7 +54,7 @@ namespace common::actions
 					continue;
 
 				oAction->OnFailure(oContext);
-				LOG_WARN(COMMON_LOG_ACTION_FAILED, typeid(oAction->get()).name());
+				LOG_WARN(COMMON_LOG_ACTION_FAILED, typeid(*oAction).name());
 			}
 
 			oActionQueue.clear();

@@ -11,7 +11,6 @@ ClientActionManager& ClientActionManager::GetInstance()
 	return oClientActionManager;
 }
 
-
 bool ClientActionManager::Submit(const IN networking::ReceivedPacket& oRecievedPacket)
 {
 	auto oAction = ConstructAction(oRecievedPacket);

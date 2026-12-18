@@ -2,8 +2,9 @@
 #include "../LogMessages/ServerLogMessages.h"
 #include <Networking/Packets/PacketDetails.h>
 #include <Networking/Packets/Impementations/ConnectionAcceptedPacket.h>
+#include "../Sessions/SessionManager.h"
 
-NetworkManager::NetworkManager(SessionManager& oSessionManager, 
+NetworkManager::NetworkManager(SessionManager& oSessionManager,
 	const std::string& strServerIpAddress, const std::string& strPort)
 	: NetworkEndpoint(strServerIpAddress, strPort)
 	, m_oSessionManager(oSessionManager)
@@ -81,6 +82,8 @@ bool NetworkManager::HandleConnections(const IN networking::ReceivedPacket& oRec
 				//TODO LOG
 				return false;
 			}
+
+			//m_oServerContext.oServerWorld->AddPlayer(oSessionId.value());
 
 			break;
 		}

@@ -2,7 +2,9 @@
 
 #include <Networking/Socket/ServerSocket.h>
 #include <Networking/NetworkEndpoint.h>
-#include "../Sessions/SessionManager.h"
+#include "../Actions/ServerActionManager.h"
+
+class SessionManager;
 
 class NetworkManager final : public networking::NetworkEndpoint<networking::ServerSocket>
 {
@@ -19,6 +21,6 @@ private:
 	bool HandleConnections(const IN networking::ReceivedPacket& oReceivedPacket);
 
 private:
-	common::Scope<NetworkManager> m_oNetworkManager;
 	SessionManager& m_oSessionManager;
+	ServerActionManager& oServerActionManager = ServerActionManager::GetInstance();
 };

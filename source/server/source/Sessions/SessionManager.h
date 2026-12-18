@@ -21,7 +21,6 @@ public:
 
 	const Session& GetSession(const IN int nSessionId) const;
 
-
 private:
 	std::unordered_map<int, Session> m_oClientSessionsMap;
 	int m_nNextSessionId = 1;
