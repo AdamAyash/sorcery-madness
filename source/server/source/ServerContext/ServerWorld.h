@@ -12,6 +12,9 @@ public:
 
 public:
 	bool AddPlayer(IN const uint32_t nSessionId);
+	bool RemovePlayer(IN const uint32_t nSessionId);
+	gameShared::Player& GetPlayer(IN const uint32_t nSessionId);
+
 	const std::vector<gameShared::Player> GetPlayers() const;
 
 private:

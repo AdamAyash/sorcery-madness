@@ -4,6 +4,7 @@
 
 PlayerGameObject::PlayerGameObject()
 {
+	oTransform.oScale = glm::vec3(64, 64, 0);
 }
 
 PlayerGameObject::~PlayerGameObject()

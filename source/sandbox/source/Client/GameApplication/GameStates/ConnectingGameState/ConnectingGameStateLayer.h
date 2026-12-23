@@ -5,7 +5,7 @@
 
 class GameContext;
 
-class ConnectingGameStateLayer : public engine::BaseGameLayer
+class ConnectingGameStateLayer : public engine::BaseGameLayer<GameContext>
 {
 public:
 	ConnectingGameStateLayer(IN GameContext& oGameContext);
@@ -20,5 +20,4 @@ private:
 	bool LoadContent() override;
 
 private:
-	GameContext& m_oGameContext;
 };

@@ -19,6 +19,14 @@ namespace engine::graphics
 		return true;
 	}
 
+	void Renderer2D::BeginScene(IN const Camera2D* pCamera2D)
+	{
+	}
+
+	void Renderer2D::EndScene()
+	{
+	}
+
 	void Renderer2D::Submit(IN const RenderCommand &oRenderCommand)
 	{
 		m_oRenderCommands.push_back(oRenderCommand);

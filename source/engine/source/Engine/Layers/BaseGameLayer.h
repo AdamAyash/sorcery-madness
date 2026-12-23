@@ -9,18 +9,58 @@
 
 namespace engine
 {
+	template<class TContext>
 	class BaseGameLayer : public ILayer
 	{
 	protected:
-		BaseGameLayer();
-	public:
-		virtual ~BaseGameLayer();
+		BaseGameLayer(TContext& oContext)
+			: m_oContext(oContext)
+		{
+		}
 
 	public:
-		virtual bool OnAttach() override;
-		virtual bool OnDetach() override;
-		virtual void OnUpdate(IN const GameTime& oGameTime) override;
-		virtual void Draw(IN graphics::Renderer2D& oRenderer2D) override;
+		virtual ~BaseGameLayer() = default;
+
+	public:
+		virtual bool OnAttach() override
+		{
+			if (!Initialize())
+			{
+				LOG_ERROR(ENGINE_LOG_LAYER_INIT_FAILED, typeid(*this).name());
+				return false;
+			}
+
+			if (!LoadContent())
+			{
+				LOG_DEBUG(ENGINE_LOG_LAYER_LOAD_CONTENT_FAILED, typeid(*this).name());
+				return false;
+			}
+
+			return true;
+		}
+
+		virtual bool OnDetach() override
+		{
+			m_oGameObjects.clear();
+
+			return true;
+		}
+
+		virtual void OnUpdate(IN const GameTime& oGameTime) override
+		{
+			for (auto& gameObjectIterator : m_oGameObjects)
+			{
+				gameObjectIterator->OnUpdate(oGameTime);
+			}
+		}
+
+		virtual void Draw(IN graphics::Renderer2D& oRenderer2D) override
+		{
+			for (auto& gameObjectIterator : m_oGameObjects)
+			{
+				gameObjectIterator->Draw(oRenderer2D);
+			}
+		}
 
 	protected:
 		template<class TGameObject>
@@ -46,6 +86,8 @@ namespace engine
 		virtual bool LoadContent() PURE;
 
 	protected:
+		TContext& m_oContext;
+
 		ResourceManager& m_oResourceManager = ResourceManager::GetInstance();
 		InputManager& m_oInputManagger = InputManager::GetInstance();
 

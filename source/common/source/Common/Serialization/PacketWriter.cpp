@@ -28,6 +28,14 @@ namespace common
 		m_oBuffer.insert(m_oBuffer.end(), pData, pData + sizeof(nValueInternal));
 	}
 
+	void PacketWriter::WriteDouble(const double dValue)
+	{
+		const auto dValueInternal = htond(dValue);
+
+		const auto* const pData = reinterpret_cast<const uint8_t*>(&dValueInternal);
+		m_oBuffer.insert(m_oBuffer.end(), pData, pData + sizeof(dValueInternal));
+	}
+
 	void PacketWriter::WriteObject(const ISerializable& oObject)
 	{
 		oObject.Serialize(*this);

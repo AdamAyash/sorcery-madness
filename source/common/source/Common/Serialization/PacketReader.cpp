@@ -84,6 +84,31 @@ namespace common
 		return true;
 	}
 
+	bool PacketReader::ReadDouble(OUT double& dValue)
+	{
+		if (IsAtEnd())
+		{
+			LOG_WARN(COMMON_LOG_READER_AT_END, m_nBufferOffset, m_oBuffer.size());
+			return false;
+		}
+
+		if (m_oBuffer.size() - m_nBufferOffset < sizeof(uint64_t))
+		{
+			LOG_WARN(COMMON_LOG_READER_NOT_ENOUGH_DATA, sizeof(uint64_t), m_nBufferOffset, m_oBuffer.size());
+			return false;
+		}
+
+		uint64_t lNetworkValue = 0;
+
+		std::memcpy(&lNetworkValue, m_oBuffer.data() + m_nBufferOffset, sizeof(uint64_t));
+
+		dValue = ntohd(lNetworkValue);
+
+		m_nBufferOffset += sizeof(uint64_t);
+
+		return true;
+	}
+
 	bool PacketReader::ReadObject(OUT ISerializable& oObject)
 	{
 		if (IsAtEnd())

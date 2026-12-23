@@ -24,21 +24,8 @@ bool ClientActionManager::Submit(const IN networking::ReceivedPacket& oRecievedP
 		return false;
 	}
 
-	m_oActionQueue.push_back(std::move(oAction));
-	return true;
-}
-
-bool ClientActionManager::Execute(IN GameContext& oGameContext)
-{
-	for (const auto& oAction : m_oActionQueue)
-	{
-		if (!oAction->Execute(oGameContext))
-		{
-			LOG_WARN(CLIENT_LOG_ACTION_FAILED, typeid(*oAction).name());
-		}
-	}
-
-	m_oActionQueue.clear();
+	if (!Enqueue(std::move(oAction)))
+		return false;
 
 	return true;
 }

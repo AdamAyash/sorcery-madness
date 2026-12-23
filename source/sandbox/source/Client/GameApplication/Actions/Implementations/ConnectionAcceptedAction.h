@@ -11,6 +11,9 @@ public:
 
 public:
 	bool Execute(IN GameContext& oGameContext) override;
+	bool OnFailure(GameContext& oContext) override;
+
+	ACTION_CATEGORY(System)
 
 private:
 	 uint32_t m_nSessionId = 0;

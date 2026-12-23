@@ -14,6 +14,7 @@
 #include "Socket/Base/BaseSocket.h"
 #include "LogMessages/NetworkingLogMessages.h"
 #include "Packets/PacketDetails.h"
+#include <Common/Random/UUID.h>
 
 namespace networking
 {
@@ -55,7 +56,7 @@ namespace networking
 			PacketHeader& oPacketHeader = oPacket.oPacketHeader;
 
 			if (oPacketHeader.nRequestId <= 0)
-				oPacketHeader.nRequestId = m_nnNextRequestId++;
+				oPacketHeader.nRequestId = common::UUID();
 
 			common::PacketWriter oPacketWriter;
 			oPacket.Serialize(oPacketWriter);
@@ -99,11 +100,11 @@ namespace networking
 				return false;
 			}
 
-			LOG_DEBUG(NET_LOG_PACKET_SENT,
+			/*LOG_DEBUG(NET_LOG_PACKET_SENT,
 				GetPacketName(oPacketHeader.ePacketType),
 				oPacketHeader.nRequestId,
 				oPacketWriter.GetBufferSize(),
-				oDestinationAddress.ToString());
+				oDestinationAddress.ToString());*/
 
 			return true;
 		}
@@ -126,6 +127,9 @@ namespace networking
 
 					return;
 				}
+
+				if (nBytesReceived == WSAECONNRESET)
+					continue;
 				
 				if (!ValidatePacketHeader(nBytesReceived))
 				{
@@ -174,11 +178,11 @@ namespace networking
 					continue;
 				}
 
-				LOG_DEBUG(NET_LOG_PACKET_RECEIVED,
+				/*LOG_DEBUG(NET_LOG_PACKET_RECEIVED,
 					GetPacketName(oPacketHeader.ePacketType),
 					oPacketHeader.nRequestId,
 					nBytesReceived,
-					oClientAddress.ToString());
+					oClientAddress.ToString());*/
 
 				ReceivedPacket oReceivedPacket;
 				oReceivedPacket.nRequestId = oPacketHeader.nRequestId;
@@ -288,8 +292,5 @@ namespace networking
 
 		RecievedPacketsHistory m_RecievedPacketsHistory;
 		PendingPacketsQueueManager m_oPendingPacketsQueueManager;
-
-	private:
-		__int64 m_nnNextRequestId = 1;
 	};
 }

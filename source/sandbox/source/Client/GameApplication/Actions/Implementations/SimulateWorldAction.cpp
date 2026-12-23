@@ -12,3 +12,8 @@ bool SimulateWorldAction::Execute(IN GameContext& oGameContext)
 
 	return true;
 }
+
+bool SimulateWorldAction::OnFailure(GameContext& oContext)
+{
+	return true;
+}

@@ -17,6 +17,7 @@ namespace common
 		void WriteInteger(const uint32_t);
 		void WriteShort(const uint16_t);
 		void WriteFloat(const float fValue);
+		void WriteDouble(const double dValue);
 		void WriteObject(const ISerializable& oObject);
 
 		const uint8_t* GetBufferData() const;

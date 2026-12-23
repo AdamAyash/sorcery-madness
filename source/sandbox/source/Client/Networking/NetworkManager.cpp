@@ -3,6 +3,7 @@
 #include "../LogMessages/ClientLogMessages.h"
 #include "../GameApplication/Actions/ClientActionManager/ClientActionManager.h"
 #include <Networking/Packets/Impementations/ConnectPacket.h>
+#include <Networking/Packets/Impementations/DisconnectPacket.h>
 
 NetworkManager::NetworkManager(const std::string &strServerIpAddress, const std::string &strPort)
 	: NetworkEndpoint(strServerIpAddress, strPort)
@@ -11,6 +12,7 @@ NetworkManager::NetworkManager(const std::string &strServerIpAddress, const std:
 
 NetworkManager::~NetworkManager()
 {
+	Disconnect();
 }
 
 bool NetworkManager::Start()
@@ -87,4 +89,14 @@ bool NetworkManager::ProcessPacket(const IN networking::ReceivedPacket& oReceive
 		return false;
 
 	return true;
+}
+
+void NetworkManager::Disconnect()
+{
+	networking::DisconnectPacket oDisconnectPacket;
+	if (!SendPacket(oDisconnectPacket))
+	{
+		LOG_ERROR(CLIENT_LOG_CONNECT_SEND_FAILED, m_strIpAddress, m_strPort);
+		return;
+	}
 }

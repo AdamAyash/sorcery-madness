@@ -6,6 +6,7 @@
 #include "../../GameObjects/Transform.h"
 #include "../../GameObjects/Material.h"
 #include "../GraphicsContext.h"
+#include "../Camera2D/Camera2D.h"
 
 namespace engine
 {
@@ -25,7 +26,6 @@ namespace engine
 
 		class Renderer2D final : public common::NonCopyableObject
 		{
-
 		private:
 			Renderer2D();
 
@@ -34,7 +34,9 @@ namespace engine
 
 		public:
 			bool Initialize();
+			void BeginScene(IN const Camera2D* pCamera2D);
 			void Submit(IN const RenderCommand& oRenderCommand);
+			void EndScene();
 
 		private:
 			void Draw();

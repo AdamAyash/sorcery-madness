@@ -20,5 +20,7 @@ namespace gameShared
 		uint32_t nSessionId = 0;
 		float fPositionX =  0.0f;
 		float fPositionY = 0.0f;
+
+		float fVelocity = 15.0f;
 	};
 }

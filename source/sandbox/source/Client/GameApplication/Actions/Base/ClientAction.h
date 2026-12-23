@@ -1,8 +1,9 @@
 #pragma once
 
 #include "../../../GameApplication/GameContext.h"
+#include <Common/Actions/IAction.h>
 
-class ClientAction
+class ClientAction : public common::actions::IAction<GameContext>
 {
 protected:
 	ClientAction()
@@ -13,7 +14,4 @@ public:
 	virtual ~ClientAction()
 	{
 	}
-
-public:
-	virtual bool Execute(IN GameContext& oGameContext) PURE;
 };

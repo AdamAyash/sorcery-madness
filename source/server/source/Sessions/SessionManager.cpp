@@ -2,6 +2,7 @@
 #include "Session.h"
 #include <Networking/NetworkingConfig.h>
 #include "../LogMessages/ServerLogMessages.h"
+#include <Common/Random/UUID.h>
 
 SessionManager::SessionManager()
 {
@@ -37,10 +38,25 @@ std::optional<int> SessionManager::CreateSession(const IN networking::SocketAddr
 		return oExistingSessionId.value();
 	}
 
-	Session oSession(m_nNextSessionId, oClientSocketAddress);
-	m_oClientSessionsMap.try_emplace(m_nNextSessionId++, oSession);
+	const auto nSessionId = common::UUID();
+
+	Session oSession(nSessionId, oClientSocketAddress);
+	m_oClientSessionsMap.try_emplace(nSessionId, oSession);
 
 	return oSession.GetSessionId();
+}
+
+bool SessionManager::RemoveSession(const IN uint32_t nSessionId)
+{
+	if (!m_oClientSessionsMap.contains(nSessionId))
+	{
+		//TODO LOG
+		return false;
+	}
+
+	m_oClientSessionsMap.erase(nSessionId);
+
+	return true;
 }
 
 const Session& SessionManager::GetSession(const IN int nSessionId) const

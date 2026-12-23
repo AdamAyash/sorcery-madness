@@ -13,5 +13,5 @@ public:
 	void Draw(IN engine::graphics::Renderer2D& oRenderer2D) override;
 
 public:
-	const double dVelocity = 15.5;
+	float dVelocity = 0.0;
 };

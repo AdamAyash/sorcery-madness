@@ -7,8 +7,10 @@ namespace networking
 		Undefined,
 		Accept,
 		Connect,
+		Disconnect,
 		ConnectionAccepted,
 		WorldSimulation,
+		MovePlayer,
 
 		PacketCount
 	};
@@ -21,10 +23,14 @@ namespace networking
 			return "Accept";
 		case PacketTypes::Connect:
 			return "Connect";
+		case PacketTypes::Disconnect:
+			return "Disconnect";
 		case PacketTypes::ConnectionAccepted:
 			return "ConnectionAccepted";
 		case PacketTypes::WorldSimulation:
 			return "ServerSimulation";
+		case PacketTypes::MovePlayer:
+			return "MovePlayer";
 
 		default:
 			return "Not implemented packet type.";

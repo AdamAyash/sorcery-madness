@@ -43,11 +43,30 @@ bool ServerWorld::AddPlayer(IN const uint32_t nSessionId)
 	return true;
 }
 
+bool ServerWorld::RemovePlayer(IN const uint32_t nSessionId)
+{
+	if (nSessionId <= 0)
+		return false;
+
+	if (!m_oPlayersMap.contains(nSessionId))
+		return false;
+
+	m_oPlayersMap.erase(nSessionId);
+
+	return true;
+}
+
+gameShared::Player& ServerWorld::GetPlayer(IN const uint32_t nSessionId)
+{
+	auto& oPlayer = m_oPlayersMap.at(nSessionId);
+	return oPlayer;
+}
+
 const std::vector<gameShared::Player> ServerWorld::GetPlayers() const
 {
 	std::vector<gameShared::Player> oPlayers;
 
-	for (const auto oPlayerIterator : m_oPlayersMap)
+	for (const auto& oPlayerIterator : m_oPlayersMap)
 		oPlayers.push_back(oPlayerIterator.second);
 
 	return oPlayers;

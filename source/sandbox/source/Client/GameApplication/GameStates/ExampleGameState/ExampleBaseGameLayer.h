@@ -8,7 +8,7 @@
 #include "../../GameContext.h"
 #include <unordered_map>
 
-class ExampleBaseGameLayer : public engine::BaseGameLayer
+class ExampleBaseGameLayer : public engine::BaseGameLayer<GameContext>
 {
 public:
 	ExampleBaseGameLayer(IN GameContext& oGameContext);
@@ -24,10 +24,9 @@ private:
 
 private:
 	bool SyncPlayers();
+	void ProcessInput(IN const engine::GameTime& oGameTime);
 
 private:
 	PlayerGameObject* m_pLocalPlayer = nullptr;
 	std::unordered_map<uint32_t, PlayerGameObject*> m_oPlayerGameObjects;
-
-	GameContext& m_oGameContext;
 };

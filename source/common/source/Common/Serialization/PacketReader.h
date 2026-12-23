@@ -18,6 +18,7 @@ namespace common
 		bool ReadInteger(OUT uint32_t& nValue);
 		bool ReadShort(OUT uint16_t& sValue);
 		bool ReadFloat(OUT float& fValue);
+		bool ReadDouble(OUT double& dValue);
 		bool ReadObject(OUT ISerializable& oObject);
 
 		void Reset();

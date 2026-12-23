@@ -19,9 +19,10 @@ public:
 	std::optional<int> FindByAddress(const IN networking::SocketAddress& oClientSocketAddress) const;
 	std::optional<int> CreateSession(const IN networking::SocketAddress &oClientSocketAddress);
 
+	bool RemoveSession(const IN uint32_t nSessionId);
+
 	const Session& GetSession(const IN int nSessionId) const;
 
 private:
-	std::unordered_map<int, Session> m_oClientSessionsMap;
-	int m_nNextSessionId = 1;
+	std::unordered_map<uint32_t, Session> m_oClientSessionsMap;
 };

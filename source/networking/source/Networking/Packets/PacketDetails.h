@@ -19,7 +19,11 @@ namespace networking
 		switch (ePacketTypes)
 		{
 		case PacketTypes::Connect:
-			return { PacketRetryPolicy::Unlimited, PacketSendStrategy::Reliable, PacketCategory::Connection };
+			return { PacketRetryPolicy::Unlimited, PacketSendStrategy::Reliable, PacketCategory::System };
+		case PacketTypes::Disconnect:
+			return { PacketRetryPolicy::Limited, PacketSendStrategy::Unreliable, PacketCategory::System };
+		case PacketTypes::MovePlayer:
+			return { PacketRetryPolicy::Limited, PacketSendStrategy::Unreliable, PacketCategory::Game };
 
 		default:
 			return {};

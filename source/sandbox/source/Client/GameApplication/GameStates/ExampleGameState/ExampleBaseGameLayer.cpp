@@ -1,9 +1,10 @@
 #include "ExampleBaseGameLayer.h"
 #include "../../../LogMessages/ClientLogMessages.h"
 #include "../../Actions/ClientActionManager/ClientActionManager.h"
+#include <Networking/Packets/Impementations/MovePlayerPacket.h>
 
 ExampleBaseGameLayer::ExampleBaseGameLayer(IN GameContext& oGameContext)
-	: m_oGameContext(oGameContext)
+	: BaseGameLayer(oGameContext)
 {
 }
 
@@ -19,26 +20,16 @@ void ExampleBaseGameLayer::OnUpdate(IN const engine::GameTime& oGameTime)
 {
 	BASE::OnUpdate(oGameTime);
 
-	m_oGameContext.pNetworkManager->Update();
-	ClientActionManager::GetInstance().Execute(m_oGameContext);
+	m_oContext.pNetworkManager->Update();
+	ClientActionManager::GetInstance().Execute(m_oContext, common::actions::ActionCategory::Game);
 
 	SyncPlayers();
-
-	if (m_oInputManagger.IsKeyPressed(GLFW_KEY_A))
-	{
-		//m_pPlayer->oTransform.oPosition.x -= m_pPlayer->dVelocity * oGameTime.GetDeltaTime();
-
-	}
-
-	if (m_oInputManagger.IsKeyPressed(GLFW_KEY_D))
-	{
-		//m_pPlayer->oTransform.oPosition.x += m_pPlayer->dVelocity * oGameTime.GetDeltaTime();
-	}
+	ProcessInput(oGameTime);
 }
 
 bool ExampleBaseGameLayer::Initialize()
 {
-	if (m_oGameContext.nSessionId == 0)
+	if (m_oContext.nSessionId == 0)
 	{
 		//TODO LOG
 		return false;
@@ -72,10 +63,10 @@ bool ExampleBaseGameLayer::LoadContent()
 
 bool ExampleBaseGameLayer::SyncPlayers()
 {
-	const auto& oPlayers = m_oGameContext.pGameWorld->GetPlayers();
-	for (const auto& oPlayer : oPlayers)
+	const auto& oPlayers = m_oContext.pGameWorld->GetPlayers();
+	for (const auto& oPlayerIterator : oPlayers)
 	{
-		auto oCurrentPlayer = m_oPlayerGameObjects.find(oPlayer.first);
+		auto oCurrentPlayer = m_oPlayerGameObjects.find(oPlayerIterator.first);
 
 		PlayerGameObject* pPlayerGameObject = nullptr;
 
@@ -85,20 +76,54 @@ bool ExampleBaseGameLayer::SyncPlayers()
 			if (!pPlayerGameObject)
 				return false;
 
-			//TODO
-			pPlayerGameObject->oTransform.oScale = glm::vec3(32, 32, 0);
-
-
-			m_oPlayerGameObjects[oPlayer.first] = pPlayerGameObject;
+			m_oPlayerGameObjects[oPlayerIterator.first] = pPlayerGameObject;
 		}
 		else
 		{
-			pPlayerGameObject = m_oPlayerGameObjects[oPlayer.first];
+			pPlayerGameObject = m_oPlayerGameObjects[oPlayerIterator.first];
 		}
 
-		pPlayerGameObject->oTransform.oPosition.x = oPlayer.second.fPositionX;
-		pPlayerGameObject->oTransform.oPosition.y = oPlayer.second.fPositionY;
+		pPlayerGameObject->oTransform.oPosition.x = oPlayerIterator.second.fPositionX;
+		pPlayerGameObject->oTransform.oPosition.y = oPlayerIterator.second.fPositionY;
+		pPlayerGameObject->dVelocity = oPlayerIterator.second.fVelocity;
+
+		if (!m_pLocalPlayer)
+		{
+			if (m_oContext.nSessionId == oPlayerIterator.first)
+				m_pLocalPlayer = pPlayerGameObject;
+		}
 	}
 
 	return true;
+}
+
+void ExampleBaseGameLayer::ProcessInput(IN const engine::GameTime& oGameTime)
+{
+	if (m_oInputManagger.IsKeyPressed(GLFW_KEY_A))
+	{
+		m_pLocalPlayer->oTransform.oPosition.x -= m_pLocalPlayer->dVelocity * oGameTime.GetDeltaTime();
+
+		networking::MovePlayerPacket oMovePlayerPacket;
+		oMovePlayerPacket.nSessionId = m_oContext.nSessionId;
+		oMovePlayerPacket.fMovePositionX = -1;
+		oMovePlayerPacket.dDeltaTime = oGameTime.GetDeltaTime();
+
+		if (!m_oContext.pNetworkManager->SendPacket(oMovePlayerPacket))
+		{
+		}
+	}
+
+	if (m_oInputManagger.IsKeyPressed(GLFW_KEY_D))
+	{
+		m_pLocalPlayer->oTransform.oPosition.x += m_pLocalPlayer->dVelocity * oGameTime.GetDeltaTime();
+
+		networking::MovePlayerPacket oMovePlayerPacket;
+		oMovePlayerPacket.nSessionId = m_oContext.nSessionId;
+		oMovePlayerPacket.fMovePositionX = 1;
+		oMovePlayerPacket.dDeltaTime = oGameTime.GetDeltaTime();
+
+		if (!m_oContext.pNetworkManager->SendPacket(oMovePlayerPacket))
+		{
+		}
+	}
 }

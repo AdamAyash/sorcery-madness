@@ -15,6 +15,7 @@ namespace gameShared
 		oWriter.WriteInteger(nSessionId);
 		oWriter.WriteFloat(fPositionX);
 		oWriter.WriteFloat(fPositionY);
+		oWriter.WriteFloat(fVelocity);
 
 		return true;
 	}
@@ -30,11 +31,14 @@ namespace gameShared
 		if (!oReader.ReadFloat(fPositionY))
 			return false;
 
+		if (!oReader.ReadFloat(fVelocity))
+			return false;
+
 		return true;
 	}
 
 	size_t Player::GetSize() const
 	{
-		return sizeof(uint32_t) + sizeof(uint32_t) + sizeof(uint32_t);
+		return sizeof(uint32_t) + sizeof(float) * 3;
 	}
 } 

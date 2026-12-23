@@ -5,6 +5,7 @@ namespace networking
 	enum class PacketCategory
 	{
 		Undefined,
-		Connection
+		System,
+		Game
 	};
 }

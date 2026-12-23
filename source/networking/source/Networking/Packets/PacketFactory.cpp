@@ -2,6 +2,7 @@
 #include "Impementations/ConnectPacket.h"
 #include "Impementations/ConnectionAcceptedPacket.h"
 #include "Impementations/WorldSimulationPacket.h"
+#include "Impementations/MovePlayerPacket.h"
 
 namespace networking
 {
@@ -19,6 +20,9 @@ namespace networking
 			break;
 		case PacketTypes::WorldSimulation:
 			pPacket = Deserialize<WorldSimulationPacket>(oRecievedPacket.oPacketPayload);
+			break;
+		case PacketTypes::MovePlayer:
+			pPacket = Deserialize<MovePlayerPacket>(oRecievedPacket.oPacketPayload);
 			break;
 
 		default:

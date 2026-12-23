@@ -13,3 +13,8 @@ bool ConnectionAccptedAction::Execute(IN GameContext& oGameContext)
 
 	return true;
 }
+
+bool ConnectionAccptedAction::OnFailure(GameContext& oContext)
+{
+	return true;
+}

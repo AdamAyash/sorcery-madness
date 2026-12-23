@@ -26,6 +26,7 @@ public:
 
 private:
 	bool ProcessPacket(const IN networking::ReceivedPacket& oReceivedPacket) override;
+	void Disconnect();
 
 private:
 	bool m_bIsRunning = false;
