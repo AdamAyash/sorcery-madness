@@ -34,7 +34,7 @@ namespace engine
 
 		public:
 			bool Initialize();
-			void BeginScene(IN const Camera2D* pCamera2D);
+			void BeginScene(IN const Camera2D* pCamera2D = nullptr);
 			void Submit(IN const RenderCommand& oRenderCommand);
 			void EndScene();
 
@@ -44,6 +44,7 @@ namespace engine
 		private:
 			OpenGLQuad m_oOpenGLQuad;
 			glm::mat4 m_oProjectionMatrix = glm::mat4(1);
+			glm::mat4 m_oViewMatrix = glm::mat4(1);
 			std::vector<RenderCommand> m_oRenderCommands;
 
 			GraphicsContext& m_oGraphicsContext = GraphicsContext::GetInstance();

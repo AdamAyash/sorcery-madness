@@ -21,6 +21,6 @@ namespace gameShared
 		float fPositionX =  0.0f;
 		float fPositionY = 0.0f;
 
-		float fVelocity = 15.0f;
+		float fVelocity = 64.0f;
 	};
 }

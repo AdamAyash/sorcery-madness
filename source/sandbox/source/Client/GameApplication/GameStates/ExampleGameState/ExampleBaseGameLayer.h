@@ -17,6 +17,7 @@ public:
 public:
 	void OnEvent(engine::events::Event& oEvent) override;
 	 void OnUpdate(IN const engine::GameTime& oGameTime) override;
+	 void Draw(IN engine::graphics::Renderer2D& oRenderer2D) override;
 
 private:
 	bool Initialize() override;
@@ -29,4 +30,6 @@ private:
 private:
 	PlayerGameObject* m_pLocalPlayer = nullptr;
 	std::unordered_map<uint32_t, PlayerGameObject*> m_oPlayerGameObjects;
+
+	engine::graphics::Camera2D m_oCamera;
 };

@@ -25,6 +25,14 @@ void ExampleBaseGameLayer::OnUpdate(IN const engine::GameTime& oGameTime)
 
 	SyncPlayers();
 	ProcessInput(oGameTime);
+	m_oCamera.SetTarget(m_pLocalPlayer->oTransform.oPosition);
+}
+
+void ExampleBaseGameLayer::Draw(IN engine::graphics::Renderer2D& oRenderer2D)
+{
+	oRenderer2D.BeginScene(&m_oCamera);
+	BASE::Draw(oRenderer2D);
+	oRenderer2D.EndScene();
 }
 
 bool ExampleBaseGameLayer::Initialize()
